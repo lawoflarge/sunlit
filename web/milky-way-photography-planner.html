@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Milky Way Planner for iPhone | Sunlit</title>
 <meta name="description" content="Three conditions have to hold at once for a Milky Way frame: a high galactic centre, an astronomically dark sky and no bright moon. How to check all three, and what to do about whichever one is blocking you.">
@@ -59,22 +60,32 @@
 
 <main id="main">
 
-<section class="hero"><div class="wrap">
-  <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Guides</p>
-  <h1>Plan a Milky Way shot on iPhone</h1>
-  <p class="lead">Almost every failed Milky Way night is one of three things, and they are independent. Knowing which one closed the window is the difference between waiting a week, waiting a month and driving south.</p>
+<section class="hero guide-intro"><div class="wrap">
+  <div>
+    <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Guides</p>
+    <h1>Plan a Milky Way shot on iPhone</h1>
+    <p class="lead">Almost every failed Milky Way night is one of three things, and they are independent. Knowing which one closed the window is the difference between waiting a week, waiting a month and driving south.</p>
 
-  <div class="cta">
-    <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-milky-way-photogra_d90d9e&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-milky-way-photography-planner">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
-        <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
-      </picture>
-    </a>
-    <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
-      location is free forever in all four views, and Sunlit Pro is one payment of 9.99 EUR
-      that opens every other date and place.</p>
+    <div class="cta">
+      <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-milky-way-photogra_d90d9e&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-milky-way-photography-planner">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
+          <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
+        </picture>
+      </a>
+      <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
+        location is free forever in all four views, and Sunlit Pro is one payment of 9.99 EUR
+        that opens every other date and place.</p>
+    </div>
   </div>
+  <figure>
+    <a class="screen" href="/shots/03.webp" title="Open full-size screenshot">
+      <img src="/shots/03-560.webp" srcset="/shots/03-560.webp 560w, /shots/03-840.webp 840w"
+      sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" fetchpriority="high"
+      alt="Sunlit’s Data view for August 23, 2026 lists sunset at 8:14 PM and civil dusk at 8:47 PM.">
+    </a>
+    <figcaption>In this Alps example, astronomical dawn begins at 4:25 AM. Check moonlight before planning a pre-dawn exposure.</figcaption>
+  </figure>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -216,21 +227,6 @@
   </nav>
 </div></footer>
 
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

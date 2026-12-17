@@ -1,8 +1,7 @@
 /* Sunlit
    Adaptive Sky, on the web. Same palette as the app: deep night navy through
    twilight violet into golden amber, hairline rules, tabular figures, and a
-   lot of air. Nothing on these pages loads from another host: no fonts, no
-   scripts, no images, no trackers. The one picture is inline SVG. */
+   lot of air. All page assets use the site's own origin. */
 
 :root {
   /* Accents. Identical values to the app. */
@@ -139,6 +138,80 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
 .sec + .sec { border-top: 1px solid var(--rule); }
 .sec-head { max-width: 46em; margin-bottom: 32px; }
 .hero { padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 6vw, 64px); }
+
+/* Alpine evening --------------------------------------------------------- */
+
+.dusk {
+  color: #fff9f0;
+  background: #101634 url("/alpine-dusk.svg") no-repeat left bottom / 192% min(160vw, 675px);
+  padding: 40px 0 26px;
+  --sun-ink: #ffdb96;
+}
+.dusk .wrap, .guide-intro .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 36px;
+}
+.pitch { max-width: 34em; }
+.dusk .eyebrow { color: #ffe1b2; letter-spacing: .14em; }
+.dusk h1 {
+  font: 500 clamp(44px, 7.2vw, 80px)/1.02 ui-serif, "New York", Georgia, serif;
+  letter-spacing: -.045em;
+  margin-bottom: 20px;
+}
+.dusk h1 em { display: block; color: #ffd490; }
+.dusk .lead { color: #f0e6fa; line-height: 1.46; max-width: 40ch; }
+.dusk .cta-note { color: #dedbed; max-width: 40ch; margin-top: 8px; }
+.dusk a { color: #fff3db; }
+.almanac { margin-top: 28px; max-width: 448px; }
+.almanac p { font-size: 14px; color: #eee2f6; margin-bottom: 11px; }
+.almanac dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  justify-content: space-between;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 2px solid transparent;
+  border-image: linear-gradient(90deg, #ffd389, #ff9273 48%, #acbfff) 1;
+}
+.almanac dt { color: #e9e4f7; font-size: 13px; }
+.almanac dd { margin: 0; font-size: clamp(18px, 2.3vw, 25px); font-weight: 550; line-height: 1.35; }
+.sky-preview {
+  width: min(70vw, 264px);
+  justify-self: center;
+  text-align: center;
+  font-size: 14px;
+  cursor: zoom-in;
+}
+.sky-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 30px;
+  border-radius: 14% / 6.45%;
+  box-shadow: 0 0 0 5px #0c0c16, 0 0 0 7px #c6b4ba, 0 22px 44px #06051f80;
+}
+@media (min-width: 780px) {
+  .dusk {
+    background:
+      linear-gradient(90deg, transparent 24%, #101634e8 53%, #101634),
+      #101634 url("/alpine-dusk.svg") no-repeat center / 100% 100%;
+    padding: 48px 0 32px;
+  }
+  .dusk .wrap { grid-template-columns: minmax(0, .89fr) minmax(0, 1.11fr); }
+  .sky-preview { grid-area: 1 / 1; }
+  .sky-preview img {
+    transform: perspective(1500px) rotateY(9deg) rotateZ(-5deg);
+    box-shadow: 0 0 0 5px #0c0c16, 0 0 0 7px #dec7c6, 5px 2px 0 7px #574b61, 12px 21px 44px #0b071980;
+  }
+  .guide-intro .wrap { grid-template-columns: minmax(0, 1fr) 296px; gap: 5vw; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sky-preview img, .screen { transition: transform .36s cubic-bezier(.22, 1, .36, 1); }
+  .sky-preview:hover img, .screen:hover { transform: translateY(-4px); }
+}
 
 /* The instrument panel --------------------------------------------------- */
 
@@ -291,9 +364,10 @@ td.n { white-space: nowrap; }
 .tier li:first-child { border-top: 0; }
 .langs { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
 .langs li {
-  font-size: 15px; color: var(--ink-2); background: var(--panel);
-  border: 1px solid var(--rule); border-radius: 999px; padding: 8px 15px;
+  font-size: 15px; background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 999px;
 }
+.langs a { display: block; padding: 10px 15px; cursor: zoom-in; }
 
 /* At phone width the brand already links home, so the first nav item goes. */
 @media (max-width: 480px) {
@@ -316,14 +390,32 @@ td.n { white-space: nowrap; }
 .cta-band p { color: var(--ink-2); font-size: 16px; margin: 0; max-width: 40em; }
 .cta-band .aso-badge { justify-self: start; }
 
-.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 34px 0 0; }
-.shots figure { margin: 0; }
-.shots img {
-  display: block; width: 100%; height: auto; border-radius: 16px;
-  border: 1px solid var(--rule); background: var(--brand-2);
+.shots {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(68vw, 256px);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 6px;
+  padding: 6px;
+  margin-top: 28px;
 }
-.shots figcaption { margin-top: 9px; font-size: 13px; line-height: 1.45; color: var(--ink-3); }
-@media (max-width: 540px) { .shots { grid-template-columns: repeat(2, 1fr); } }
+.shots figure { min-width: 0; scroll-snap-align: start; }
+.guide-intro figure { width: min(68vw, 256px); justify-self: center; }
+.screen {
+  display: block;
+  border-radius: 13% / 6%;
+  background: var(--brand-2);
+  box-shadow: 0 0 0 1px #0b10242b, 0 12px 28px #0b10241a;
+  cursor: zoom-in;
+}
+.screen img { display: block; width: 100%; height: auto; border-radius: inherit; }
+.shots figcaption, .guide-intro figcaption { margin-top: 16px; color: var(--ink-2); }
+@media (min-width: 630px) {
+  .shots { grid-auto-columns: minmax(0, 256px); overflow: visible; gap: clamp(24px, 4vw, 52px); }
+  .shots:not(.pair) { justify-content: space-evenly; }
+}
 
 .guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(256px, 1fr)); gap: 14px; }
 .guides a {

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Check Apartment Sun Exposure at the Viewing | Sunlit</title>
 <meta name="description" content="A five minute routine for working out how much direct sun a flat really gets, using the window azimuth, the winter sun path and the skyline opposite, before you sign anything.">
@@ -59,22 +60,32 @@
 
 <main id="main">
 
-<section class="hero"><div class="wrap">
-  <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Guides</p>
-  <h1>How to check sunlight in a flat before you sign</h1>
-  <p class="lead">A viewing in May at three in the afternoon tells you almost nothing about December. Here is how to measure the geometry once, while you are standing in the room, and let the arithmetic do the rest.</p>
+<section class="hero guide-intro"><div class="wrap">
+  <div>
+    <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Guides</p>
+    <h1>How to check sunlight in a flat before you sign</h1>
+    <p class="lead">A viewing in May at three in the afternoon tells you almost nothing about December. Here is how to measure the geometry once, while you are standing in the room, and let the arithmetic do the rest.</p>
 
-  <div class="cta">
-    <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-apartment-sun-exposure&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-apartment-sun-exposure">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
-        <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
-      </picture>
-    </a>
-    <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
-      location is free forever in all four views, and Sunlit Pro is one payment of 9.99 EUR
-      that opens every other date and place.</p>
+    <div class="cta">
+      <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-apartment-sun-exposure&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-apartment-sun-exposure">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
+          <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
+        </picture>
+      </a>
+      <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
+        location is free forever in all four views, and Sunlit Pro is one payment of 9.99 EUR
+        that opens every other date and place.</p>
+    </div>
   </div>
+  <figure>
+    <a class="screen" href="/shots/04.webp" title="Open full-size screenshot">
+      <img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w"
+      sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" fetchpriority="high"
+      alt="Sunlit’s Map view near Füssen with sunrise at 72° and sunset at 288°.">
+    </a>
+    <figcaption>Compare the sunset direction with your window. At 288° the light would come from just north of west.</figcaption>
+  </figure>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -221,21 +232,6 @@
   </nav>
 </div></footer>
 
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>
