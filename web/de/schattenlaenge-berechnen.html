@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schattenlänge und Schattenrichtung berechnen | Sunlit</title>
 <meta name="description" content="Berechne Schattenlänge und Richtung aus Höhe, Sonnenstand und Azimut. Bewege die Sonne und prüfe, wann der Schatten noch bis zu deinem Ziel reicht.">
@@ -189,6 +190,24 @@
     <h2>Wie prüfe ich den Schatten für eine bestimmte Uhrzeit?</h2>
     <p>In der Ansicht „Himmel“ zeigt Sunlit den Sonnenstand und die Schattenlänge für eine Einheit Höhe. Unter „Karte“ stellst du eine Höhe von 1 bis 100 Metern ein und bewegst den Zeitregler. Für heute an deinem Standort ist das kostenlos. Mit Sunlit Pro kannst du weitere Orte und Tage wählen und den Horizont vermessen.</p>
   </div>
+  <div class="shots pair">
+    <figure>
+      <a class="screen" href="/shots/de-02.webp" title="Screenshot in voller Größe öffnen">
+        <img src="/shots/de-02-560.webp" srcset="/shots/de-02-560.webp 560w, /shots/de-02-840.webp 840w"
+        sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async"
+        alt="Im Modus „Himmel“ steht die Sonne um 20:42 Uhr 5,1° unter dem Horizont.">
+      </a>
+      <figcaption>Um 20:42 Uhr ist die Sonne schon untergegangen. Deshalb steht bei der Schattenlänge „Keiner“.</figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="/shots/de-04.webp" title="Screenshot in voller Größe öffnen">
+        <img src="/shots/de-04-560.webp" srcset="/shots/de-04-560.webp 560w, /shots/de-04-840.webp 840w"
+        sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async"
+        alt="Die Ansicht „Karte“ zeigt bei Füssen den Sonnenuntergang um 20:14 Uhr bei 288°.">
+      </a>
+      <figcaption>Der Sonnenuntergang liegt bei 288°. Mit dem Zeitregler findest du die Richtung vor Sonnenuntergang.</figcaption>
+    </figure>
+  </div>
 </div></section>
 <section class="sec"><div class="wrap">
   <div class="cta-band">
@@ -213,19 +232,6 @@
   </nav>
 </div></footer>
 
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

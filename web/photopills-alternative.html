@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A PhotoPills Alternative for iPhone | Sunlit</title>
 <meta name="description" content="An honest side by side of Sunlit and PhotoPills, including the places where PhotoPills is the better buy: exposure calculators, a plans manager, a tutorial library and 1,500 App Store ratings.">
@@ -59,22 +60,32 @@
 
 <main id="main">
 
-<section class="hero"><div class="wrap">
-  <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Guides</p>
-  <h1>A PhotoPills alternative for iPhone, compared honestly</h1>
-  <p class="lead">PhotoPills is the reference tool in this category and it earns its price. This page says where it is still the better buy, and where a free, offline, narrower ephemeris does the job instead.</p>
+<section class="hero guide-intro"><div class="wrap">
+  <div>
+    <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Guides</p>
+    <h1>A PhotoPills alternative for iPhone, compared honestly</h1>
+    <p class="lead">PhotoPills is the reference tool in this category and it earns its price. This page says where it is still the better buy, and where a free, offline, narrower ephemeris does the job instead.</p>
 
-  <div class="cta">
-    <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-photopills-alternative&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-photopills-alternative">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
-        <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
-      </picture>
-    </a>
-    <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
-      location is free forever in all four views, and Sunlit Pro is one payment of 9.99 EUR
-      that opens every other date and place.</p>
+    <div class="cta">
+      <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-photopills-alternative&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-photopills-alternative">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
+          <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
+        </picture>
+      </a>
+      <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
+        location is free forever in all four views, and Sunlit Pro is one payment of 9.99 EUR
+        that opens every other date and place.</p>
+    </div>
   </div>
+  <figure>
+    <a class="screen" href="/shots/02.webp" title="Open full-size screenshot">
+      <img src="/shots/02-560.webp" srcset="/shots/02-560.webp 560w, /shots/02-840.webp 840w"
+      sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" fetchpriority="high"
+      alt="The Sky view at 8:42 PM shows the sun 5.1° below the horizon and the moon above it.">
+    </a>
+    <figcaption>Sunlit Pro shows the sun and moon on the same timeline. The amber strip marks golden hour.</figcaption>
+  </figure>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -287,21 +298,6 @@
   </nav>
 </div></footer>
 
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

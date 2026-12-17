@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sun Position and Golden Hour Tracker for iPhone | Sunlit</title>
 <meta name="description" content="Sun path, sunrise and sunset azimuth, golden hour, blue hour and all three twilights for any day and any place. Free to install on iPhone, and every figure is computed on the device.">
@@ -58,12 +59,12 @@
   },
   "softwareVersion": "1.1.0",
   "fileSize": "9MB",
+  "inLanguage": ["en","de","fr","it","es","es-MX","nl","pl","ja","pt-BR"],
   "screenshot": [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/73/1a/2c731aa5-00f8-eb2f-fefe-c0aee5779e37/01.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6d/52/db/6d52db38-c1f6-ca55-2a94-41fd7f3936c9/02.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/47/38/61/473861af-ae87-8452-f671-2e06e2ac5faf/03.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f1/94/d2/f194d2c2-d9c0-d5ef-88d0-113caf56c17b/04.png/320x480bb.jpg",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e7/79/32/e779322d-eca2-a7fd-cbf2-907d5925a90b/05.png/320x480bb.jpg"
+    "https://sunlit-app.vercel.app/shots/02.webp",
+    "https://sunlit-app.vercel.app/shots/04.webp",
+    "https://sunlit-app.vercel.app/shots/01.webp",
+    "https://sunlit-app.vercel.app/shots/03.webp"
   ]
 }
 </script>
@@ -91,48 +92,67 @@
 
 <main id="main">
 
-<section class="hero"><div class="wrap">
-  <p class="eyebrow">Sun, moon and Milky Way</p>
-  <h1>Sun position and golden hour tracker for iPhone</h1>
-  <p class="lead">Stand where you will shoot, point your iPhone at the sky, and read the
-    azimuth, the altitude, the shadow length and the golden hour for any hour of any
-    day, computed on the device and offline.</p>
-
-  <div class="cta">
-    <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero&amp;mt=8&amp;pt=128877661" data-aso-cta="hero">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
-        <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
-      </picture>
-    </a>
-    <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
-      location is free forever in all four views. Sunlit Pro is one payment of 9.99 EUR
-      and nothing renews.</p>
+<section class="dusk"><div class="wrap">
+  <div class="pitch">
+    <p class="eyebrow">Sun position tracker for iPhone</p>
+    <h1>Find your next <em>golden hour.</em></h1>
+    <p class="lead">See where the sun will set, how long the warm light lasts and when blue hour starts. Sunlit calculates the times on your iPhone, even offline.</p>
+    <div class="cta">
+      <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero&amp;mt=8&amp;pt=128877661" data-aso-cta="hero">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
+          <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
+        </picture>
+      </a>
+      <p class="cta-note">Today at your location is free. Other dates and places require <a href="#pricing">Sunlit Pro</a>.</p>
+    </div>
+    <div class="almanac">
+      <p>Alps near Füssen · August 23, 2026</p>
+      <dl class="num">
+        <div><dt>Golden hour</dt><dd>7:33 PM</dd></div>
+        <div><dt>Sunset</dt><dd>8:14 PM</dd></div>
+        <div><dt>Blue hour</dt><dd>8:34 PM</dd></div>
+      </dl>
+    </div>
   </div>
+  <a class="sky-preview" href="/shots/02.webp">
+    <img src="/shots/02-560.webp" srcset="/shots/02-560.webp 560w, /shots/02-840.webp 840w"
+        sizes="(max-width: 375px) 70vw, 264px" width="1320" height="2868" fetchpriority="high"
+        alt="The Sky view at 8:42 PM shows the sun 5.1° below the horizon and the moon above it.">
+    <span>Sky at 8:42 PM · Open full size</span>
+  </a>
+</div></section>
 
+<section class="sec"><div class="wrap">
+  <p class="eyebrow">Sunlit Pro in the Alps</p>
+  <h2>Where would you set up your camera?</h2>
+  <p class="lead">Check the direction on the map, follow the sun’s path and see how much twilight you have left. Open any screenshot for a closer look.</p>
   <div class="shots">
     <figure>
-      <img src="shots/01.webp" width="221" height="480" decoding="async"
-        alt="The Sunlit AR view on an iPhone, with the path of the sun drawn over the sky, hour marks along it, and a readout giving sun azimuth 292.8 degrees and sun altitude minus 5.1 degrees.">
-      <figcaption>AR: the path over the world in front of you.</figcaption>
+      <a class="screen" href="/shots/04.webp" title="Open full-size screenshot">
+        <img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w"
+        sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async"
+        alt="Sunlit’s Map view near Füssen with sunrise at 72° and sunset at 288°.">
+      </a>
+      <figcaption>Pick a direction. Face 288°, just north of west, to frame the sunset in this example.</figcaption>
     </figure>
     <figure>
-      <img src="shots/02.webp" width="221" height="480" loading="lazy" decoding="async"
-        alt="The Sunlit Sky view with the arc of the day, a time scrubber set to 8:42 PM, and readouts for azimuth, altitude, shadow length, UV index and irradiance.">
-      <figcaption>Sky: drag the time, the whole day moves.</figcaption>
+      <a class="screen" href="/shots/01.webp" title="Open full-size screenshot">
+        <img src="/shots/01-560.webp" srcset="/shots/01-560.webp 560w, /shots/01-840.webp 840w"
+        sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async"
+        alt="Sunlit’s AR view without a camera feed shows the sun’s path at 7 PM and 8 PM.">
+      </a>
+      <figcaption>Follow the hour marks to see where the sun moves. This preview uses the camera-off view.</figcaption>
     </figure>
     <figure>
-      <img src="shots/03.webp" width="221" height="480" loading="lazy" decoding="async"
-        alt="The Sunlit Data view listing sunrise at 6:23 AM on azimuth 71.9 degrees, sunset at 8:14 PM on azimuth 287.8 degrees, a day length of 13 hours 52 minutes, and the twilight table below.">
-      <figcaption>Data: the numbers, not the picture.</figcaption>
-    </figure>
-    <figure>
-      <img src="shots/04.webp" width="221" height="480" loading="lazy" decoding="async"
-        alt="The Sunlit Sky view with golden hour drawn as a band across the arc of the day and the day's light events listed underneath, beginning with first light at 4:25 AM.">
-      <figcaption>Golden hour, blue hour, all three twilights.</figcaption>
+      <a class="screen" href="/shots/03.webp" title="Open full-size screenshot">
+        <img src="/shots/03-560.webp" srcset="/shots/03-560.webp 560w, /shots/03-840.webp 840w"
+        sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async"
+        alt="Sunlit’s Data view for August 23, 2026 lists sunset at 8:14 PM and civil dusk at 8:47 PM.">
+      </a>
+      <figcaption>Check the clock. Here, civil twilight ends 33 minutes after sunset.</figcaption>
     </figure>
   </div>
-
   <div class="stats" style="margin:34px 0 40px">
     <div><div class="k">Platform</div><div class="v">iPhone, iOS 17</div></div>
     <div><div class="k">To install</div><div class="v">Free</div></div>
@@ -140,6 +160,7 @@
     <div><div class="k">Languages</div><div class="v">Ten</div></div>
   </div>
 
+  <h2>A different sunset in Berlin</h2>
   <figure>
     <div class="panel">
       <svg viewBox="0 0 720 460" role="img" aria-labelledby="skyT skyD" preserveAspectRatio="xMidYMid meet">
@@ -609,13 +630,18 @@
   <hr class="rule">
   <div style="margin-top:36px">
     <h3>Ten languages</h3>
-    <p class="small measure">Numbers, dates and units follow the conventions of the
-      language you are in, including the decimal separator and the choice between a 12
-      and a 24 hour clock.</p>
+    <p class="small measure">Choose a language to open the same Sky view at full resolution. Compare how Sunlit displays the time, units and decimal marks.</p>
     <ul class="langs">
-      <li>English</li><li>Deutsch</li><li>Fran&ccedil;ais</li><li>Italiano</li>
-      <li>Espa&ntilde;ol</li><li>Espa&ntilde;ol de M&eacute;xico</li><li>Nederlands</li>
-      <li>Polski</li><li>&#26085;&#26412;&#35486;</li><li>Portugu&ecirc;s do Brasil</li>
+      <li><a lang="en" href="/shots/02.webp">English</a></li>
+      <li><a lang="de" href="/shots/de-02.webp">Deutsch</a></li>
+      <li><a lang="fr" href="/shots/fr-02.webp">Français</a></li>
+      <li><a lang="it" href="/shots/it-02.webp">Italiano</a></li>
+      <li><a lang="es" href="/shots/es-02.webp">Español</a></li>
+      <li><a lang="es-MX" href="/shots/es-MX-02.webp">Español de México</a></li>
+      <li><a lang="nl" href="/shots/nl-02.webp">Nederlands</a></li>
+      <li><a lang="pl" href="/shots/pl-02.webp">Polski</a></li>
+      <li><a lang="ja" href="/shots/ja-02.webp">日本語</a></li>
+      <li><a lang="pt-BR" href="/shots/pt-BR-02.webp">Português do Brasil</a></li>
     </ul>
   </div>
 </div></section>
@@ -793,21 +819,6 @@
 }
 </script>
 
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

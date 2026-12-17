@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Golden Hour Calculator for iPhone | Sunlit</title>
 <meta name="description" content="Golden hour is a band of solar altitudes, not a fixed time. What the band is, why two apps print different times, how long it lasts at your latitude, and where to read it free on iPhone.">
@@ -59,22 +60,32 @@
 
 <main id="main">
 
-<section class="hero"><div class="wrap">
-  <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Guides</p>
-  <h1>Golden hour calculator for iPhone</h1>
-  <p class="lead">Golden hour is not an hour and it does not start at a fixed clock time. It is a band of solar altitudes, and how long the sun takes to cross it depends on where you are standing and what day it is.</p>
+<section class="hero guide-intro"><div class="wrap">
+  <div>
+    <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Guides</p>
+    <h1>Golden hour calculator for iPhone</h1>
+    <p class="lead">Golden hour is not an hour and it does not start at a fixed clock time. It is a band of solar altitudes, and how long the sun takes to cross it depends on where you are standing and what day it is.</p>
 
-  <div class="cta">
-    <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-golden-hour-calculator&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-golden-hour-calculator">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
-        <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
-      </picture>
-    </a>
-    <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
-      location is free forever in all four views, and Sunlit Pro is one payment of 9.99 EUR
-      that opens every other date and place.</p>
+    <div class="cta">
+      <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-golden-hour-calculator&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-golden-hour-calculator">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
+          <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
+        </picture>
+      </a>
+      <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
+        location is free forever in all four views, and Sunlit Pro is one payment of 9.99 EUR
+        that opens every other date and place.</p>
+    </div>
   </div>
+  <figure>
+    <a class="screen" href="/shots/02.webp" title="Open full-size screenshot">
+      <img src="/shots/02-560.webp" srcset="/shots/02-560.webp 560w, /shots/02-840.webp 840w"
+      sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" fetchpriority="high"
+      alt="The Sky view at 8:42 PM shows the sun 5.1° below the horizon and the moon above it.">
+    </a>
+    <figcaption>The amber band marks golden hour. At 8:42 PM the sun has dropped below that band into blue hour.</figcaption>
+  </figure>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -105,9 +116,8 @@
         the time the sun clears a flat sea horizon. Almost nobody stands on a flat sea
         horizon.</li>
     </ul>
-    <p>Sunlit takes the refracted altitude, takes the elevation of the place, and solves
-      the crossing numerically rather than interpolating between samples, so the answer
-      does not degrade at high latitude or on a grazing event.</p>
+    <p>Sunlit calculates the golden hour boundaries using the sun’s geometric altitude.
+      The live Sky view shows the apparent altitude, which accounts for atmospheric refraction.</p>
 
     <h2>How long it lasts depends on where you are</h2>
     <p>The width of the band is fixed at 10 degrees. The speed the sun crosses it is not.
@@ -227,21 +237,6 @@
   </nav>
 </div></footer>
 
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

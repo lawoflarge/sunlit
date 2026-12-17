@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>See the Sun Path in AR on iPhone | Sunlit</title>
 <meta name="description" content="Hold your iPhone up and the sun path lands on the live camera, with hour marks and the solstice and equinox curves behind it. How the heading is derived, what the uncertainty chip means, and how to calibrate a wandering compass.">
@@ -92,16 +93,22 @@
       at the scale of a curve on a phone screen.</p>
   </div>
 
-  <div class="shots" style="max-width:520px">
+  <div class="shots pair">
     <figure>
-      <img src="/shots/01.webp" width="221" height="480" loading="lazy" decoding="async"
-        alt="The Sunlit AR view with the path of the sun drawn over the sky, hour marks along it, and a readout giving sun azimuth 292.8 degrees and sun altitude minus 5.1 degrees.">
-      <figcaption>Hour marks along the path, azimuth and altitude below.</figcaption>
+      <a class="screen" href="/shots/01.webp" title="Open full-size screenshot">
+        <img src="/shots/01-560.webp" srcset="/shots/01-560.webp 560w, /shots/01-840.webp 840w"
+        sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async"
+        alt="Sunlit’s AR view without a camera feed shows the sun’s path at 7 PM and 8 PM.">
+      </a>
+      <figcaption>Follow the hour marks to see where the sun moves. This preview uses the camera-off view.</figcaption>
     </figure>
     <figure>
-      <img src="/shots/04.webp" width="221" height="480" loading="lazy" decoding="async"
-        alt="The Sunlit Sky view with golden hour drawn as a band across the arc of the day and the day's light events listed underneath.">
-      <figcaption>The same instant, read as a chart instead.</figcaption>
+      <a class="screen" href="/shots/02.webp" title="Open full-size screenshot">
+        <img src="/shots/02-560.webp" srcset="/shots/02-560.webp 560w, /shots/02-840.webp 840w"
+        sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async"
+        alt="The Sky view at 8:42 PM shows the sun 5.1° below the horizon and the moon above it.">
+      </a>
+      <figcaption>Slide past sunset. At 8:42 PM the sun sits 5.1° below the horizon, inside blue hour.</figcaption>
     </figure>
   </div>
 
@@ -221,21 +228,6 @@
   </nav>
 </div></footer>
 
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>

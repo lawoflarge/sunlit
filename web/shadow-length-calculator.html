@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadow Length &amp; Direction Calculator | Sunlit</title>
 <meta name="description" content="Find a shadow’s length and compass direction from the sun angle and object height. Move the sun to see when the shadow reaches a chosen distance.">
@@ -215,6 +216,24 @@
       to see where the shadow points. Today at your current location is free.
       Sunlit Pro adds other dates, other places and a measured skyline.</p>
   </div>
+  <div class="shots pair">
+    <figure>
+      <a class="screen" href="/shots/02.webp" title="Open full-size screenshot">
+        <img src="/shots/02-560.webp" srcset="/shots/02-560.webp 560w, /shots/02-840.webp 840w"
+        sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async"
+        alt="The Sky view at 8:42 PM shows the sun 5.1° below the horizon and the moon above it.">
+      </a>
+      <figcaption>At 8:42 PM the sun is below the horizon. The Sky view shows no direct solar shadow.</figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="/shots/04.webp" title="Open full-size screenshot">
+        <img src="/shots/04-560.webp" srcset="/shots/04-560.webp 560w, /shots/04-840.webp 840w"
+        sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async"
+        alt="Sunlit’s Map view near Füssen with sunrise at 72° and sunset at 288°.">
+      </a>
+      <figcaption>Here sunset is at 288°. Move the slider earlier to check the bearing while the sun is still up.</figcaption>
+    </figure>
+  </div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -285,21 +304,6 @@
   </nav>
 </div></footer>
 
-<!-- Funnel-Messung: Seitenaufruf -> App-Store-Klick.
-     Vercel Web Analytics ist cookielos; das Ereignis nennt nur den Platz des Knopfes. -->
-<script defer src="/_vercel/insights/script.js"></script>
-<script>
-(function(){
-  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
-  document.addEventListener('click',function(e){
-    var a=e.target.closest('a[href*="apps.apple.com"]');
-    if(!a)return;
-    va('event',{name:'appstore_click',data:{
-      placement:a.getAttribute('data-aso-cta')||'unmarked',
-      page:location.pathname
-    }});
-  },{capture:true,passive:true});
-})();
-</script>
+<script defer src="/analytics.js"></script>
 </body>
 </html>
