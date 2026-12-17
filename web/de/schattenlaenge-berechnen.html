@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schattenlänge und Schattenrichtung berechnen | Sunlit</title>
+<meta name="description" content="Berechne Schattenlänge und Richtung aus Höhe, Sonnenstand und Azimut. Bewege die Sonne und prüfe, wann der Schatten noch bis zu deinem Ziel reicht.">
+
+<meta property="og:locale" content="de_DE">
+
+<meta property="og:title" content="Schattenlänge und Schattenrichtung berechnen | Sunlit">
+<meta property="og:description" content="Berechne Schattenlänge und Richtung aus Höhe, Sonnenstand und Azimut. Bewege die Sonne und prüfe, wann der Schatten noch bis zu deinem Ziel reicht.">
+
+<meta name="twitter:title" content="Schattenlänge und Schattenrichtung berechnen | Sunlit">
+<meta name="twitter:description" content="Berechne Schattenlänge und Richtung aus Höhe, Sonnenstand und Azimut. Bewege die Sonne und prüfe, wann der Schatten noch bis zu deinem Ziel reicht.">
+
+<link rel="stylesheet" href="/aso-tokens.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/shadow-plan.css">
+<script type="module" src="/shadow-plan.js"></script>
+<link rel="alternate" hreflang="en" href="https://sunlit-app.vercel.app/shadow-length-calculator">
+<link rel="alternate" hreflang="de" href="https://sunlit-app.vercel.app/de/schattenlaenge-berechnen">
+<link rel="alternate" hreflang="x-default" href="https://sunlit-app.vercel.app/shadow-length-calculator">
+<!-- aso:head:start -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#382850">
+<meta name="apple-itunes-app" content="app-id=6804486604, app-argument=https://sunlit-app.vercel.app/de/schattenlaenge-berechnen">
+<link rel="canonical" href="https://sunlit-app.vercel.app/de/schattenlaenge-berechnen">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunlit">
+<meta property="og:url" content="https://sunlit-app.vercel.app/de/schattenlaenge-berechnen">
+<meta property="og:image" content="https://sunlit-app.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunlit für iPhone im App Store">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sunlit-app.vercel.app/og-image.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<!-- aso:head:end -->
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="14" fill="#0B1024"/>
+      <path d="M12 45a20 20 0 0 1 40 0" fill="none" stroke="#FFB020" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M8 45h48" stroke="#8FB8FF" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+      <circle cx="32" cy="25" r="7" fill="#FFB020"/>
+    </svg>
+    <b>Sunlit</b>
+  </a>
+  <nav>
+    <a class="home" href="/">Start</a>
+    <a href="/support">Support</a>
+    <a href="/privacy">Datenschutz</a>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Planung <a class="language" lang="en" hreflang="en" href="/shadow-length-calculator">English</a></p>
+  <h1>Schattenlänge berechnen</h1>
+  <p class="lead">Reicht der Schatten drei Meter weit? Bei 30° Sonnenhöhe wirft ein zwei Meter hoher Pfosten einen 3,46 Meter langen Schatten. Bei 60° sind es nur noch 1,15 Meter.</p>
+  <div class="plan">
+    <div class="visual">
+      <div id="plan-results">
+      <svg id="cross-section" viewBox="0 0 560 267" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="day" x2="0" y2="1">
+            <stop stop-color="#347AC9"/><stop offset="1" stop-color="#B8E5FF"/>
+          </linearGradient>
+          <linearGradient id="evening" x2="0" y2="1">
+            <stop stop-color="#261F56"/><stop offset=".47" stop-color="#AB5182"/>
+            <stop offset="1" stop-color="#FFAE52"/>
+          </linearGradient>
+          <radialGradient id="halo">
+            <stop stop-color="#FFF8BD"/><stop offset=".32" stop-color="#FFB12C" stop-opacity=".75"/>
+            <stop offset="1" stop-color="#FFAA1D" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="560" height="213" fill="url(#day)"/>
+        <rect id="dusk" width="560" height="213" fill="url(#evening)" opacity=".5"/>
+        <path fill="#161B44" opacity=".43" d="M0 142H28V113H50V162H139V135H172V151H262V170H319V148H350V164H366V124H401V150H449V185H528V160H560V213H0Z"/>
+        <path fill="#202350" d="M0 165H13V181H91V157H114V193H155V174H205V189H247V154H280V194H343V179H413V145L443 128L470 145V177H517V164H560V213H0Z"/>
+        <path stroke="#FFD27D" stroke-width="5" stroke-dasharray="6 7" d="M165 183H191M254 162H271M254 175H271M425 151H458M425 163H446M528 177H557"/>
+        <rect y="213" width="560" height="54" fill="#EDBC89"/>
+        <path d="M0 246H560" stroke="#AC7961" stroke-width="1.5" stroke-dasharray="1 12"/>
+        <path d="M0 246H560" stroke="#AC7961" stroke-width="8" stroke-dasharray="1 52"/>
+        <g id="sun" transform="translate(46.708 48.5)">
+          <circle r="63" fill="url(#halo)"/><circle r="13" fill="#FFF9C9"/>
+        </g>
+        <path id="ray" d="M46.708 48.5 L331.631 213" fill="none" stroke="#FFF6A3" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <line id="shade" x1="103" y1="213" x2="331.631" y2="213" stroke="#0B0E23" stroke-width="14"/>
+        <path id="post" d="M103 213 V81" stroke="#0B0E23" stroke-width="9"/>
+        <g id="marker" transform="translate(301 213)">
+          <path d="M0 -32 V25" stroke="white" stroke-width="2.5"/>
+          <circle cy="-32" r="8" fill="#0B0E23" stroke="white" stroke-width="4"/>
+        </g>
+        <g transform="translate(492 65)">
+          <circle r="45" fill="#0B1024" opacity=".85"/>
+          <path d="M-38 0H-33M33 0H38M0 38V33" stroke="#D5E4FF" stroke-width="2"/>
+          <text x="0" y="-26" font-size="15" font-weight="650" text-anchor="middle" fill="white">N</text>
+          <g id="bearing" transform="rotate(45)">
+            <path d="M0 -24L8 4L0 0L-8 4Z" fill="#FFB020"/>
+            <path d="M0 24L8 4L0 0L-8 4Z" fill="#F8F9FF" opacity=".55"/>
+          </g>
+        </g>
+      </svg>
+        <div role="status" aria-atomic="true">
+          <dl class="measures">
+            <div><dt>Schattenlänge</dt><dd data-reach>3,46 m</dd></div>
+            <div><dt>Richtung</dt><dd data-direction>45°</dd></div>
+            <div><dt>Grenzwinkel</dt><dd data-edge>33,69°</dd></div>
+          </dl>
+          <p id="verdict"
+             data-horizon="Am Horizont gibt es keine endliche Schattenlänge."
+             data-overhead="Die Sonne steht senkrecht über dem Pfosten. Der Schatten fällt direkt unter ihn."
+             data-touch="Der Schatten endet genau an der Markierung."
+             data-past="Der Schatten reicht {gap} über die Markierung hinaus."
+             data-short="Der Schatten endet {gap} vor der Markierung."
+          >Der Schatten reicht 0,46 m über die Markierung hinaus.</p>
+        </div>
+        <p id="cropped" hidden>Der Schatten reicht über das Bild hinaus. Die Zahl gibt seine gesamte Länge an.</p>
+      </div>
+      <p id="plan-error" role="alert" hidden>Gib für Höhe und Abstand 0,01 bis 1000 ein, für die Sonnenhöhe 0° bis 90° und für den Azimut 0° bis 360°. Nutze höchstens zwei Nachkommastellen und keine Tausendertrennzeichen.</p>
+    </div>
+    <form id="plan-inputs" hidden>
+      <label class="units">Einheit für beide Längen
+        <select name="units">
+          <option value="m">Meter</option>
+          <option value="ft">Fuß</option>
+        </select>
+      </label>
+      <div class="entries">
+        <label>Pfostenhöhe<input name="height" inputmode="decimal" required value="2"></label>
+        <label>Abstand zum Ziel<input name="distance" inputmode="decimal" required value="3"></label>
+        <label>Sonnenhöhe (°)<input name="altitude" inputmode="decimal" required value="30"></label>
+        <label>Sonnenazimut (°)<input name="azimuth" inputmode="decimal" required value="225"></label>
+      </div>
+      <label class="angle">Sonne vom Horizont bis zum Zenit bewegen
+        <input type="range" name="angle" min="0" max="90" step="0.01" value="30">
+      </label>
+      <div class="quick-angles">
+        <button type="button" data-angle="15">15°</button>
+        <button type="button" data-angle="30">30°</button>
+        <button type="button" data-angle="60">60°</button>
+        <button type="reset">Zurücksetzen</button>
+      </div>
+    </form>
+  </div>
+  <p class="plan-note">Die weiße Markierung liegt auf ebenem Boden in Schattenrichtung. Änderst du den Azimut, wandert sie mit. Beim Grenzwinkel steht die Sonne genau so hoch, dass der Schatten die Markierung gerade noch erreicht.</p>
+  <div class="cta">
+    <a class="aso-badge" href="https://apps.apple.com/de/app/id6804486604?ct=shadow-reach-de&amp;mt=8&amp;pt=128877661" data-aso-cta="shadow-reach-de">
+          <img src="/app-store-badge-de.svg" width="165" height="55" alt="Sunlit im App Store laden">
+        </a>
+    <p class="cta-note">Sunlit zeigt dir auf dem iPhone, wie hoch die Sonne heute an deinem Standort steht. Bewege den Zeitregler und beobachte, wie der Schatten wandert. Andere Orte und Tage gibt es mit Sunlit Pro.</p>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="doc-body">
+    <h2>Wie berechne ich die Länge und Richtung eines Schattens?</h2>
+    <p>Teile die Höhe des senkrechten Gegenstands durch den Tangens der Sonnenhöhe. Für den Pfosten aus dem Beispiel ergibt sich bei 30° eine Schattenlänge von 2 m ÷ tan(30°) ≈ 3,46 m.</p>
+    <p>Der <a href="https://gml.noaa.gov/grad/solcalc/azel.html" hreflang="en">Sonnenazimut</a> wird von Norden aus im Uhrzeigersinn gemessen. Addiere 180° und ziehe bei einem Ergebnis ab 360° eine volle Drehung ab. Steht die Sonne im Südwesten bei 225°, zeigt der Schatten nach Nordosten auf 45°.</p>
+    <p>Für den Grenzwinkel teilst du die Höhe durch den waagerechten Abstand und berechnest den Arkustangens in Grad. Bei zwei Metern Höhe und drei Metern Abstand sind das rund 33,69°. Steigt die Sonne höher, endet der Schatten vor der Markierung.</p>
+  </div>
+  <div class="tablewrap" style="max-width:44em">
+    <table class="two">
+      <thead><tr><th scope="col">Sonnenhöhe</th><th scope="col">Länge pro Meter Höhe</th><th scope="col">Pfosten mit 2 m Höhe</th></tr></thead>
+      <tbody>
+        <tr><td>60°</td><td class="n num">0,58 m</td><td class="n num">1,15 m</td></tr>
+        <tr><td>45°</td><td class="n num">1,00 m</td><td class="n num">2,00 m</td></tr>
+        <tr><td>30°</td><td class="n num">1,73 m</td><td class="n num">3,46 m</td></tr>
+        <tr><td>15°</td><td class="n num">3,73 m</td><td class="n num">7,46 m</td></tr>
+        <tr><td>5°</td><td class="n num">11,43 m</td><td class="n num">22,86 m</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="doc-body" style="margin-top:36px">
+    <h2>Welche Sonnenhöhe passt zur Rechnung?</h2>
+    <p>Nimm die scheinbare Höhe über dem Horizont. Die Atmosphäre lenkt das Licht leicht ab. Besonders bei tief stehender Sonne verändert ein kleiner Winkelunterschied die Schattenlänge deutlich. Bei 0° gibt es keinen endlichen Wert. Steht die Sonne im Zenit, ist die Länge null und die Richtung entfällt.</p>
+    <h2>Liegt mein Beet im Schatten des Zauns?</h2>
+    <p>Miss den Abstand vom Fuß des Zauns zum Beet in Schattenrichtung. Liegt dein Beet seitlich versetzt, prüfe, ob es auf der Schattenlinie eines anderen Zaunabschnitts liegt. Die Skizze setzt ebenen Boden und freie Sicht zur Sonne voraus. Ein Hang verändert die Länge. Ein Dach oder ein Bergrücken kann die Sonne ganz verdecken.</p>
+    <h2>Wie prüfe ich den Schatten für eine bestimmte Uhrzeit?</h2>
+    <p>In der Ansicht „Himmel“ zeigt Sunlit den Sonnenstand und die Schattenlänge für eine Einheit Höhe. Unter „Karte“ stellst du eine Höhe von 1 bis 100 Metern ein und bewegst den Zeitregler. Für heute an deinem Standort ist das kostenlos. Mit Sunlit Pro kannst du weitere Orte und Tage wählen und den Horizont vermessen.</p>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <div class="cta-band">
+    <div>
+      <h2>Verfolge den Schatten auf dem iPhone</h2>
+      <p>Vergleiche die Richtung beim Frühstück mit der Richtung eine Stunde vor Sonnenuntergang.</p>
+    </div>
+    <a class="aso-badge" href="https://apps.apple.com/de/app/id6804486604?ct=shadow-reach-end-de&amp;mt=8&amp;pt=128877661" data-aso-cta="shadow-reach-end-de">
+          <img src="/app-store-badge-de.svg" width="165" height="55" alt="Sunlit im App Store laden">
+        </a>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Sunlit &middot; Levin David Schwab</span>
+  <nav>
+    <a href="/">Startseite</a>
+    <a href="/garden-sun-hours" hreflang="en">Sonnenstunden im Garten (Englisch)</a>
+    <a href="/support">Support</a>
+    <a href="/privacy">Datenschutz</a>
+    <a href="/terms">Nutzungsbedingungen</a>
+  </nav>
+</div></footer>
+
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+  window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href*="apps.apple.com"]');
+    if(!a)return;
+    va('event',{name:'appstore_click',data:{
+      placement:a.getAttribute('data-aso-cta')||'unmarked',
+      page:location.pathname
+    }});
+  },{capture:true,passive:true});
+})();
+</script>
+</body>
+</html>
