@@ -47,6 +47,7 @@
 		63E7F330F2B91E1F2306BE58 /* SkyPaletteContrastTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01EBC17A651A7EF90AB366BE /* SkyPaletteContrastTests.swift */; };
 		6765ED59389C3ED1F4574F28 /* DatePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D835582A71FECE0C0B354D /* DatePickerSheet.swift */; };
 		6854C7C918BA7510D314D055 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 7E14650190E6F929FF9A56FF /* GoogleMobileAds */; };
+		68E2C5B562137FFC6132710A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F224EB00700AFD5B1E87F4C1 /* Localizable.xcstrings */; };
 		692DCF1B635E54977A72DE54 /* UVIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC0E721638F4E88BF8F425E /* UVIndex.swift */; };
 		69ED9BC56004334B25D0F6B6 /* AnnualCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F3F7ACAE1189EC2DFC4F428 /* AnnualCurve.swift */; };
 		6B28AA5BE49889C624697EAC /* Irradiance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A34256D28C1D38C65A64F652 /* Irradiance.swift */; };
@@ -640,6 +641,7 @@
 			buildConfigurationList = 8A38ECCA55466CB1316AB264 /* Build configuration list for PBXNativeTarget "SunlitWidgets" */;
 			buildPhases = (
 				755893E3EC4A12B017D64437 /* Sources */,
+				E9747BBABA3BECDAA560241A /* Resources */,
 				721C037A9DC6FF0B4731984C /* Frameworks */,
 			);
 			buildRules = (
@@ -813,6 +815,14 @@
 				D0A2480C3B73B72B54B2C53F /* PrivacyInfo.xcprivacy in Resources */,
 				5517BE3A23267173464421E2 /* Promotions.xcstrings in Resources */,
 				1FF2A007E491AEC4D19D5E66 /* cities.bin in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E9747BBABA3BECDAA560241A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68E2C5B562137FFC6132710A /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

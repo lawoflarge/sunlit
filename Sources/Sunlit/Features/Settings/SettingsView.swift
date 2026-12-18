@@ -878,7 +878,7 @@ struct SettingsView: View {
 
             Text(String(
                 localized: "settings.offline",
-                defaultValue: "Every astronomy calculation works on this device, including in aeroplane mode. Apple’s maps, new place time zones, Google advertising and optional app recommendations use a connection. Recommendations use anonymous aggregate counts, never your saved places or astronomy data. Pro removes Google advertising.",
+                defaultValue: "Every astronomy calculation works on this device, including in Airplane Mode. Apple’s maps, new place time zones, Google advertising and optional app recommendations use a connection. Recommendations use anonymous aggregate counts, never your saved places or astronomy data. Pro removes Google advertising.",
                 comment: "States the offline promise and what advertising changes about it"))
                 .font(SunlitType.caption)
                 .fixedSize(horizontal: false, vertical: true)

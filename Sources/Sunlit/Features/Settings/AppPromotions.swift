@@ -36,7 +36,7 @@ struct AppPromotionSection: View {
         }
         .tint(.primary)
         .alert(String(localized: "storeUnavailableTitle", defaultValue: "App Store unavailable", table: "Promotions"), isPresented: $showsStoreError) {
-            Button("OK", role: .cancel) {}
+            Button(String(localized: "storeUnavailableDismiss", defaultValue: "OK", table: "Promotions"), role: .cancel) {}
         } message: {
             Text(String(localized: "storeUnavailableMessage", defaultValue: "Please try again in a moment.", table: "Promotions"))
         }

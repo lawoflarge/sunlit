@@ -55,7 +55,7 @@ struct RootView: View {
             // zur Werbung zu widerrufen.
             SettingsView(isActive: tab == .settings && !showingPaywall)
                 .tabItem {
-                    Label(String(localized: "tab.settings", defaultValue: "Settings",
+                    Label(String(localized: "settings.title", defaultValue: "Settings",
                                  comment: "Tab title for the settings view"),
                           systemImage: "gearshape")
                 }

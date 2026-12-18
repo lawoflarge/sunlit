@@ -1,6 +1,138 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "NSCameraUsageDescription": {
+      "comment": "Explain the live AR overlay and the horizon sweep.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit uses the camera to show the paths of the sun and moon over the live view and help you trace the horizon."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit nutzt die Kamera, um die Bahnen von Sonne und Mond im Livebild zu zeigen und dir beim Nachzeichnen des Horizonts zu helfen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit utilise la caméra pour superposer les trajectoires du Soleil et de la Lune à l’image en direct et t’aider à tracer l’horizon."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit usa la fotocamera per mostrare i percorsi del Sole e della Luna sull’immagine in tempo reale e aiutarti a tracciare l’orizzonte."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit usa la cámara para superponer las trayectorias del Sol y la Luna a la imagen en directo y ayudarte a trazar el horizonte."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit usa la cámara para mostrar el recorrido del Sol y la Luna sobre la imagen en vivo y ayudarte a trazar el horizonte."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit gebruikt de camera om de baan van de zon en de maan op het livebeeld te tonen en je te helpen de horizon na te tekenen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit używa aparatu, aby pokazać tory Słońca i Księżyca na obrazie na żywo i pomóc Ci wyznaczyć linię horyzontu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlitでは、カメラの映像に太陽と月の軌道を重ねて表示したり、映像を見ながら地平線をなぞったりできます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Sunlit usa a câmera para mostrar a trajetória do Sol e da Lua na imagem ao vivo e ajudar você a traçar a linha do horizonte."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription": {
+      "comment": "Explain why local astronomy calculations use the current location.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit uses your location to calculate the positions of the sun and moon on your iPhone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit nutzt deinen Standort, um den Sonnen- und Mondstand auf deinem iPhone zu berechnen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit utilise ta localisation pour calculer la position du Soleil et de la Lune sur ton iPhone."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit usa la tua posizione per calcolare sul tuo iPhone dove si trovano il Sole e la Luna."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit usa tu ubicación para calcular en el iPhone la posición del Sol y la Luna."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit usa tu ubicación para calcular en tu iPhone dónde están el Sol y la Luna."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit gebruikt je locatie om op je iPhone de stand van de zon en de maan te berekenen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit używa Twojej lokalizacji, aby obliczyć na iPhonie położenie Słońca i Księżyca."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlitは、太陽と月の位置をiPhone上で計算するために現在地を使用します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Sunlit usa sua localização para calcular no iPhone a posição do Sol e da Lua."
+          }
+        }
+      }
+    },
     "NSUserTrackingUsageDescription": {
       "comment": "The ATT dialogue text. App Review reads it. It has to say what the reader gets from saying yes, and that saying no takes nothing away.",
       "extractionState": "manual",

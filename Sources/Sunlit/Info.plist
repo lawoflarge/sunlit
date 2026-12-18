@@ -54,9 +54,9 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Sunlit uses the camera to show the sun and moon paths over your real view, and to let you trace the skyline around you. The image stays on your device and is never recorded or sent anywhere.</string>
+	<string>Sunlit uses the camera to show the paths of the sun and moon over the live view and help you trace the horizon.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Sunlit uses your location to compute the sun and moon positions where you are standing. Everything is calculated on your device and your location never leaves it.</string>
+	<string>Sunlit uses your location to calculate the positions of the sun and moon on your iPhone.</string>
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-6563643868702361~3448225723</string>
 	<key>NSUserTrackingUsageDescription</key>
