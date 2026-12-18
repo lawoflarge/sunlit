@@ -62,9 +62,32 @@ public struct Place: Hashable, Codable, Identifiable, Sendable {
     /// wants, and getting it wrong by an offset is what puts sunrise on the
     /// wrong date near the international date line.
     public func startOfLocalDay(containing instant: Date) -> JulianDay {
+        JulianDay(date: localCalendar.startOfDay(for: instant))
+    }
+
+    public var localCalendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(identifier: timeZoneIdentifier) ?? .gmt
-        let midnight = calendar.startOfDay(for: instant)
-        return JulianDay(date: midnight)
+        return calendar
+    }
+
+    /// The interval ends at the next local midnight, including on days with a clock change.
+    public func localDay(containing instant: Date) -> DateInterval {
+        let calendar = localCalendar
+        return calendar.dateInterval(of: .day, for: instant)
+            ?? DateInterval(start: calendar.startOfDay(for: instant), duration: 86_400)
+    }
+
+    /// Keep a wall-clock selection when changing the date. If an hour is skipped,
+    /// move forward by the gap. A repeated hour resolves to its first occurrence.
+    public func localTime(on date: Date, hour: Int, minute: Int = 0, second: Int = 0) -> Date {
+        let calendar = localCalendar
+        var clock = calendar.dateComponents([.year, .month, .day], from: date)
+        clock.hour = hour
+        clock.minute = minute
+        clock.second = second
+        let target = calendar.date(from: clock)
+        let day = localDay(containing: date)
+        return min(max(target ?? day.start, day.start), day.end.addingTimeInterval(-1))
     }
 }

@@ -225,7 +225,7 @@ struct DayArc: View {
         var path = Path()
         var started = false
         for sample in report.samples {
-            let fraction = sample.instant.value - report.date.value
+            let fraction = report.fraction(at: sample.instant)
             guard fraction <= limit + 1e-9 else { break }
             let point = plot.point(fraction, altitude(sample))
             if started {
@@ -240,7 +240,7 @@ struct DayArc: View {
 
     private var noonFraction: Double? {
         guard let report, let noon = report.phases.solarNoon else { return nil }
-        let fraction = noon.value - report.date.value
+        let fraction = report.fraction(at: noon)
         guard fraction >= 0, fraction <= 1 else { return nil }
         return fraction
     }

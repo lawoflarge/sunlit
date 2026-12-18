@@ -355,23 +355,9 @@ struct MapPlanView: View {
 
     // MARK: Derived values
 
-    /// The instant the whole screen is drawn for.
-    ///
-    /// While the app follows the wall clock this is the timer's tick rather than
-    /// `Date()`, so the dependency is one SwiftUI can see and the live ray
-    /// actually redraws.
-    ///
-    /// A selected day that is not today has no "now" in it. `AppState.instant`
-    /// hands back the real clock whenever the scrubber is parked, so reading it
-    /// straight drew the sun's live position, the live shadow and the live sky
-    /// gradient on a screen whose sunrise and sunset belong to a different date.
-    /// Local noon is the instant the rest of the app falls back to for exactly
-    /// this reason.
+    /// Use the shared planning instant and refresh the live clock while visible.
     private var displayInstant: Date {
-        if state.scrubSeconds != nil { return state.instant }
-        if state.isToday { return clockTick }
-        return state.place.startOfLocalDay(containing: state.day).date
-            .addingTimeInterval(43_200)
+        state.scrubSeconds == nil && state.isToday ? clockTick : state.instant
     }
 
     /// What to call the ray that points at the sun's present direction.

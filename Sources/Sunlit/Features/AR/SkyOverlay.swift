@@ -371,25 +371,18 @@ extension ARScene {
             SkyPoint(azimuth: $0.moon.azimuth, altitude: $0.moon.altitude)
         }
 
-        // `DayReport` samples every ten minutes from local midnight, so every
-        // sixth entry is an exact local hour. Marks are kept only where the sun
-        // is near enough to the horizon to be worth labelling; below that they
-        // pile up underground.
-        //
-        // Floored at one because the stride is used as a modulus: if the core
-        // ever samples more coarsely than an hour this would be zero, and a
-        // remainder by zero traps rather than degrading.
+        // Use the clock at the selected place. Elapsed hours can land on
+        // half-hour marks after a daylight change on Lord Howe Island.
         let hourFormatter = DateFormatter()
         hourFormatter.locale = locale
         hourFormatter.timeZone = zone
         hourFormatter.setLocalizedDateFormatFromTemplate("j")
-        let samplesPerHour = max(1, Int(3600 / DayReport.samplePeriodSeconds))
-        for (index, sample) in report.samples.enumerated() where index % samplesPerHour == 0 {
-            guard index < report.samples.count - 1 else { continue }
-            guard sample.sun.altitude > -6 else { continue }
+        for sample in report.solarSamples.dropLast() where sample.apparentAltitude > -6 {
+            let time = Date(timeIntervalSince1970: sample.instant.date.timeIntervalSince1970.rounded())
+            guard calendar.component(.minute, from: time) == 0 else { continue }
             scene.sunHourMarks.append(HourMark(
-                point: SkyPoint(azimuth: sample.sun.azimuth, altitude: sample.sun.altitude),
-                label: hourFormatter.string(from: sample.instant.date)))
+                point: SkyPoint(azimuth: sample.azimuth, altitude: sample.apparentAltitude),
+                label: hourFormatter.string(from: time)))
         }
 
         // The reference days.

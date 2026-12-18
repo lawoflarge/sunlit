@@ -19,8 +19,8 @@ struct TimeScrubber: View {
 
     /// Where the selected instant sits in the plotted day, 0 to 1.
     @Binding var fraction: Double
-    /// Local midnight of the plotted day.
-    let dayStart: Date
+    /// Both local day boundaries in the selected place.
+    let day: DateInterval
     /// The place's own zone, so a user in Berlin reading Tokyo sees Tokyo's clock.
     let timeZone: TimeZone
     /// Ticks along the track. Sunrise, solar noon and sunset.
@@ -40,7 +40,7 @@ struct TimeScrubber: View {
     private static let stepSeconds: Double = 15 * 60
 
     private var instant: Date {
-        dayStart.addingTimeInterval(min(max(fraction, 0), 1) * 86400)
+        day.start.addingTimeInterval(min(max(fraction * day.duration, 0), day.duration - 1))
     }
 
     var body: some View {
@@ -169,7 +169,7 @@ struct TimeScrubber: View {
         .accessibilityValue(Text(SkyFormat.time(instant, in: timeZone)))
         .accessibilityHint(Text(SkyStrings.scrubberHint))
         .accessibilityAdjustableAction { direction in
-            let step = Self.stepSeconds / 86400
+            let step = Self.stepSeconds / day.duration
             switch direction {
             case .increment: fraction = min(fraction + step, 1)
             case .decrement: fraction = max(fraction - step, 0)

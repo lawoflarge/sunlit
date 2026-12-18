@@ -160,20 +160,9 @@ struct DataView: View {
 
     // MARK: Sky
 
-    /// The instant the sky is painted for.
-    ///
-    /// Following the wall clock is only meaningful on the day being lived
-    /// through. `AppState.instant` answers `Date()` whenever the scrubber is
-    /// idle, so on any other date the nearest sample in the selected day is one
-    /// of its two endpoints and the whole screen would be painted for midnight
-    /// whatever date was chosen. Sky and Map resolve it exactly this way.
+    /// Use the shared planning instant.
     private var displayInstant: Date {
-        if state.scrubSeconds != nil { return state.instant }
-        if state.isToday { return Date() }
-        return state.place
-            .startOfLocalDay(containing: state.day)
-            .date
-            .addingTimeInterval(43_200)
+        state.instant
     }
 
     /// The altitude the background is painted for. Taken from the day's own
@@ -247,7 +236,7 @@ struct DataDay: Sendable {
     static func compute(day: Date, place: Place) -> DataDay {
         let start = place.startOfLocalDay(containing: day)
         let report = DayReport.compute(date: start, place: place)
-        let localNoon = start.adding(days: 0.5)
+        let localNoon = JulianDay(date: place.localTime(on: day, hour: 12))
 
         var minimumSun = Double.infinity
         var minimumMoon = Double.infinity

@@ -1,4 +1,5 @@
 import SwiftUI
+import Observation
 import CrossPromotionUI
 import UIKit
 import UserNotifications
@@ -98,6 +99,65 @@ enum SunlitSettings {
 
 // MARK: - Event notifications
 
+@MainActor
+protocol ReminderCenter {
+    func pendingNotificationRequests() async -> [UNNotificationRequest]
+    func removePendingNotificationRequests(withIdentifiers identifiers: [String])
+    func add(_ request: UNNotificationRequest) async throws
+}
+
+extension UNUserNotificationCenter: ReminderCenter {}
+
+/// All settings views write to the same notification center. A canceled add can
+/// still succeed, so wait for it to settle before the next replacement starts.
+@MainActor
+@Observable
+final class ReminderSchedule {
+    static let shared = ReminderSchedule(center: UNUserNotificationCenter.current())
+    private let center: any ReminderCenter
+    @ObservationIgnored private var current: Task<Void, Never>?
+    private(set) var count: Int?
+
+    init(center: any ReminderCenter) {
+        self.center = center
+    }
+
+    @discardableResult
+    func replace(preparing requests: @escaping @MainActor () async -> [UNNotificationRequest]) -> Task<Void, Never> {
+        let previous = current
+        previous?.cancel()
+        count = nil
+        let task = Task { @MainActor [center, weak self] in
+            await previous?.value
+            guard !Task.isCancelled else { return }
+            let proposed = await requests()
+            guard !Task.isCancelled else { return }
+            let pending = await center.pendingNotificationRequests()
+            guard !Task.isCancelled else { return }
+            let old = pending.map(\.identifier).filter { $0.hasPrefix(SunlitEventNotifications.identifierPrefix) }
+            if !old.isEmpty { center.removePendingNotificationRequests(withIdentifiers: old) }
+
+            var accepted: [String] = []
+            for item in proposed {
+                guard !Task.isCancelled else { break }
+                do {
+                    try await center.add(item)
+                    accepted.append(item.identifier)
+                } catch {
+                    continue
+                }
+            }
+            if Task.isCancelled {
+                if !accepted.isEmpty { center.removePendingNotificationRequests(withIdentifiers: accepted) }
+                return
+            }
+            self?.count = accepted.count
+        }
+        current = task
+        return task
+    }
+}
+
 /// Sunrise, sunset, golden hour and full moon, scheduled locally.
 ///
 /// Every time comes from `DayReport`, which is the same computation the rest of
@@ -134,40 +194,27 @@ enum SunlitEventNotifications {
         return granted ?? false
     }
 
-    /// Removes only this app's event notifications, by prefix.
-    ///
-    /// Not `removeAllPendingNotificationRequests`, which would also throw away
-    /// anything another part of the app had scheduled. It owns none today, and
-    /// a helper that quietly breaks when it does is a trap.
-    static func cancelAll() async {
-        let center = UNUserNotificationCenter.current()
-        let pending = await center.pendingNotificationRequests()
-        let mine = pending.map(\.identifier).filter { $0.hasPrefix(identifierPrefix) }
-        guard !mine.isEmpty else { return }
-        center.removePendingNotificationRequests(withIdentifiers: mine)
-    }
-
-    /// Rebuilds the whole schedule for a place. Cheap to call again.
-    @discardableResult
-    static func reschedule(selection: Selection, place: Place) async -> Int {
-        await cancelAll()
-        guard !selection.isEmpty else { return 0 }
-
+    static func requests(selection: Selection, place: Place) async -> [UNNotificationRequest] {
         let days = horizonDays
         // A day report is several thousand ephemeris evaluations, so a week of
         // them stays off the main thread. Place and DayReport are both Sendable.
-        let reports: [DayReport] = await Task.detached(priority: .utility) {
+        let computation = Task.detached(priority: .utility) {
             var out: [DayReport] = []
             out.reserveCapacity(days)
-            let start = Date()
-            for offset in 0..<days {
-                let day = start.addingTimeInterval(Double(offset) * 86400)
-                out.append(DayReport.compute(
-                    date: place.startOfLocalDay(containing: day),
-                    place: place))
+            var day = place.localDay(containing: Date())
+            for _ in 0..<days {
+                guard !Task.isCancelled else { break }
+                out.append(DayReport.compute(date: JulianDay(date: day.start), place: place))
+                day = place.localDay(containing: day.end)
             }
             return out
-        }.value
+        }
+        let reports = await withTaskCancellationHandler {
+            await computation.value
+        } onCancel: {
+            computation.cancel()
+        }
+        guard !Task.isCancelled else { return [] }
 
         let zone = TimeZone(identifier: place.timeZoneIdentifier) ?? .current
         let now = Date()
@@ -200,26 +247,14 @@ enum SunlitEventNotifications {
                 // At moonrise when there is one, because that is when it is
                 // worth walking outside. Roughly one calendar day a month has
                 // no moonrise in it at all, and those fall back to the evening.
-                let time = report.moonrise?.date ?? eveningInstant(of: report, zone: zone)
+                let time = report.moonrise?.date ?? place.localTime(on: report.date.date.addingTimeInterval(1), hour: 21)
                 requests.append(request(
                     key: "fullmoon", dayIndex: dayIndex, slot: 0,
                     title: fullMoonTitle, at: time, now: now, zone: zone, place: place))
             }
         }
 
-        let scheduled = Array(requests.compactMap { $0 }.prefix(maximumRequests))
-        let center = UNUserNotificationCenter.current()
-        for item in scheduled {
-            try? await center.add(item)
-        }
-        return scheduled.count
-    }
-
-    private static func eveningInstant(of report: DayReport, zone: TimeZone) -> Date {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = zone
-        let midnight = report.date.date
-        return calendar.date(byAdding: .hour, value: 21, to: midnight) ?? midnight
+        return Array(requests.compactMap { $0 }.prefix(maximumRequests))
     }
 
     private static func request(
@@ -283,6 +318,7 @@ struct SettingsView: View {
 
     @Environment(AppState.self) private var state
     @Environment(\.openURL) private var openURL
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.displayScale) private var displayScale
 
     /// The purchase layer the app injects at launch, if it did. Restoring has to
@@ -306,7 +342,6 @@ struct SettingsView: View {
     @AppStorage("settings.notify.fullMoon") private var notifyFullMoon = false
 
     @State private var authorisation: UNAuthorizationStatus = .notDetermined
-    @State private var scheduledCount: Int?
 
     /// Named here so the catalogue carries "\(horizonDays)" rather than the
     /// fully qualified Swift symbol, which a translator can neither read nor
@@ -374,15 +409,19 @@ struct SettingsView: View {
             if injectedPurchases == nil, ownedPurchases == nil {
                 ownedPurchases = StoreService(gate: state.pro)
             }
-            authorisation = await SunlitEventNotifications.authorisationStatus()
             // A skyline belongs to a coordinate, so a place that was swept
             // before this session gets its measurement back.
             if state.place.horizonProfile == nil, let stored = store.profile(for: state.place) {
                 state.place.horizonProfile = stored
             }
         }
-        .task(id: scheduleSignature) {
-            await applySchedule()
+        .onChange(of: scheduleSignature, initial: true) {
+            applySchedule()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Returning from system settings can change alert permission
+            // without touching the event switches or recreating this tab.
+            if phase == .active, isActive { applySchedule() }
         }
     }
 
@@ -605,7 +644,7 @@ struct SettingsView: View {
                     comment: "States how far ahead notifications are scheduled and why"))
                     .font(SunlitType.caption)
                     .fixedSize(horizontal: false, vertical: true)
-                if let scheduledCount {
+                if let scheduledCount = ReminderSchedule.shared.count {
                     Text(String(
                         localized: "settings.notifications.count",
                         defaultValue: "Waiting: \(scheduledCount)",
@@ -662,10 +701,10 @@ struct SettingsView: View {
                comment: "Button that opens this app's page in the system settings")
     }
 
-    /// Everything the schedule depends on, in one value, so `task(id:)` rebuilds
-    /// it exactly when something it reads has changed.
+    /// Settings changes outlive the presenting view, including a final toggle off.
     private var scheduleSignature: String {
         [
+            state.pro.hasSettled ? "1" : "0",
             state.pro.allows(.notifications) ? "1" : "0",
             notifySunrise ? "1" : "0",
             notifySunset ? "1" : "0",
@@ -678,22 +717,26 @@ struct SettingsView: View {
     }
 
     @MainActor
-    private func applySchedule() async {
-        guard state.pro.allows(.notifications), !selection.isEmpty else {
-            await SunlitEventNotifications.cancelAll()
-            scheduledCount = 0
-            return
+    private func applySchedule() {
+        // A pending entitlement check must not clear an owner's reminders.
+        guard !state.isCaptureMode, state.pro.hasSettled || selection.isEmpty else { return }
+        let enabled = state.pro.allows(.notifications)
+        let selected = selection
+        let place = state.place
+        ReminderSchedule.shared.replace {
+            guard enabled else { return [] }
+            var status = await SunlitEventNotifications.authorisationStatus()
+            guard !Task.isCancelled else { return [] }
+            if status == .notDetermined && !selected.isEmpty {
+                _ = await SunlitEventNotifications.requestAuthorisation()
+                guard !Task.isCancelled else { return [] }
+                status = await SunlitEventNotifications.authorisationStatus()
+                guard !Task.isCancelled else { return [] }
+            }
+            authorisation = status
+            guard !selected.isEmpty, status == .authorized || status == .provisional else { return [] }
+            return await SunlitEventNotifications.requests(selection: selected, place: place)
         }
-        if authorisation == .notDetermined {
-            _ = await SunlitEventNotifications.requestAuthorisation()
-            authorisation = await SunlitEventNotifications.authorisationStatus()
-        }
-        guard authorisation == .authorized || authorisation == .provisional else {
-            scheduledCount = 0
-            return
-        }
-        scheduledCount = await SunlitEventNotifications.reschedule(
-            selection: selection, place: state.place)
     }
 
     // MARK: Purchase

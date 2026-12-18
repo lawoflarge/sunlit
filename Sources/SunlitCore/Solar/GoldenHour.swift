@@ -76,7 +76,7 @@ public enum GoldenHour {
         upper: Double
     ) -> (morning: Window?, evening: Window?) {
         let dayStart = date
-        let dayEnd = date.adding(days: 1)
+        let dayEnd = solarDay?.end ?? date.adding(days: 1)
 
         // The band edges are geometric altitudes, so the sweep's unrefracted
         // value is the one to compare, as everywhere else in this layer.

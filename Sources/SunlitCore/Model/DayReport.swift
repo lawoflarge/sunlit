@@ -14,6 +14,12 @@ import Foundation
 public struct DayReport: Sendable {
 
     public let date: JulianDay
+    public let end: JulianDay
+
+    public func fraction(at instant: JulianDay) -> Double {
+        (instant.value - date.value) / (end.value - date.value)
+    }
+
     public let place: Place
 
     public let phases: Twilight.Phases
@@ -57,17 +63,23 @@ public struct DayReport: Sendable {
     /// figures below can be answered later without sweeping the day again.
     private let solarDay: SolarDay
 
+    /// Five-minute grid for clock-hour labels on abbreviated local days.
+    public var solarSamples: [SolarDay.Sample] { solarDay.samples }
+
     /// Computes a day.
     ///
     /// - Parameter date: local midnight of the day wanted, as a Julian day in
     ///   Universal Time. `Place.startOfLocalDay(containing:)` produces it.
     public static func compute(date: JulianDay, place: Place) -> DayReport {
         let geographic = place.geographic
-        let end = date.adding(days: 1)
+        // Converting an astronomical midnight back to Date can put it a few
+        // microseconds before the boundary. Resolve inside the intended day.
+        let local = place.localDay(containing: date.date.addingTimeInterval(1))
+        let end = date.adding(seconds: local.duration)
 
         // The one sweep. Handing it to all three solar solves is the difference
         // between one pass over the day and six.
-        let solarDay = SolarDay(start: date, place: geographic)
+        let solarDay = SolarDay(start: date, place: geographic, duration: local.duration)
 
         let phases = Twilight.phases(date: date, place: geographic, solarDay: solarDay)
         let golden = GoldenHour.golden(date: date, place: geographic, solarDay: solarDay)
@@ -87,7 +99,7 @@ public struct DayReport: Sendable {
             altitude: { moonAltitude(at: $0, place: geographic) },
             target: { moonRiseAltitude(at: $0) })
 
-        let noon = date.adding(days: 0.5)
+        let noon = JulianDay(date: place.localTime(on: local.start, hour: 12))
         let noonMoment = SkyMoment.at(noon, place: place)
 
         // The drawing grid is every second sample of the shared sweep, so the
@@ -96,8 +108,8 @@ public struct DayReport: Sendable {
         let stride = max(1, Int((samplePeriodSeconds / solarDay.stepSeconds).rounded()))
         var samples: [Sample] = []
         samples.reserveCapacity(solarDay.samples.count / stride + 1)
-        for index in Swift.stride(from: 0, to: solarDay.samples.count, by: stride) {
-            let swept = solarDay.samples[index]
+        for (index, swept) in solarDay.samples.enumerated() {
+            guard index.isMultiple(of: stride) || index == solarDay.samples.count - 1 else { continue }
             samples.append(Sample(
                 instant: swept.instant,
                 sun: Coordinates.Horizontal(
@@ -118,6 +130,7 @@ public struct DayReport: Sendable {
 
         return DayReport(
             date: date,
+            end: end,
             place: place,
             phases: phases,
             goldenHour: golden,
@@ -145,7 +158,9 @@ public struct DayReport: Sendable {
 
     /// The Milky Way window for the night that begins on this day.
     public func milkyWayVisibility() -> MilkyWay.Visibility {
-        MilkyWay.visibility(night: date, place: place.geographic)
+        // The visibility solver starts at the preceding solar noon. The
+        // midnight at the end of the selected date belongs to its evening.
+        MilkyWay.visibility(night: end, place: place.geographic)
     }
 
     /// What a measured skyline does to the day.
@@ -167,9 +182,9 @@ public struct DayReport: Sendable {
         let geographic = place.geographic
         return Terrain(
             obstructionPeriods: Shadow.obstructionPeriods(
-                date: date, place: geographic, profile: profile),
-            sunrise: Shadow.localSunrise(date: date, place: geographic, profile: profile),
-            sunset: Shadow.localSunset(date: date, place: geographic, profile: profile))
+                date: date, place: geographic, profile: profile, dayEnd: end),
+            sunrise: Shadow.localSunrise(date: date, place: geographic, profile: profile, dayEnd: end),
+            sunset: Shadow.localSunset(date: date, place: geographic, profile: profile, dayEnd: end))
     }
 
     /// Change in day length from the previous day, in seconds. Positive while
@@ -180,7 +195,10 @@ public struct DayReport: Sendable {
     /// daily, so it is computed honestly rather than approximated: it is just
     /// not computed until it is asked for.
     public func dayLengthChange() -> TimeInterval {
-        let yesterday = Twilight.phases(date: date.adding(days: -1), place: place.geographic)
+        let previous = place.localDay(containing: date.date.addingTimeInterval(-1))
+        let start = JulianDay(date: previous.start)
+        let sweep = SolarDay(start: start, place: place.geographic, duration: previous.duration)
+        let yesterday = Twilight.phases(date: start, place: place.geographic, solarDay: sweep)
         return phases.dayLength - yesterday.dayLength
     }
 
