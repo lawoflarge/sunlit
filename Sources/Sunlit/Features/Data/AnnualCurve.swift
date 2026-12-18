@@ -216,7 +216,8 @@ struct AnnualYear: Sendable {
         /// Declination at local noon. One evaluation, used to place the four
         /// events; the altitude curve does not depend on it.
         func noonDeclination(dayIndex: Int) -> Double {
-            SkyMoment.at(localMidnight(dayIndex: dayIndex).adding(days: 0.5), place: place)
+            let noon = place.localTime(on: date(dayIndex: dayIndex), hour: 12)
+            return SkyMoment.at(JulianDay(date: noon), place: place)
                 .sunEquatorial.declination
         }
 

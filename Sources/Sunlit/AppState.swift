@@ -14,12 +14,17 @@ final class AppState {
 
     /// Where. Defaults to a fixed place so the app is useful before location
     /// permission is answered, and is replaced the moment it is granted.
-    var place: Place
+    var place: Place {
+        didSet {
+            guard !isCaptureMode, oldValue.timeZoneIdentifier != place.timeZoneIdentifier else { return }
+            rebaseDay(from: oldValue)
+        }
+    }
 
     /// Which local day is selected.
     var day: Date
 
-    /// Where the scrubber sits within that day, in seconds from local midnight.
+    /// Seconds from the selected date, which can be a local noon or midnight.
     /// `nil` means the app is following the real clock, which is the state it
     /// starts in and returns to.
     var scrubSeconds: TimeInterval?
@@ -50,16 +55,37 @@ final class AppState {
 
     init(place: Place, pro: ProGate = ProGate()) {
         self.place = place
-        self.day = Calendar.current.startOfDay(for: Date())
+        self.day = Date()
         self.scrubSeconds = nil
         self.pro = pro
         self.isCurrentLocation = true
     }
 
+    /// A live clock follows today in the new zone. A planned date keeps its
+    /// year, month and day, plus the time chosen on the scrubber.
+    private func rebaseDay(from previous: Place) {
+        let calendar = previous.localCalendar
+        if scrubSeconds == nil && calendar.isDateInToday(day) {
+            day = Date()
+            return
+        }
+
+        let clock = calendar.dateComponents([.hour, .minute, .second], from: instant)
+        var date = calendar.dateComponents([.year, .month, .day], from: day)
+        date.hour = 12
+        guard let target = place.localCalendar.date(from: date) else { return }
+        day = target
+        if scrubSeconds != nil {
+            let time = place.localTime(on: target, hour: clock.hour ?? 12,
+                                       minute: clock.minute ?? 0, second: clock.second ?? 0)
+            scrubSeconds = time.timeIntervalSince(target)
+        }
+    }
+
     /// The instant the whole interface is currently showing.
     var instant: Date {
-        guard let scrubSeconds else { return Date() }
-        return day.addingTimeInterval(scrubSeconds)
+        if let scrubSeconds { return day.addingTimeInterval(scrubSeconds) }
+        return isToday ? Date() : place.localTime(on: day, hour: 12)
     }
 
     var julianDay: JulianDay { JulianDay(date: instant) }
@@ -87,6 +113,7 @@ final class AppState {
 
     /// Moves the scrubber, which stops following the clock.
     func scrub(toSecondsSinceMidnight seconds: TimeInterval) {
-        scrubSeconds = min(max(0, seconds), 86400)
+        let window = place.localDay(containing: day)
+        scrubSeconds = window.start.timeIntervalSince(day) + min(max(0, seconds), window.duration - 1)
     }
 }

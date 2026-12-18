@@ -408,7 +408,7 @@ enum SunlitEntryBuilder {
         let start = place.startOfLocalDay(containing: instant)
         return [
             report(date: start, place: place),
-            report(date: start.adding(days: 1), place: place)
+            report(date: JulianDay(date: place.localDay(containing: instant).end), place: place)
         ]
     }
 
@@ -575,7 +575,7 @@ enum SunlitEntryBuilder {
         let needsTomorrow = !found.contains { $0.date > instant }
             || !windows.contains { $0.end > instant }
         if needsTomorrow {
-            days.append(report(date: start.adding(days: 1), place: place))
+            days.append(report(date: JulianDay(date: place.localDay(containing: instant).end), place: place))
             found = events(in: days)
             windows = goldenWindows(in: days)
         }

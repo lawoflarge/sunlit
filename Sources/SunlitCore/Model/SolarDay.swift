@@ -60,17 +60,17 @@ public struct SolarDay: Sendable {
     public init(
         start: JulianDay,
         place: Coordinates.Geographic,
-        stepSeconds: Double = 300
+        stepSeconds: Double = 300,
+        duration: TimeInterval = 86_400
     ) {
         self.start = start
         self.place = place
-        self.stepSeconds = stepSeconds
-
-        let count = max(2, Int((86400.0 / stepSeconds).rounded()))
+        let count = max(2, Int((duration / stepSeconds).rounded()))
+        self.stepSeconds = duration / Double(count)
         var swept: [Sample] = []
         swept.reserveCapacity(count + 1)
         for i in 0...count {
-            let instant = start.adding(seconds: Double(i) * stepSeconds)
+            let instant = start.adding(seconds: Double(i) * self.stepSeconds)
             let solar = SolarPositionSPA.evaluate(julianDay: instant, place: place)
             swept.append(Sample(
                 instant: instant,

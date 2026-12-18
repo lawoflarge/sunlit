@@ -69,7 +69,7 @@ public enum Twilight {
         solarDay: SolarDay? = nil
     ) -> Phases {
         let dayStart = date
-        let dayEnd = date.adding(days: 1)
+        let dayEnd = solarDay?.end ?? date.adding(days: 1)
 
         // One shared sweep. The four thresholds are bracketed against the same
         // samples, so the sun is evaluated once per instant rather than four

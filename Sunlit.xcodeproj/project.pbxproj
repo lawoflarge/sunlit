@@ -27,6 +27,7 @@
 		2BCDB014157485A9FB5308E5 /* MoonCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA95C4D09696F19F36DDC696 /* MoonCalendar.swift */; };
 		2BD4A45A79768C4D6AEA75BA /* SkyOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 876889284EB815C0FF0C87BF /* SkyOverlay.swift */; };
 		35C65B69929F0570EEE9A4AC /* MoonTables.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0194299370B1232B5766EFD2 /* MoonTables.swift */; };
+		363A892CF5421F9B4869F2E4 /* ReminderScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1DA5BF7EC0A89A1ACE2AF27 /* ReminderScheduleTests.swift */; };
 		366213731D628048BAB54C30 /* SunlitCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5630B21E105C066E818F4E8A /* SunlitCore.framework */; };
 		38DD70C80A597F89C33845E9 /* AdsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 478093BE8E1C630B889BDE2A /* AdsController.swift */; };
 		395AA980F2C9ABD3342F3B93 /* WidgetProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 550FC459345CF1BF0A76A8E4 /* WidgetProvider.swift */; };
@@ -237,6 +238,7 @@
 		9B15DA6C6387D9A51967019D /* SkyColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyColors.swift; sourceTree = "<group>"; };
 		9B4FCBE3B1295A709ADC27DB /* AdBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdBannerView.swift; sourceTree = "<group>"; };
 		9EB60DA73F75A6AC7544534B /* ProGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProGate.swift; sourceTree = "<group>"; };
+		A1DA5BF7EC0A89A1ACE2AF27 /* ReminderScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderScheduleTests.swift; sourceTree = "<group>"; };
 		A34256D28C1D38C65A64F652 /* Irradiance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Irradiance.swift; sourceTree = "<group>"; };
 		A61C0B66DBC7ECFF54B1F27C /* DirectionRays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DirectionRays.swift; sourceTree = "<group>"; };
 		A63759296B476792D9111CF8 /* SkyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyView.swift; sourceTree = "<group>"; };
@@ -616,6 +618,7 @@
 			isa = PBXGroup;
 			children = (
 				1E78832D3522D29AEFAAFA09 /* ProGateTests.swift */,
+				A1DA5BF7EC0A89A1ACE2AF27 /* ReminderScheduleTests.swift */,
 				01EBC17A651A7EF90AB366BE /* SkyPaletteContrastTests.swift */,
 			);
 			path = SunlitAppTests;
@@ -821,6 +824,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D0B3167151155853FEC67B1F /* ProGateTests.swift in Sources */,
+				363A892CF5421F9B4869F2E4 /* ReminderScheduleTests.swift in Sources */,
 				63E7F330F2B91E1F2306BE58 /* SkyPaletteContrastTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -964,6 +968,7 @@
 		40B9FCDDB167C1B05207C633 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = SunlitRidge;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Distribution";
@@ -986,6 +991,7 @@
 		46221D867A4AC77873444E6B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = SunlitRidge;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Distribution";
@@ -1040,7 +1046,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				CROSS_PROMOTION_BASE_URL = "https://zovzimsewjkjmazckhua.supabase.co/functions/v1/cross-promotion";
-				CURRENT_PROJECT_VERSION = 1787924917;
+				CURRENT_PROJECT_VERSION = 1797610654;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = R95M36AU2X;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1062,7 +1068,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1178,7 +1184,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				CROSS_PROMOTION_BASE_URL = "https://zovzimsewjkjmazckhua.supabase.co/functions/v1/cross-promotion";
-				CURRENT_PROJECT_VERSION = 1787924917;
+				CURRENT_PROJECT_VERSION = 1797610654;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = R95M36AU2X;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1194,7 +1200,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

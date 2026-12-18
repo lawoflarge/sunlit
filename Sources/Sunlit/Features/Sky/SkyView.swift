@@ -40,7 +40,7 @@ struct SkyView: View {
     /// Seconds into the local day the reader last chose with the scrubber, kept across a
     /// change of place or date so that the hour is not thrown away. Nil while the app is
     /// following the clock. The Now button is the only thing that clears it.
-    @State private var heldHour: Double?
+    @State private var heldHour: DateComponents?
 
     @State private var showingPlacePicker = false
     @State private var showingDatePicker = false
@@ -48,11 +48,11 @@ struct SkyView: View {
 
     var body: some View {
         let zone = TimeZone(identifier: state.place.timeZoneIdentifier) ?? .current
-        let dayStart = dayStartDate
+        let day = state.place.localDay(containing: state.day)
         let instant = displayInstant
         let moment = SkyMoment.at(JulianDay(date: instant), place: state.place)
         let altitude = moment.sun.altitude
-        let fraction = min(max(instant.timeIntervalSince(dayStart) / 86400, 0), 1)
+        let fraction = min(max(instant.timeIntervalSince(day.start) / day.duration, 0), 1)
 
         return ScrollView {
             VStack(alignment: .leading, spacing: 22) {
@@ -79,8 +79,8 @@ struct SkyView: View {
                     TimeScrubber(
                         fraction: Binding(
                             get: { fraction },
-                            set: { scrub(to: $0, dayStart: dayStart) }),
-                        dayStart: dayStart,
+                            set: { scrub(to: $0, day: day) }),
+                        day: day,
                         timeZone: zone,
                         marks: marks,
                         isLive: state.scrubSeconds == nil && state.isToday,
@@ -135,37 +135,14 @@ struct SkyView: View {
 
     // MARK: The selected instant
 
-    /// Local midnight of the selected day, in the selected place's own zone. This is the
-    /// window the arc is drawn over and the window the scrubber runs across.
-    private var dayStartDate: Date {
-        state.place.startOfLocalDay(containing: state.day).date
-    }
-
-    /// What the whole screen is showing.
-    ///
-    /// Following the clock is only meaningful on the day being lived through, so a
-    /// selected day that is not today shows local noon until it is scrubbed. Without that
-    /// the app would answer a question about the fourteenth with the position of the sun
-    /// right now.
+    /// Use the shared planning instant and refresh the live clock while visible.
     private var displayInstant: Date {
-        if state.scrubSeconds != nil { return state.instant }
-        if state.isToday { return tick }
-        return dayStartDate.addingTimeInterval(43_200)
+        state.scrubSeconds == nil && state.isToday ? tick : state.instant
     }
 
-    /// Writes the scrubber's position back as an offset from `AppState.day`, which is what
-    /// every other view resolves the shared instant through.
-    ///
-    /// Assigned rather than passed through `AppState.scrub(toSecondsSinceMidnight:)`,
-    /// because that helper clamps to a single day measured from the device's midnight. The
-    /// offset between the device's midnight and the selected place's midnight can be up to
-    /// fourteen hours in either direction, and clamping it would pin the scrubber to one
-    /// end of the track for anyone scouting a distant location.
-    private func scrub(to fraction: Double, dayStart: Date) {
-        let clamped = min(max(fraction, 0), 1)
-        let target = dayStart.addingTimeInterval(clamped * 86400)
-        state.scrubSeconds = target.timeIntervalSince(state.day)
-        heldHour = clamped * 86400
+    private func scrub(to fraction: Double, day: DateInterval) {
+        state.scrub(toSecondsSinceMidnight: fraction * day.duration)
+        heldHour = state.place.localCalendar.dateComponents([.hour, .minute, .second], from: state.instant)
     }
 
     /// Back to today, live. The one control that always means the same thing.
@@ -179,7 +156,7 @@ struct SkyView: View {
         // Cleared before the day moves, so that the alignment this triggers cannot read a
         // held hour that this button exists to discard.
         heldHour = nil
-        state.day = state.place.startOfLocalDay(containing: Date()).date
+        state.day = state.place.localDay(containing: Date()).start
         state.resumeLiveTime()
         tick = Date()
     }
@@ -196,17 +173,14 @@ struct SkyView: View {
         // throw it away the moment the chosen day happens to be today. The first
         // capture came out at the wall clock time for exactly this reason.
         guard !state.isCaptureMode else { return }
-        let dayStart = dayStartDate
-        if let heldHour {
-            state.scrubSeconds = dayStart
-                .addingTimeInterval(heldHour)
-                .timeIntervalSince(state.day)
+        if let heldHour, let hour = heldHour.hour {
+            let time = state.place.localTime(on: state.day, hour: hour,
+                                             minute: heldHour.minute ?? 0, second: heldHour.second ?? 0)
+            state.scrubSeconds = time.timeIntervalSince(state.day)
         } else if state.isToday {
             state.resumeLiveTime()
         } else {
-            state.scrubSeconds = dayStart
-                .addingTimeInterval(43_200)
-                .timeIntervalSince(state.day)
+            state.scrubSeconds = state.place.localTime(on: state.day, hour: 12).timeIntervalSince(state.day)
         }
     }
 
@@ -260,22 +234,27 @@ struct SkyView: View {
     private func followTheClock() async {
         while !Task.isCancelled {
             try? await Task.sleep(nanoseconds: 1_000_000_000)
-            if state.scrubSeconds == nil, state.isToday {
-                tick = Date()
+            if state.scrubSeconds == nil {
+                let now = Date()
+                let calendar = state.place.localCalendar
+                if calendar.isDate(tick, inSameDayAs: state.day),
+                   !calendar.isDate(now, inSameDayAs: state.day) {
+                    state.day = now
+                }
+                tick = now
             }
         }
     }
 
     private var marks: [TimeScrubber.Mark] {
         guard let report else { return [] }
-        let origin = report.date.value
         return [
             ("sunrise", report.phases.sunrise),
             ("noon", report.phases.solarNoon),
             ("sunset", report.phases.sunset)
         ].compactMap { name, moment in
             guard let moment else { return nil }
-            let fraction = moment.value - origin
+            let fraction = report.fraction(at: moment)
             guard fraction >= 0, fraction <= 1 else { return nil }
             return TimeScrubber.Mark(id: name, fraction: fraction)
         }

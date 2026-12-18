@@ -41,6 +41,7 @@ struct DatePickerSheet: View {
                     Text(pickerLabel)
                 }
                 .datePickerStyle(.graphical)
+                .environment(\.timeZone, placeCalendar.timeZone)
                 .labelsHidden()
                 .accessibilityLabel(Text(pickerLabel))
 
@@ -169,11 +170,11 @@ struct DatePickerSheet: View {
     }
 
     private var selectedDayIsToday: Bool {
-        placeCalendar.isDateInToday(localInstant(for: selection))
+        placeCalendar.isDateInToday(selection)
     }
 
     private func commit() {
-        state.day = localInstant(for: selection)
+        state.day = state.place.localTime(on: selection, hour: 12)
         // A day change moves the whole app; leaving the scrubber where it was
         // would show yesterday's clock time on a new date without saying so.
         state.resumeLiveTime()
@@ -182,36 +183,13 @@ struct DatePickerSheet: View {
 
     // MARK: Time
 
-    private var placeCalendar: Calendar {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone(identifier: state.place.timeZoneIdentifier) ?? .current
-        return calendar
-    }
-
-    /// The day the finger landed on, expressed in the place's own clock.
-    ///
-    /// The calendar hands back an instant in the device's time zone, and the
-    /// place may be twelve hours away, so the year, month and day are taken and
-    /// rebuilt at local noon. Noon rather than midnight because a handful of
-    /// zones have no midnight on the day they enter summer time, and a date
-    /// built on an hour that does not exist comes back as the wrong day.
-    private func localInstant(for date: Date) -> Date {
-        let fields = Calendar.current.dateComponents([.year, .month, .day], from: date)
-        var target = DateComponents()
-        target.year = fields.year
-        target.month = fields.month
-        target.day = fields.day
-        target.hour = 12
-        return placeCalendar.date(from: target) ?? date
-    }
+    private var placeCalendar: Calendar { state.place.localCalendar }
 
     /// The chosen day at the same clock time the app is currently showing.
     private var previewInstant: Date {
-        let current = state.instant
-        let midnight = state.place.startOfLocalDay(containing: current).date
-        let secondsIntoDay = current.timeIntervalSince(midnight)
-        let chosenMidnight = state.place.startOfLocalDay(containing: localInstant(for: selection)).date
-        return chosenMidnight.addingTimeInterval(secondsIntoDay)
+        let clock = placeCalendar.dateComponents([.hour, .minute, .second], from: state.instant)
+        return state.place.localTime(on: selection, hour: clock.hour ?? 12,
+                                     minute: clock.minute ?? 0, second: clock.second ?? 0)
     }
 
     // MARK: Text

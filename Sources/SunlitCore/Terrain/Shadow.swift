@@ -136,12 +136,13 @@ public enum Shadow {
     private static func skylineOutcome(
         date: JulianDay,
         place: Coordinates.Geographic,
-        profile: HorizonProfile
+        profile: HorizonProfile,
+        end: JulianDay
     ) -> RiseSet.Outcome {
         let memo = SolarMemo(place: place)
         return RiseSet.solve(
             start: date,
-            end: date.adding(days: 1),
+            end: end,
             precisionSeconds: precisionSeconds,
             // The true altitude, not the refracted one. `sunriseAltitude` is
             // defined as a true altitude, and the refraction correction is
@@ -168,9 +169,10 @@ public enum Shadow {
     public static func localSunrise(
         date: JulianDay,
         place: Coordinates.Geographic,
-        profile: HorizonProfile
+        profile: HorizonProfile,
+        dayEnd: JulianDay? = nil
     ) -> JulianDay? {
-        skylineOutcome(date: date, place: place, profile: profile).firstRise
+        skylineOutcome(date: date, place: place, profile: profile, end: dayEnd ?? date.adding(days: 1)).firstRise
     }
 
     /// Sunset behind the measured skyline rather than behind a flat horizon.
@@ -179,9 +181,10 @@ public enum Shadow {
     public static func localSunset(
         date: JulianDay,
         place: Coordinates.Geographic,
-        profile: HorizonProfile
+        profile: HorizonProfile,
+        dayEnd: JulianDay? = nil
     ) -> JulianDay? {
-        skylineOutcome(date: date, place: place, profile: profile).lastSet
+        skylineOutcome(date: date, place: place, profile: profile, end: dayEnd ?? date.adding(days: 1)).lastSet
     }
 
     /// The stretches of the day in which the sun is above the flat horizon and
@@ -200,14 +203,15 @@ public enum Shadow {
     public static func obstructionPeriods(
         date: JulianDay,
         place: Coordinates.Geographic,
-        profile: HorizonProfile
+        profile: HorizonProfile,
+        dayEnd: JulianDay? = nil
     ) -> [(start: JulianDay, end: JulianDay)] {
         // Nothing can hide behind a horizon that is nowhere raised, and saying
         // so here saves several thousand ephemeris evaluations on the case that
         // every user starts in.
         guard !profile.isFlat else { return [] }
 
-        let end = date.adding(days: 1)
+        let end = dayEnd ?? date.adding(days: 1)
         let memo = SolarMemo(place: place)
 
         let flat = RiseSet.solve(
@@ -215,7 +219,7 @@ public enum Shadow {
             precisionSeconds: precisionSeconds,
             altitude: { memo.at($0).elevationWithoutRefraction },
             target: { _ in Refraction.sunriseAltitude })
-        let skyline = skylineOutcome(date: date, place: place, profile: profile)
+        let skyline = skylineOutcome(date: date, place: place, profile: profile, end: end)
 
         // Every boundary of an obstructed stretch is a crossing of one of the
         // two horizons, so the union of both crossing sets, plus the ends of the

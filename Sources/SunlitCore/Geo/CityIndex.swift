@@ -323,8 +323,10 @@ public struct CityIndex: Sendable {
 
         var prefixHits: [Int] = []
         var substringHits: [Int] = []
-        prefixHits.reserveCapacity(limit)
-        substringHits.reserveCapacity(limit)
+        // An unrestricted search can still return at most one hit per city.
+        let capacity = min(count, limit)
+        prefixHits.reserveCapacity(capacity)
+        substringHits.reserveCapacity(capacity)
 
         bytes.withUnsafeBufferPointer { buffer in
             let base = buffer.baseAddress!
