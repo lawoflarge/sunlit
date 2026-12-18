@@ -1,6 +1,7 @@
 import SwiftUI
 import Observation
 import CrossPromotionUI
+import StoreReviewSupport
 import UIKit
 import UserNotifications
 import SunlitCore
@@ -859,6 +860,14 @@ struct SettingsView: View {
                               defaultValue: "Support",
                               comment: "Link to the support page"),
                 url: URL(string: "https://sunlit-app.vercel.app/support.html"))
+
+            if let url = writeReviewURL(appID: 6804486604) {
+                linkRow(
+                    title: String(localized: "settings.review",
+                                  defaultValue: "Write a Review",
+                                  comment: "Opens Sunlit’s review form in the App Store"),
+                    url: url)
+            }
 
             Button {
                 showingAcknowledgements = true

@@ -448,6 +448,7 @@
   "settings.purchase.free": "Today at your current location is free forever, in all four views. One purchase adds every other date and place, the moon, the Milky Way, annual paths, a swept skyline, eclipses, widgets, notifications and export.",
   "settings.purchase.owned": "Sunlit Pro is active on this Apple Account. Everything is unlocked.",
   "settings.restore": "Restore purchase",
+  "settings.review": "Write a Review",
   "settings.support": "Support",
   "settings.time": "Clock",
   "settings.time.example": "Now at \\(state.place.name): \\(clock)",
