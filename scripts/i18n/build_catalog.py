@@ -30,8 +30,8 @@ LANGUAGES = ["de", "fr", "it", "es", "es-MX", "nl", "pl", "ja", "pt-BR"]
 # \(format.number(value, fraction: 0)), and a regex that stops at the first
 # closing bracket cuts it in half. Three keys in this catalogue do exactly that,
 # and the first version of this converter silently left them unconverted.
-def swift_spans(text):
-    """Yield (start, end, inner) for every \(...) with balanced brackets."""
+def swift_spans(text: str) -> list[tuple[int, int, str]]:
+    r"""Yield (start, end, inner) for every \(...) with balanced brackets."""
     spans, i = [], 0
     while True:
         i = text.find("\\(", i)
@@ -48,39 +48,45 @@ def swift_spans(text):
                     break
             j += 1
         else:
-            return spans
+            raise ValueError("unclosed Swift interpolation")
         i = j + 1
-FORMAT_PLACEHOLDER = re.compile(r"%(?:\d+\$)?[@a-zA-Z]")
 
 
-def swift_placeholder_order(text):
+# The compiler currently emits only object and Int arguments for this app.
+FORMAT_PLACEHOLDER = re.compile(r"%(lld|@)")
+
+
+def swift_placeholder_order(text: str) -> list[str]:
     return [inner for _, _, inner in swift_spans(text)]
 
 
-def to_format_string(translated, english_expressions):
-    """Rewrite each \(expression) into %N$@, numbered by the English order.
+def to_format_string(
+    translated: str, english_expressions: list[str], source_format: str
+) -> str:
+    """Keep the compiler's type for each argument, even after reordering."""
+    formats = FORMAT_PLACEHOLDER.findall(source_format)
+    if len(formats) != len(english_expressions) or "%" in FORMAT_PLACEHOLDER.sub("", source_format):
+        raise ValueError("unsupported or missing compiler format")
+    if "%" in translated:
+        raise ValueError("use Swift interpolation instead of raw format specifiers")
 
-    Numbered rather than bare %@ so a translator's reordering survives: Polish
-    and Japanese both put the two halves of "%@ of %@" the other way round.
-    """
-    if not english_expressions:
-        return translated
     out, last = [], 0
+    remaining = list(range(len(formats)))
     for start, end, inner in swift_spans(translated):
+        index = next((i for i in remaining if english_expressions[i] == inner), None)
+        if index is None:
+            raise ValueError("unexpected or repeated argument")
+        remaining.remove(index)
         out.append(translated[last:start])
-        if inner in english_expressions:
-            out.append("%%%d$@" % (english_expressions.index(inner) + 1))
-        else:
-            # An expression the English does not have is a translator error and
-            # is left in place so the check below reports it rather than the
-            # converter hiding it.
-            out.append(translated[start:end])
+        out.append(f"%{index + 1}${formats[index]}")
         last = end
+    if remaining:
+        raise ValueError("missing argument")
     out.append(translated[last:])
     return "".join(out)
 
 
-def main():
+def main() -> int:
     english = json.loads((I18N / "keys.json").read_text(encoding="utf-8"))
     # The Swift-shaped source the translators worked from, kept so the
     # placeholder NAMES are known and can be numbered in the English order.
@@ -108,19 +114,13 @@ def main():
         for key, value in data.items():
             if key not in english:
                 continue
-            names = swift_placeholder_order(source_swift.get(key, ""))
-            rewritten = to_format_string(value, names)
+            try:
+                names = swift_placeholder_order(source_swift.get(key, ""))
+                rewritten = to_format_string(value, names, english[key])
+            except ValueError as exc:
+                problems.append(f"{code}: {key!r} {exc}")
+                continue
             converted[key] = rewritten
-            # A dropped or added placeholder either shows the reader a literal
-            # percent sign or crashes the format at runtime.
-            wanted = len(FORMAT_PLACEHOLDER.findall(english[key]))
-            got = len(FORMAT_PLACEHOLDER.findall(rewritten))
-            if wanted != got:
-                problems.append(
-                    f"{code}: {key!r} needs {wanted} placeholders, has {got}: {rewritten!r}")
-            if swift_spans(rewritten):
-                problems.append(
-                    f"{code}: {key!r} still carries a Swift interpolation: {rewritten!r}")
             if re.search(r"[–—]", value):
                 problems.append(f"{code}: dash punctuation in {key!r}")
         translations[code] = converted

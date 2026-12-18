@@ -28158,55 +28158,55 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ von 36 Sektoren an %2$@ aufgenommen."
+            "value": "%1$lld von 36 Sektoren an %2$@ aufgenommen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ secteurs sur 36 balayés à %2$@."
+            "value": "%1$lld secteurs sur 36 balayés à %2$@."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ su 36 settori scansionati a %2$@."
+            "value": "%1$lld su 36 settori scansionati a %2$@."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ de 36 sectores barridos en %2$@."
+            "value": "%1$lld de 36 sectores barridos en %2$@."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ de 36 sectores barridos en %2$@."
+            "value": "%1$lld de 36 sectores barridos en %2$@."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ van 36 sectoren gescand in %2$@."
+            "value": "%1$lld van 36 sectoren gescand in %2$@."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ z 36 sektorów zeskanowanych w miejscu %2$@."
+            "value": "%1$lld z 36 sektorów zeskanowanych w miejscu %2$@."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@/36 セクターを %2$@ で走査済み。"
+            "value": "%1$lld/36 セクターを %2$@ で走査済み。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ de 36 setores varridos em %2$@."
+            "value": "%1$lld de 36 setores varridos em %2$@."
           }
         }
       }
@@ -28418,55 +28418,55 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wartend: %1$@"
+            "value": "Wartend: %1$lld"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En attente : %1$@"
+            "value": "En attente : %1$lld"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "In attesa: %1$@"
+            "value": "In attesa: %1$lld"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En espera: %1$@"
+            "value": "En espera: %1$lld"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "En espera: %1$@"
+            "value": "En espera: %1$lld"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wachtend: %1$@"
+            "value": "Wachtend: %1$lld"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "W kolejce: %1$@"
+            "value": "W kolejce: %1$lld"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "待機中: %1$@"
+            "value": "待機中: %1$lld"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aguardando: %1$@"
+            "value": "Aguardando: %1$lld"
           }
         }
       }
@@ -28548,55 +28548,55 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geplant für die nächsten %1$@ Tage an %2$@, aus denselben Werten, die die App zeigt. Sunlit ab und zu öffnen, damit sie weiterlaufen."
+            "value": "Geplant für die nächsten %1$lld Tage an %2$@, aus denselben Werten, die die App zeigt. Sunlit ab und zu öffnen, damit sie weiterlaufen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Programmées pour les %1$@ prochains jours à %2$@, à partir des mêmes valeurs que celles affichées par l’app. Ouvrez Sunlit de temps en temps pour les prolonger."
+            "value": "Programmées pour les %1$lld prochains jours à %2$@, à partir des mêmes valeurs que celles affichées par l’app. Ouvrez Sunlit de temps en temps pour les prolonger."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Programmate per i prossimi %1$@ giorni a %2$@, dagli stessi valori che l'app mostra. Apri Sunlit ogni tanto per estenderle."
+            "value": "Programmate per i prossimi %1$lld giorni a %2$@, dagli stessi valori che l'app mostra. Apri Sunlit ogni tanto per estenderle."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Programados para los próximos %1$@ días en %2$@, a partir de las mismas cifras que muestra la app. Abre Sunlit de vez en cuando para ampliarlos."
+            "value": "Programados para los próximos %1$lld días en %2$@, a partir de las mismas cifras que muestra la app. Abre Sunlit de vez en cuando para ampliarlos."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Programadas para los próximos %1$@ días en %2$@, con las mismas cifras que muestra la app. Abre Sunlit de vez en cuando para extenderlas."
+            "value": "Programadas para los próximos %1$lld días en %2$@, con las mismas cifras que muestra la app. Abre Sunlit de vez en cuando para extenderlas."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gepland voor de komende %1$@ dagen in %2$@, uit dezelfde cijfers die de app toont. Open Sunlit af en toe om ze te verlengen."
+            "value": "Gepland voor de komende %1$lld dagen in %2$@, uit dezelfde cijfers die de app toont. Open Sunlit af en toe om ze te verlengen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zaplanowane na kolejne %1$@ dni w miejscu %2$@, z tych samych wartości, które pokazuje aplikacja. Otwieraj Sunlit od czasu do czasu, aby je przedłużyć."
+            "value": "Zaplanowane na kolejne %1$lld dni w miejscu %2$@, z tych samych wartości, które pokazuje aplikacja. Otwieraj Sunlit od czasu do czasu, aby je przedłużyć."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今後 %1$@ 日分を %2$@ で、アプリが示すのと同じ数値から予約しています。ときどき Sunlit を開くと先まで延びます。"
+            "value": "今後 %1$lld 日分を %2$@ で、アプリが示すのと同じ数値から予約しています。ときどき Sunlit を開くと先まで延びます。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agendadas para os próximos %1$@ dias em %2$@, a partir dos mesmos valores que o app mostra. Abra o Sunlit de vez em quando para estendê-las."
+            "value": "Agendadas para os próximos %1$lld dias em %2$@, a partir dos mesmos valores que o app mostra. Abra o Sunlit de vez em quando para estendê-las."
           }
         }
       }
@@ -37707,61 +37707,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose a place in the app and this widget follows it."
+            "value": "Allow Sunlit to use your current location for widgets."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "In der App einen Ort wählen, dann folgt dieses Widget ihm."
+            "value": "Erlaube Sunlit, deinen Standort für Widgets zu nutzen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choisissez un lieu dans l’app et ce widget le suit."
+            "value": "Autorisez Sunlit à utiliser votre position pour les widgets."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scegli un luogo nell'app e questo widget lo segue."
+            "value": "Consenti a Sunlit di usare la tua posizione per i widget."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige un lugar en la app y este widget lo seguirá."
+            "value": "Permite que Sunlit use tu ubicación actual para los widgets."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elige un lugar en la app y este widget lo sigue."
+            "value": "Permite que Sunlit use tu ubicación actual para los widgets."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kies een plaats in de app en deze widget volgt die."
+            "value": "Geef Sunlit toegang tot je huidige locatie voor widgets."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wybierz miejsce w aplikacji, a ten widżet będzie za nim podążał."
+            "value": "Zezwól aplikacji Sunlit na dostęp do lokalizacji dla widżetów."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "アプリで地点を選ぶと、このウィジェットがそれに従います。"
+            "value": "ウィジェットで現在地を使うには、Sunlitに位置情報の利用を許可してください。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Escolha um local no app e este widget o acompanha."
+            "value": "Permita que o Sunlit use sua localização atual nos widgets."
           }
         }
       }
@@ -38097,7 +38097,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every astronomy calculation works on this device, including in aeroplane mode. Apple’s maps, new place time zones, Google advertising and optional app recommendations use a connection. Recommendations use anonymous aggregate counts, never your saved places or astronomy data. Pro removes Google advertising."
+            "value": "Every astronomy calculation works on this device, including in Airplane Mode. Apple’s maps, new place time zones, Google advertising and optional app recommendations use a connection. Recommendations use anonymous aggregate counts, never your saved places or astronomy data. Pro removes Google advertising."
           }
         },
         "de": {

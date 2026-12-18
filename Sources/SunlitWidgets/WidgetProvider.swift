@@ -1090,19 +1090,19 @@ struct SetupPromptView: View {
 
     var title: String {
         String(localized: "widget.setup.title", defaultValue: "Open Sunlit",
-               comment: "Headline shown on a widget before the app has shared a place with it")
+               comment: "Headline on a widget without a current location")
     }
 
     var shortTitle: String {
         String(localized: "widget.setup.short", defaultValue: "Open app",
-               comment: "Two word prompt on the circular lock screen widget before the app has shared a place")
+               comment: "Short prompt on a circular widget without a location")
     }
 
     var explanation: String {
         String(
             localized: "widget.setup.body",
-            defaultValue: "Choose a place in the app and this widget follows it.",
-            comment: "Explanation shown on a widget before the app has shared a place with it")
+            defaultValue: "Allow Sunlit to use your current location for widgets.",
+            comment: "Widgets need access to the current location")
     }
 }
 
