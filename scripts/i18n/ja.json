@@ -451,6 +451,7 @@
   "settings.purchase.free": "現在地の今日は、4つの画面すべてで永久に無料。ただし広告が付く。購入すると広告が消え、ほかのすべての日付と場所、月、天の川、年間の軌道、実測したスカイライン、日食と月食、ウィジェット、通知、書き出しが加わる。",
   "settings.purchase.owned": "この Apple アカウントで Sunlit Pro が有効です。すべて解除されています。",
   "settings.restore": "購入を復元",
+  "settings.review": "レビューを書く",
   "settings.support": "サポート",
   "settings.time": "時刻表示",
   "settings.time.example": "\\(state.place.name) の現在時刻: \\(clock)",

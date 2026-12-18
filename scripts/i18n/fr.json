@@ -451,6 +451,7 @@
   "settings.purchase.free": "Aujourd'hui à ta position actuelle est gratuit pour toujours, dans les quatre vues, avec de la publicité. Un achat retire la publicité et ajoute toutes les autres dates et tous les autres lieux, la lune, la Voie lactée, les trajectoires annuelles, un horizon relevé, les éclipses, les widgets, les notifications et l'export.",
   "settings.purchase.owned": "Sunlit Pro est actif sur ce compte Apple. Tout est déverrouillé.",
   "settings.restore": "Restaurer l’achat",
+  "settings.review": "Rédiger un avis",
   "settings.support": "Assistance",
   "settings.time": "Horloge",
   "settings.time.example": "Maintenant à \\(state.place.name) : \\(clock)",

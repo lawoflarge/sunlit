@@ -21,7 +21,7 @@ struct RootView: View {
 
     var body: some View {
         TabView(selection: $tab) {
-            SkyView()
+            SkyView(isActive: tab == .sky && !showingPaywall)
                 .tabItem {
                     Label(String(localized: "tab.sky", defaultValue: "Sky",
                                  comment: "Tab title for the home screen"),

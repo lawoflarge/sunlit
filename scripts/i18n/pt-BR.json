@@ -451,6 +451,7 @@
   "settings.purchase.free": "Hoje na sua localização atual é grátis para sempre, nas quatro telas, com anúncios. Uma compra remove os anúncios e adiciona qualquer outra data e lugar, a lua, a Via Láctea, as trajetórias anuais, um horizonte medido, eclipses, widgets, notificações e exportação.",
   "settings.purchase.owned": "O Sunlit Pro está ativo nesta Conta Apple. Tudo está desbloqueado.",
   "settings.restore": "Restaurar a compra",
+  "settings.review": "Escrever uma avaliação",
   "settings.support": "Suporte",
   "settings.time": "Relógio",
   "settings.time.example": "Agora em \\(state.place.name): \\(clock)",

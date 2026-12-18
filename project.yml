@@ -14,7 +14,7 @@ settings:
   base:
     CROSS_PROMOTION_BASE_URL: "https://zovzimsewjkjmazckhua.supabase.co/functions/v1/cross-promotion"
     MARKETING_VERSION: "1.2.0"
-    CURRENT_PROJECT_VERSION: "1797610654"
+    CURRENT_PROJECT_VERSION: "1797621558"
     DEVELOPMENT_TEAM: R95M36AU2X
     SWIFT_VERSION: "5.0"
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
@@ -38,7 +38,7 @@ settings:
 packages:
   CrossPromotion:
     url: https://github.com/lawoflarge/lawoflarge.app.git
-    revision: 168dd73615cde4a62f92b0064aee3048c628c5a4
+    revision: cad5252635ab8f1eff05218b02213d28a499dd55
   GoogleMobileAds:
     url: https://github.com/googleads/swift-package-manager-google-mobile-ads
     from: "13.0.0"
@@ -89,6 +89,8 @@ targets:
         product: CrossPromotionCore
       - package: CrossPromotion
         product: CrossPromotionUI
+      - package: CrossPromotion
+        product: StoreReviewSupport
       - target: SunlitCore
       - target: SunlitWidgets
       - package: GoogleMobileAds

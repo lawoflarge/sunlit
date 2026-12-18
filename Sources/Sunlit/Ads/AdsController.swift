@@ -23,6 +23,9 @@ final class AdsController {
     private let interstitial: InterstitialAdManager
     private var didAttemptStart = false
 
+    /// Keep other system prompts clear of startup, regardless of the consent decision.
+    private(set) var hasFinishedStartup = false
+
     /// Werbung ist dauerhaft entfernt. Dann wird auch kein Platz reserviert.
     private(set) var adsRemoved = false
 
@@ -68,6 +71,7 @@ final class AdsController {
     func removeAds() {
         adsRemoved = true
         consent.disablePermanently()
+        if !didAttemptStart { hasFinishedStartup = true }
     }
 
     /// Eine gezaehlte Aktion ist abgeschlossen. Siehe `InterstitialAdManager.recordAction()`.
@@ -95,6 +99,7 @@ final class AdsController {
 
     private func start() async {
         guard !didAttemptStart else { return }
+        defer { hasFinishedStartup = true }
 
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains(Self.disableArgument) {

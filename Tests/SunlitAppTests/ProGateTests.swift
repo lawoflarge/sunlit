@@ -11,6 +11,42 @@ import SunlitCore
 /// what it does with the gate open, for every capability the paywall names.
 final class ProGateTests: XCTestCase {
 
+    func testSkyReviewCountsOneCompletedTimelinePerVisitOnBothPlans() {
+        for purchased in [false, true] {
+            let place = Place(name: "London", geographic: .init(latitude: 51.48, longitude: 0),
+                              timeZoneIdentifier: "Europe/London")
+            let state = AppState(place: place)
+            state.pro.setPurchased(purchased)
+            var visit = SkyReviewVisit()
+            XCTAssertFalse(visit.finish(in: state))
+            state.scrub(toSecondsSinceMidnight: 6 * 3600)
+            XCTAssertTrue(visit.finish(in: state))
+            state.resumeLiveTime()
+            state.scrub(toSecondsSinceMidnight: 18 * 3600)
+            XCTAssertFalse(visit.finish(in: state))
+        }
+    }
+
+    func testSkyReviewSkipsUnsettledLockedCaptureAndPlannedDates() {
+        let place = Place(name: "London", geographic: .init(latitude: 51.48, longitude: 0),
+                          timeZoneIdentifier: "Europe/London")
+        let state = AppState(place: place)
+        var visit = SkyReviewVisit()
+        state.scrub(toSecondsSinceMidnight: 6 * 3600)
+        XCTAssertFalse(visit.finish(in: state))
+        state.pro.setPurchased(false)
+        state.isCurrentLocation = false
+        XCTAssertFalse(visit.finish(in: state))
+        state.pro.setPurchased(true)
+        state.isCaptureMode = true
+        XCTAssertFalse(visit.finish(in: state))
+        state.isCaptureMode = false
+        state.day = Date().addingTimeInterval(2 * 86_400)
+        XCTAssertFalse(visit.finish(in: state))
+        state.day = Date()
+        XCTAssertTrue(visit.finish(in: state))
+    }
+
     func testSwitchingFromGreenwichToNewYorkKeepsLiveSelectionFree() {
         let london = Place(name: "Greenwich", geographic: .init(latitude: 51.48, longitude: 0),
                            timeZoneIdentifier: "Europe/London")

@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreReviewSupport
 import SunlitCore
 
 /// The home screen, and the face of the product.
@@ -21,7 +22,13 @@ import SunlitCore
 /// two of them.
 struct SkyView: View {
 
+    let isActive: Bool
     @Environment(AppState.self) private var state
+    @Environment(AdsController.self) private var ads
+    @Environment(LocationProvider.self) private var location
+    @Environment(StoreService.self) private var store
+    @State private var review = ReviewOpportunity()
+    @State private var reviewVisit = SkyReviewVisit()
 
     /// The selected day. Nil for the thirty milliseconds it takes to build, during which
     /// the frame, the horizon and the golden band are already drawn.
@@ -45,6 +52,12 @@ struct SkyView: View {
     @State private var showingPlacePicker = false
     @State private var showingDatePicker = false
     @State private var showingPro = false
+
+    private var canReview: Bool {
+        isActive && !showingPlacePicker && !showingDatePicker && !showingPro
+            && !location.isResolving && !store.isPurchasing && !store.isRestoring
+            && ads.hasFinishedStartup && report != nil && state.selectionIsFree
+    }
 
     var body: some View {
         let zone = TimeZone(identifier: state.place.timeZoneIdentifier) ?? .current
@@ -106,6 +119,9 @@ struct SkyView: View {
             .padding(.vertical, 16)
         }
         .adaptiveSky(solarAltitude: altitude, moonIllumination: moonlight(moment))
+        .reviewWhenIdle(review, isIdle: canReview && state.scrubSeconds == nil)
+        .simultaneousGesture(DragGesture().onChanged { _ in review.cancel() })
+        .onDisappear { reviewVisit = SkyReviewVisit() }
         .task(id: dayKey) {
             await loadReport()
         }
@@ -113,6 +129,7 @@ struct SkyView: View {
             await followTheClock()
         }
         .onChange(of: dayKey, initial: true) { _, _ in
+            review.cancel()
             alignInstantToSelection()
         }
         // The three shared screens, not local imitations of them. The altitude is handed
@@ -153,12 +170,14 @@ struct SkyView: View {
     /// `AppState.isToday` about it in Tokyo's calendar answers no, which would put a lock
     /// note on the free tier's one free day and pin the screen to noon.
     private func returnToNow() {
+        let finished = canReview && heldHour != nil && reviewVisit.finish(in: state)
         // Cleared before the day moves, so that the alignment this triggers cannot read a
         // held hour that this button exists to discard.
         heldHour = nil
         state.day = state.place.localDay(containing: Date()).start
         state.resumeLiveTime()
         tick = Date()
+        if finished { review.completed() }
     }
 
     /// Keeps the shared instant inside the selected day whenever the place or the day
@@ -258,6 +277,18 @@ struct SkyView: View {
             guard fraction >= 0, fraction <= 1 else { return nil }
             return TimeScrubber.Mark(id: name, fraction: fraction)
         }
+    }
+}
+
+/// Repeated adjustments during one visit are one exploration of the timeline.
+struct SkyReviewVisit {
+    private var counted = false
+
+    mutating func finish(in state: AppState) -> Bool {
+        guard !counted, state.scrubSeconds != nil, state.isToday, state.selectionIsFree,
+              state.pro.hasSettled, !state.isCaptureMode else { return false }
+        counted = true
+        return true
     }
 }
 

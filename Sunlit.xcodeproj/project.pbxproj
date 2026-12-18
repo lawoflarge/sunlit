@@ -36,6 +36,7 @@
 		4A76D3D775E3D881D7F06B14 /* StoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C47F253ACD0515977DA61E60 /* StoreService.swift */; };
 		4D741EA0F3DD7C60F1B97C4F /* Eclipse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81F9083DDA13F86F16663329 /* Eclipse.swift */; };
 		50740501AB1A8F3A833D48D4 /* MoonPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6546B79A574B22429E1901B2 /* MoonPosition.swift */; };
+		5239842B677C92573F7AB050 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 3702ED7162FCC7B06CA535E6 /* GoogleUserMessagingPlatform */; };
 		527AD2E0AEAEFE8FD0CBE40E /* CaptureHarness.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC3B7CF03F69E4134765387 /* CaptureHarness.swift */; };
 		5517BE3A23267173464421E2 /* Promotions.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6A3133500E4E1A7BFA67A58C /* Promotions.xcstrings */; };
 		56D84D1CB686B1981482F8D0 /* HeadingProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC5B0B8FD1A90CE7E6D38223 /* HeadingProvider.swift */; };
@@ -46,7 +47,7 @@
 		60AFB7B8C3BFF833FD856964 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2794DB501BC051218FBC0D12 /* CameraPreview.swift */; };
 		63E7F330F2B91E1F2306BE58 /* SkyPaletteContrastTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01EBC17A651A7EF90AB366BE /* SkyPaletteContrastTests.swift */; };
 		6765ED59389C3ED1F4574F28 /* DatePickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37D835582A71FECE0C0B354D /* DatePickerSheet.swift */; };
-		6854C7C918BA7510D314D055 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 7E14650190E6F929FF9A56FF /* GoogleMobileAds */; };
+		6854C7C918BA7510D314D055 /* StoreReviewSupport in Frameworks */ = {isa = PBXBuildFile; productRef = CEBFC524D00A9DD693E0BEFF /* StoreReviewSupport */; };
 		68E2C5B562137FFC6132710A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F224EB00700AFD5B1E87F4C1 /* Localizable.xcstrings */; };
 		692DCF1B635E54977A72DE54 /* UVIndex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC0E721638F4E88BF8F425E /* UVIndex.swift */; };
 		69ED9BC56004334B25D0F6B6 /* AnnualCurve.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F3F7ACAE1189EC2DFC4F428 /* AnnualCurve.swift */; };
@@ -97,7 +98,7 @@
 		EAA8E14E47734EC379ED9450 /* SunlitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 608FFEC9D8F1615AE0B38384 /* SunlitApp.swift */; };
 		EEB55536F4BDF2C28750AFD9 /* InstrumentComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F6F5C76121C4724218281D5 /* InstrumentComponents.swift */; };
 		EEF25C2B0624415C3B9F202C /* ProCapability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82561199AF20C96517D5B9E1 /* ProCapability.swift */; };
-		EF5C8F141D9A1F2D3B374E16 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 3702ED7162FCC7B06CA535E6 /* GoogleUserMessagingPlatform */; };
+		EF5C8F141D9A1F2D3B374E16 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 7E14650190E6F929FF9A56FF /* GoogleMobileAds */; };
 		F1745D405DCEA189D1CDA4B5 /* Refraction.swift in Sources */ = {isa = PBXBuildFile; fileRef = E12442FC29536ED6AF6B8653 /* Refraction.swift */; };
 		F44E2223562BDB5273E7C5C0 /* SunlitWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA2B4A98CA2CE09369727275 /* SunlitWidgetBundle.swift */; };
 		F88C2FEDDB37124721541809 /* Shadow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AE0867A48E3C051D164F61D /* Shadow.swift */; };
@@ -300,9 +301,10 @@
 			files = (
 				E878668096F2BF05037FF059 /* CrossPromotionCore in Frameworks */,
 				D426209C6B1A762C6EB418C1 /* CrossPromotionUI in Frameworks */,
+				6854C7C918BA7510D314D055 /* StoreReviewSupport in Frameworks */,
 				DFF961A86B853967385C21BB /* SunlitCore.framework in Frameworks */,
-				6854C7C918BA7510D314D055 /* GoogleMobileAds in Frameworks */,
-				EF5C8F141D9A1F2D3B374E16 /* GoogleUserMessagingPlatform in Frameworks */,
+				EF5C8F141D9A1F2D3B374E16 /* GoogleMobileAds in Frameworks */,
+				5239842B677C92573F7AB050 /* GoogleUserMessagingPlatform in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -694,6 +696,7 @@
 			packageProductDependencies = (
 				7B6CC4C28754AF9AFCE4439B /* CrossPromotionCore */,
 				5507D4983A0CF7C2942EBEFF /* CrossPromotionUI */,
+				CEBFC524D00A9DD693E0BEFF /* StoreReviewSupport */,
 				7E14650190E6F929FF9A56FF /* GoogleMobileAds */,
 				3702ED7162FCC7B06CA535E6 /* GoogleUserMessagingPlatform */,
 			);
@@ -1056,7 +1059,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				CROSS_PROMOTION_BASE_URL = "https://zovzimsewjkjmazckhua.supabase.co/functions/v1/cross-promotion";
-				CURRENT_PROJECT_VERSION = 1797610654;
+				CURRENT_PROJECT_VERSION = 1797621558;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = R95M36AU2X;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1194,7 +1197,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				CROSS_PROMOTION_BASE_URL = "https://zovzimsewjkjmazckhua.supabase.co/functions/v1/cross-promotion";
-				CURRENT_PROJECT_VERSION = 1797610654;
+				CURRENT_PROJECT_VERSION = 1797621558;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = R95M36AU2X;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1387,7 +1390,7 @@
 			repositoryURL = "https://github.com/lawoflarge/lawoflarge.app.git";
 			requirement = {
 				kind = revision;
-				revision = 168dd73615cde4a62f92b0064aee3048c628c5a4;
+				revision = cad5252635ab8f1eff05218b02213d28a499dd55;
 			};
 		};
 		C8F94D8289CB4C372AC481BE /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
@@ -1420,6 +1423,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C8F94D8289CB4C372AC481BE /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
 			productName = GoogleMobileAds;
+		};
+		CEBFC524D00A9DD693E0BEFF /* StoreReviewSupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A35FD0FEB45F1F261F17030 /* XCRemoteSwiftPackageReference "lawoflarge.app" */;
+			productName = StoreReviewSupport;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
