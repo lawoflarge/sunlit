@@ -348,7 +348,7 @@ struct SettingsView: View {
     /// fully qualified Swift symbol, which a translator can neither read nor
     /// check.
     private var horizonDays: Int { SunlitEventNotifications.horizonDays }
-    @State private var restoreMessage: String?
+    @State private var restoreFeedback: (result: StoreService.Outcome, owned: Bool)?
     @State private var showingHorizon = false
     @State private var showingAcknowledgements = false
 
@@ -771,7 +771,7 @@ struct SettingsView: View {
                             lineWidth: 1 / displayScale)
                 }
                 .sunlitTouchTarget()
-                .disabled(isRestoring)
+                .disabled(isRestoring || purchases?.isPurchasing == true)
                 .accessibilityLabel(Text(restoreTitle))
 
                 if isRestoring {
@@ -780,8 +780,18 @@ struct SettingsView: View {
                 }
             }
 
-            if let restoreMessage {
-                Text(restoreMessage)
+            if purchases?.needsVerification == true {
+                Text(StoreService.Outcome.unverified.message)
+                    .font(SunlitType.caption)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if purchases?.awaitingApproval == true {
+                Text(StoreService.Outcome.pending.message)
+                    .font(SunlitType.caption)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if let restoreFeedback, restoreFeedback.owned == isOwned, restoreFeedback.result != .unverified {
+                Text(restoreFeedback.result.message)
                     .font(SunlitType.caption)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -789,6 +799,10 @@ struct SettingsView: View {
             if !isOwned {
                 ProUnlockButton()
             }
+        }
+        .onChange(of: isOwned) { _, owned in
+            // A successful restore can change ownership in the same update.
+            if restoreFeedback?.owned != owned { restoreFeedback = nil }
         }
     }
 
@@ -831,10 +845,10 @@ struct SettingsView: View {
     /// somebody who had paid for it.
     @MainActor
     private func restore() async {
-        restoreMessage = nil
+        restoreFeedback = nil
         guard let purchases else { return }
         await purchases.restore()
-        restoreMessage = purchases.outcome?.message
+        restoreFeedback = purchases.outcome.map { ($0, isOwned) }
     }
 
     private var isRestoring: Bool { purchases?.isRestoring ?? false }

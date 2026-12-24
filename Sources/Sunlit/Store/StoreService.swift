@@ -115,16 +115,68 @@ final class StoreService {
         }
     }
 
+    /// A restore reports its own result, even if a separate request still
+    /// needs approval. An empty entitlement scan cannot resolve that request.
+    struct Checkout {
+        private(set) var awaitingApproval = false
+        private(set) var needsVerification = false
+        var canPurchase: Bool { !isEntitled && !awaitingApproval && !needsVerification }
+
+        var outcome: Outcome? {
+            didSet {
+                if outcome == .pending && !isEntitled { awaitingApproval = true }
+                if outcome == .unverified && !isEntitled { needsVerification = true }
+            }
+        }
+        var isEntitled = false {
+            didSet {
+                if isEntitled {
+                    awaitingApproval = false
+                    needsVerification = false
+                }
+            }
+        }
+
+        mutating func applyEntitlements(verified: Bool, unverified: Bool) {
+            isEntitled = verified
+            if !verified && unverified { outcome = .unverified }
+        }
+
+        // Either StoreKit feed can report a verification failure on a cold launch.
+        func notice(attemptedHere: Bool) -> Outcome? {
+            guard !isEntitled, let outcome, outcome != .pending,
+                  outcome != .purchased, outcome != .restored else { return nil }
+            return attemptedHere || outcome == .unverified ? outcome : nil
+        }
+
+        mutating func acknowledgeDecline() {
+            guard awaitingApproval, !needsVerification else { return }
+            awaitingApproval = false
+            outcome = nil
+        }
+    }
+
     private(set) var product: Product?
     private(set) var availability: Availability = .loading
     private(set) var isPurchasing = false
     private(set) var isRestoring = false
-    private(set) var outcome: Outcome?
+    private var checkout = Checkout()
+    var awaitingApproval: Bool { checkout.awaitingApproval }
+    var needsVerification: Bool { checkout.needsVerification }
+
+    func notice(attemptedHere: Bool) -> Outcome? {
+        checkout.notice(attemptedHere: attemptedHere)
+    }
+
+    private(set) var outcome: Outcome? {
+        get { checkout.outcome }
+        set { checkout.outcome = newValue }
+    }
 
     /// Whether the non-consumable is owned. Mirrors `ProGate.isPurchased`, and
     /// exists so the paywall can show its own state without reaching into the
     /// gate, which is the object every other view is supposed to ask.
-    private(set) var isEntitled = false
+    var isEntitled: Bool { checkout.isEntitled }
 
     /// The price as the App Store formats it for this storefront. Never build
     /// this from a number: the currency, the separator and the position of the
@@ -226,8 +278,15 @@ final class StoreService {
 
     // MARK: Purchase
 
+    /// Only reopens the offer. A new purchase still takes a separate tap.
+    func acknowledgeDecline() {
+        guard !isPurchasing, !isRestoring else { return }
+        checkout.acknowledgeDecline()
+    }
+
     func purchase() async {
-        guard !isPurchasing else { return }
+        guard !isPurchasing, !isRestoring, checkout.canPurchase,
+              gate.hasSettled, !gate.isPurchased else { return }
         guard let product else {
             outcome = .productUnavailable
             return
@@ -283,7 +342,7 @@ final class StoreService {
     /// does by itself: entitlements already arrive through
     /// `currentEntitlements` at launch without any prompt.
     func restore() async {
-        guard !isRestoring else { return }
+        guard !isRestoring, !isPurchasing else { return }
         outcome = nil
         isRestoring = true
         defer { isRestoring = false }
@@ -291,7 +350,11 @@ final class StoreService {
         do {
             try await AppStore.sync()
             await refreshEntitlements()
-            outcome = isEntitled ? .restored : .nothingToRestore
+            if isEntitled {
+                outcome = .restored
+            } else if outcome != .unverified {
+                outcome = .nothingToRestore
+            }
         } catch StoreKitError.userCancelled {
             outcome = .cancelled
         } catch {
@@ -308,13 +371,17 @@ final class StoreService {
     /// all.
     func refreshEntitlements() async {
         var entitled = false
+        var unverified = false
         for await result in Transaction.currentEntitlements {
-            guard case .verified(let transaction) = result else { continue }
+            guard case .verified(let transaction) = result else {
+                unverified = true
+                continue
+            }
             guard transaction.productID == ProCapability.productIdentifier else { continue }
             guard transaction.revocationDate == nil else { continue }
             entitled = true
         }
-        apply(entitled: entitled)
+        apply(entitled: entitled, unverified: unverified)
     }
 
     private func handle(_ update: VerificationResult<Transaction>) async {
@@ -331,8 +398,8 @@ final class StoreService {
         }
     }
 
-    private func apply(entitled: Bool) {
-        isEntitled = entitled
+    private func apply(entitled: Bool, unverified: Bool) {
+        checkout.applyEntitlements(verified: entitled, unverified: unverified)
         gate.setPurchased(entitled)
         if writeSharedEntitlement(entitled) {
             // Only when it actually changed. A widget reload on every launch

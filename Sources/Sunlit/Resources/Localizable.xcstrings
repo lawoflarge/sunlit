@@ -22952,61 +22952,126 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlock everything"
+            "value": "Unlock Pro"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alles freischalten"
+            "value": "Pro freischalten"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tout déverrouiller"
+            "value": "Débloquer Pro"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sblocca tutto"
+            "value": "Sblocca Pro"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloquearlo todo"
+            "value": "Desbloquear Pro"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloquear todo"
+            "value": "Desbloquear Pro"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Alles ontgrendelen"
+            "value": "Pro ontgrendelen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odblokuj wszystko"
+            "value": "Odblokuj Pro"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "すべて解除"
+            "value": "Pro を購入"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desbloquear tudo"
+            "value": "Desbloquear Pro"
+          }
+        }
+      }
+    },
+    "paywall.approval.declined": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request declined? See the offer again"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anfrage abgelehnt? Angebot erneut anzeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demande refusée ? Revoir l’offre"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Richiesta rifiutata? Rivedi l’offerta"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Solicitud rechazada? Volver a ver la oferta"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Rechazaron tu solicitud? Ver la oferta de nuevo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzoek afgewezen? Bekijk het aanbod opnieuw"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prośba odrzucona? Zobacz ofertę ponownie"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リクエストが却下された場合は購入画面に戻る"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedido recusado? Ver a oferta novamente"
           }
         }
       }
@@ -24311,6 +24376,136 @@
         }
       }
     },
+    "paywall.choice.day": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ anzeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le %1$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra il %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar el %1$@"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar el %1$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bekijken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż %1$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@を表示"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar %1$@"
+          }
+        }
+      }
+    },
+    "paywall.choice.save": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ speichern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer %1$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva %1$@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar %1$@"
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar %1$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bewaren"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz %1$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@を保存"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar %1$@"
+          }
+        }
+      }
+    },
     "paywall.close": {
       "extractionState": "manual",
       "localizations": {
@@ -25227,61 +25422,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit is free to install and free to use. Here is exactly what that means, and what the one purchase adds."
+            "value": "Plan any day, save places, and remove ads. Today at your current location stays free in all four views."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit lässt sich gratis laden und gratis nutzen. Hier steht genau, was das heißt und was der einmalige Kauf ergänzt."
+            "value": "Plane für jedes Datum, speichere Orte und entferne Werbung. Der heutige Tag an deinem Standort bleibt in allen vier Ansichten kostenlos."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit est gratuit à installer et gratuit à utiliser. Voici exactement ce que cela signifie, et ce qu’ajoute l’achat unique."
+            "value": "Choisissez une date, enregistrez des lieux et supprimez les publicités. Les quatre vues restent gratuites pour la journée en cours à votre position actuelle."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit è gratis da installare e gratis da usare. Ecco esattamente che cosa significa e che cosa aggiunge l'unico acquisto."
+            "value": "Pianifica per qualsiasi data, salva i luoghi ed elimina la pubblicità. Per oggi, nella tua posizione attuale, tutte e quattro le viste restano gratuite."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit es gratis de instalar y gratis de usar. Esto es exactamente lo que significa, y lo que añade la única compra."
+            "value": "Elige cualquier fecha, guarda lugares y elimina los anuncios. Las cuatro vistas de hoy en tu ubicación actual siguen siendo gratuitas."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit es gratis de instalar y gratis de usar. Esto es exactamente lo que significa, y lo que agrega la única compra."
+            "value": "Elige cualquier fecha, guarda lugares y quita los anuncios. Las cuatro vistas de hoy en tu ubicación actual siguen siendo gratis."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit is gratis te installeren en gratis te gebruiken. Hier staat precies wat dat betekent, en wat de ene aankoop toevoegt."
+            "value": "Kies een datum, bewaar plaatsen en verwijder advertenties. Alle vier de weergaven voor vandaag op je huidige locatie blijven gratis."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit instaluje się i używa za darmo. Oto dokładnie, co to znaczy i co dodaje jeden zakup."
+            "value": "Wybierz dowolną datę, zapisuj miejsca i usuń reklamy. Wszystkie cztery widoki na dziś w bieżącej lokalizacji pozostają bezpłatne."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit はインストールも利用も無料です。それが具体的に何を意味し、1回の購入で何が加わるかをここに示します。"
+            "value": "好きな日付を選び、場所を保存し、広告を非表示にできます。現在地の今日の情報は、4つのビューすべてで引き続き無料です。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Sunlit é grátis para instalar e grátis para usar. Aqui está exatamente o que isso quer dizer, e o que a compra única adiciona."
+            "value": "Escolha qualquer data, salve locais e remova os anúncios. As quatro visualizações de hoje na sua localização atual continuam gratuitas."
           }
         }
       }
@@ -25812,61 +26007,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One time purchase. Nothing renews, and there is nothing to cancel. It stays unlocked on every device signed in to the same Apple Account."
+            "value": "One-time purchase. No subscription. Use Pro on all your devices with the same Apple Account."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einmaliger Kauf. Nichts verlängert sich, und es gibt nichts zu kündigen. Es bleibt auf jedem Gerät freigeschaltet, das im selben Apple-Account angemeldet ist."
+            "value": "Einmaliger Kauf. Kein Abo. Nutze Pro auf allen Geräten mit demselben Apple Account."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Achat unique. Rien ne se renouvelle et il n’y a rien à résilier. Tout reste déverrouillé sur chaque appareil connecté au même compte Apple."
+            "value": "Achat unique, sans abonnement. Utilisez Pro sur tous vos appareils avec le même compte Apple."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acquisto una tantum. Non si rinnova nulla e non c'è nulla da disdire. Resta sbloccato su ogni dispositivo con lo stesso Apple Account."
+            "value": "Acquisto una tantum. Nessun abbonamento. Usa Pro su tutti i dispositivi con lo stesso Apple Account."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compra única. No se renueva nada y no hay nada que cancelar. Sigue desbloqueado en todos los dispositivos con la misma cuenta de Apple."
+            "value": "Compra única, sin suscripción. Usa Pro en todos tus dispositivos con la misma cuenta de Apple."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compra única. Nada se renueva y no hay nada que cancelar. Queda desbloqueado en cada dispositivo con sesión iniciada en la misma Cuenta de Apple."
+            "value": "Compra única, sin suscripción. Usa Pro en todos tus dispositivos con la misma Cuenta de Apple."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eenmalige aankoop. Er wordt niets verlengd en er valt niets op te zeggen. Het blijft ontgrendeld op elk apparaat dat is aangemeld bij hetzelfde Apple Account."
+            "value": "Eenmalige aankoop. Geen abonnement. Gebruik Pro op al je apparaten met hetzelfde Apple Account."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zakup jednorazowy. Nic się nie odnawia i nie ma czego anulować. Pozostaje odblokowane na każdym urządzeniu zalogowanym na to samo konto Apple."
+            "value": "Jednorazowy zakup bez subskrypcji. Korzystaj z Pro na wszystkich urządzeniach z tym samym kontem Apple."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "1回限りの購入です。更新はなく、解約するものもありません。同じ Apple アカウントでサインインしたすべての端末で解除されたままになります。"
+            "value": "1回限りの購入です。サブスクリプションはありません。同じ Apple Account のすべてのデバイスで Pro を使えます。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compra única. Nada renova e não há nada para cancelar. Continua desbloqueado em todo dispositivo conectado à mesma Conta Apple."
+            "value": "Compra única, sem assinatura. Use o Pro em todos os dispositivos com a mesma Conta Apple."
           }
         }
       }
@@ -26722,61 +26917,61 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keeping places is part of Sunlit Pro"
+            "value": "Save %@ with Sunlit Pro"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Orte zu behalten gehört zu Sunlit Pro"
+            "value": "%1$@ mit Sunlit Pro speichern"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conserver des lieux fait partie de Sunlit Pro"
+            "value": "Enregistrer %1$@ avec Sunlit Pro"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conservare i luoghi fa parte di Sunlit Pro"
+            "value": "Salva %1$@ con Sunlit Pro"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guardar lugares forma parte de Sunlit Pro"
+            "value": "Guardar %1$@ con Sunlit Pro"
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guardar lugares es parte de Sunlit Pro"
+            "value": "Guardar %1$@ con Sunlit Pro"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Plaatsen bewaren hoort bij Sunlit Pro"
+            "value": "%1$@ bewaren met Sunlit Pro"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zachowywanie miejsc jest częścią Sunlit Pro"
+            "value": "Zapisz %1$@ w Sunlit Pro"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "地点の保存は Sunlit Pro の機能です"
+            "value": "Sunlit Pro で%1$@を保存"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salvar locais faz parte do Sunlit Pro"
+            "value": "Salvar %1$@ com o Sunlit Pro"
           }
         }
       }
@@ -28922,6 +29117,71 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pôr do sol"
+          }
+        }
+      }
+    },
+    "settings.offline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every astronomy calculation works on this device, including in Airplane Mode. Apple’s maps, new place time zones, Google advertising and optional app recommendations use a connection. Recommendations use anonymous aggregate counts, never your saved places or astronomy data. Pro removes Google advertising."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle astronomischen Berechnungen funktionieren auf diesem Gerät, auch im Flugmodus. Apples Karten, Zeitzonen neuer Orte, Google-Werbung und optionale App-Empfehlungen nutzen eine Verbindung. Empfehlungen verwenden anonyme Zähler, niemals gespeicherte Orte oder astronomische Daten. Pro entfernt Google-Werbung."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les calculs astronomiques fonctionnent sur cet appareil, même en mode avion. Les cartes Apple, les fuseaux horaires de nouveaux lieux, la publicité Google et les recommandations d’apps utilisent une connexion. Les recommandations utilisent des compteurs anonymes, jamais vos lieux enregistrés ni vos données astronomiques. Pro supprime la publicité Google."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I calcoli astronomici funzionano sul dispositivo, anche in modalità aereo. Le mappe Apple, i fusi orari di nuovi luoghi, la pubblicità Google e i consigli di app usano una connessione. I consigli usano conteggi anonimi, mai i luoghi salvati o i dati astronomici. Pro rimuove la pubblicità Google."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los cálculos astronómicos funcionan en este dispositivo, incluso en modo avión. Los mapas de Apple, las zonas horarias de nuevos lugares, la publicidad de Google y las recomendaciones de apps usan una conexión. Las recomendaciones usan recuentos anónimos, nunca tus lugares guardados ni tus datos astronómicos. Pro elimina la publicidad de Google."
+          }
+        },
+        "es-MX": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los cálculos astronómicos funcionan en este dispositivo, incluso en modo avión. Los mapas de Apple, las zonas horarias de nuevos lugares, la publicidad de Google y las recomendaciones de apps usan una conexión. Las recomendaciones usan conteos anónimos, nunca tus lugares guardados ni tus datos astronómicos. Pro elimina la publicidad de Google."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Astronomische berekeningen werken op dit apparaat, ook in vliegtuigmodus. Apple-kaarten, tijdzones van nieuwe plaatsen, Google-advertenties en appaanbevelingen gebruiken een verbinding. Aanbevelingen gebruiken anonieme tellingen, nooit je opgeslagen plaatsen of astronomische gegevens. Pro verwijdert Google-advertenties."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obliczenia astronomiczne działają na tym urządzeniu, także w trybie samolotowym. Mapy Apple, strefy czasowe nowych miejsc, reklamy Google i polecenia aplikacji korzystają z połączenia. Polecenia używają anonimowych liczników, nigdy zapisanych miejsc ani danych astronomicznych. Pro usuwa reklamy Google."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天文計算は機内モードでもこのデバイス上で動作します。Appleの地図、新しい場所のタイムゾーン、Google広告、アプリのおすすめには接続が必要です。おすすめでは匿名の集計数を使用し、保存した場所や天文データは使用しません。ProはGoogle広告を削除します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os cálculos astronômicos funcionam neste dispositivo, inclusive no modo avião. Mapas da Apple, fusos horários de novos locais, anúncios do Google e recomendações de apps usam uma conexão. As recomendações usam contagens anônimas, nunca seus locais salvos ou dados astronômicos. Pro remove os anúncios do Google."
           }
         }
       }
@@ -38152,71 +38412,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "O sol não se põe hoje"
-          }
-        }
-      }
-    },
-    "settings.offline": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every astronomy calculation works on this device, including in Airplane Mode. Apple’s maps, new place time zones, Google advertising and optional app recommendations use a connection. Recommendations use anonymous aggregate counts, never your saved places or astronomy data. Pro removes Google advertising."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alle astronomischen Berechnungen funktionieren auf diesem Gerät, auch im Flugmodus. Apples Karten, Zeitzonen neuer Orte, Google-Werbung und optionale App-Empfehlungen nutzen eine Verbindung. Empfehlungen verwenden anonyme Zähler, niemals gespeicherte Orte oder astronomische Daten. Pro entfernt Google-Werbung."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les calculs astronomiques fonctionnent sur cet appareil, même en mode avion. Les cartes Apple, les fuseaux horaires de nouveaux lieux, la publicité Google et les recommandations d’apps utilisent une connexion. Les recommandations utilisent des compteurs anonymes, jamais vos lieux enregistrés ni vos données astronomiques. Pro supprime la publicité Google."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I calcoli astronomici funzionano sul dispositivo, anche in modalità aereo. Le mappe Apple, i fusi orari di nuovi luoghi, la pubblicità Google e i consigli di app usano una connessione. I consigli usano conteggi anonimi, mai i luoghi salvati o i dati astronomici. Pro rimuove la pubblicità Google."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los cálculos astronómicos funcionan en este dispositivo, incluso en modo avión. Los mapas de Apple, las zonas horarias de nuevos lugares, la publicidad de Google y las recomendaciones de apps usan una conexión. Las recomendaciones usan recuentos anónimos, nunca tus lugares guardados ni tus datos astronómicos. Pro elimina la publicidad de Google."
-          }
-        },
-        "es-MX": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los cálculos astronómicos funcionan en este dispositivo, incluso en modo avión. Los mapas de Apple, las zonas horarias de nuevos lugares, la publicidad de Google y las recomendaciones de apps usan una conexión. Las recomendaciones usan conteos anónimos, nunca tus lugares guardados ni tus datos astronómicos. Pro elimina la publicidad de Google."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Astronomische berekeningen werken op dit apparaat, ook in vliegtuigmodus. Apple-kaarten, tijdzones van nieuwe plaatsen, Google-advertenties en appaanbevelingen gebruiken een verbinding. Aanbevelingen gebruiken anonieme tellingen, nooit je opgeslagen plaatsen of astronomische gegevens. Pro verwijdert Google-advertenties."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obliczenia astronomiczne działają na tym urządzeniu, także w trybie samolotowym. Mapy Apple, strefy czasowe nowych miejsc, reklamy Google i polecenia aplikacji korzystają z połączenia. Polecenia używają anonimowych liczników, nigdy zapisanych miejsc ani danych astronomicznych. Pro usuwa reklamy Google."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "天文計算は機内モードでもこのデバイス上で動作します。Appleの地図、新しい場所のタイムゾーン、Google広告、アプリのおすすめには接続が必要です。おすすめでは匿名の集計数を使用し、保存した場所や天文データは使用しません。ProはGoogle広告を削除します。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Os cálculos astronômicos funcionam neste dispositivo, inclusive no modo avião. Mapas da Apple, fusos horários de novos locais, anúncios do Google e recomendações de apps usam uma conexão. As recomendações usam contagens anônimas, nunca seus locais salvos ou dados astronômicos. Pro remove os anúncios do Google."
           }
         }
       }

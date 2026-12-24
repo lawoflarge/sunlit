@@ -16,7 +16,8 @@ struct DatePickerSheet: View {
 
     @State private var selection = Date()
     @State private var hasSeeded = false
-    @State private var showingPaywall = false
+    @State private var choice: PaywallChoice?
+    @State private var confirmedDay = false
 
     var body: some View {
         // The sky of the day being chosen, at the same clock time as now, so
@@ -67,6 +68,19 @@ struct DatePickerSheet: View {
             selection = state.day
             hasSeeded = true
         }
+        .sheet(item: $choice, onDismiss: {
+            if confirmedDay { dismiss() }
+        }) { requested in
+            PaywallView(choice: requested, onConfirmed: { confirmedDay = true })
+        }
+        .onChange(of: placeCalendar.timeZone) { oldZone, _ in
+            // A new fix can change the local date while the offer is open.
+            choice = nil
+            var oldCalendar = placeCalendar
+            oldCalendar.timeZone = oldZone
+            let day = oldCalendar.dateComponents([.year, .month, .day], from: selection)
+            selection = placeCalendar.date(from: day) ?? state.day
+        }
     }
 
     // MARK: Controls
@@ -103,8 +117,8 @@ struct DatePickerSheet: View {
 
         VStack(alignment: .leading, spacing: 12) {
             Button {
-                if locked {
-                    showingPaywall = true
+                if !selectionIsAllowed {
+                    choice = .day(selection, in: placeCalendar.timeZone)
                 } else {
                     commit()
                 }
@@ -136,7 +150,6 @@ struct DatePickerSheet: View {
             }
             .accessibilityLabel(Text(confirmTitle))
             .accessibilityHint(Text(locked ? lockedHint : confirmHint))
-            .proPaywall(isPresented: $showingPaywall)
 
             if locked {
                 Text(gateReason)

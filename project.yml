@@ -13,8 +13,8 @@ options:
 settings:
   base:
     CROSS_PROMOTION_BASE_URL: "https://zovzimsewjkjmazckhua.supabase.co/functions/v1/cross-promotion"
-    MARKETING_VERSION: "1.2.0"
-    CURRENT_PROJECT_VERSION: "1797621558"
+    MARKETING_VERSION: "1.2.1"
+    CURRENT_PROJECT_VERSION: "1797621559"
     DEVELOPMENT_TEAM: R95M36AU2X
     SWIFT_VERSION: "5.0"
     IPHONEOS_DEPLOYMENT_TARGET: "17.0"
