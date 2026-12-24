@@ -37,19 +37,22 @@ function draw({ height, distance, altitude }, { length, bearing }) {
   document.getElementById("cropped").hidden = end <= 560;
 }
 
+// Accept full-width digits and decimal marks from Japanese keyboards without
+// converting unrelated Unicode numbers or accepting thousands separators.
+export function readAngleOrLength(input) {
+  const text = input.trim().replace(/[０-９．，]/g, mark => mark.normalize("NFKC"));
+  return /^\d{1,4}([.,]\d{1,2})?$/.test(text) ? Number(text.replace(",", ".")) : NaN;
+}
+
 function connect() {
   const controls = document.getElementById("plan-inputs");
   const results = document.getElementById("plan-results");
   const error = document.getElementById("plan-error");
   const slider = controls.elements.angle;
   const altitude = controls.elements.altitude;
-  const de = document.documentElement.lang === "de";
-  const format = new Intl.NumberFormat(de ? "de" : "en-US", { maximumFractionDigits: 2 });
+  const format = new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 2 });
 
-  function read(name) {
-    const text = controls.elements[name].value.trim();
-    return /^\d{1,4}([.,]\d{1,2})?$/.test(text) ? Number(text.replace(",", ".")) : NaN;
-  }
+  const read = name => readAngleOrLength(controls.elements[name].value);
 
   function update() {
     const inputs = { height: read("height"), distance: read("distance"),
@@ -88,6 +91,7 @@ function connect() {
   for (const button of controls.querySelectorAll("[data-angle]")) {
     button.addEventListener("click", () => {
       altitude.value = button.dataset.angle;
+      if (button.dataset.azimuth !== undefined) controls.elements.azimuth.value = button.dataset.azimuth;
       update();
     });
   }
