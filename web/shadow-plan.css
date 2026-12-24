@@ -3,6 +3,7 @@
 .crumb { display: flex; flex-wrap: wrap; gap: .4rem; }
 .crumb a { min-height: 26px; }
 .crumb .language { margin-left: auto; }
+.crumb .language + .language { margin-left: .55rem; }
 .plan, .plan * { min-width: 0; }
 .plan {
   display: grid;
@@ -94,4 +95,28 @@
   .measures { gap: 6px 12px; margin-inline: 12px; }
   .measures dt { font-size: .79rem; }
   #verdict { font-size: .91rem; padding-inline: 12px; }
+}
+
+/* Tokyo examples change both sun angles while keeping the reader’s lengths. */
+.tokyo-examples { margin: 0 0 15px; padding: 0; border: 0; }
+.tokyo-examples legend { padding: 0; margin-bottom: 8px; font-size: .9rem; color: var(--ink-2); }
+.tokyo-examples div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.tokyo-examples button { word-break: keep-all; overflow-wrap: anywhere; font-size: .89rem; padding: .45rem .25rem; font-variant-numeric: tabular-nums; }
+:lang(ja) .quick-angles button { padding-inline: .5rem; }
+:lang(ja) .tokyo-times { font-variant-numeric: tabular-nums; }
+.tokyo-times th, .tokyo-times td { padding: .75rem .4rem; letter-spacing: 0; text-align: center; }
+.tokyo-times th { font-size: .87rem; font-weight: 600; color: var(--ink); }
+.tokyo-times th[scope="row"] { border-color: var(--rule); }
+.tokyo-times tr:last-child th[scope="row"] { border: 0; }
+.tokyo-times caption { padding: .85rem .5rem 0; font-weight: 600; }
+:lang(ja) .doc-body p { line-height: 1.85; }
+:lang(ja) .hero h1 { letter-spacing: -.025em; font-size: clamp(1.7rem, 5vw, 3.75rem); }
+:lang(ja) .lead { line-height: 1.7; }
+:lang(ja) .site-head nav { gap: .8rem; }
+@media (max-width: 500px) {
+  :lang(ja) .site-head nav .home { display: none; }
+  :lang(ja) .site-head nav { gap: .65rem; }
+  :lang(ja) .site-head .wrap { flex-wrap: wrap; }
+  :lang(ja) .plan { gap: 1rem; margin-block: 1.1rem; }
+  :lang(ja) .site-head nav a { font-size: .84rem; }
 }

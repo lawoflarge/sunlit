@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影の長さと向きを計算｜東京の夏と冬を比較 | Sunlit</title>
+<meta name="description" content="柱の高さ、太陽高度、方位角から影の長さと方向を計算。東京の夏と冬の午前9時、正午、午後3時を切り替えて、庭の目印まで影が届くか試せます。">
+
+<meta property="og:locale" content="ja_JP">
+
+<meta property="og:title" content="影の長さと向きを計算｜東京の夏と冬を比較 | Sunlit">
+<meta property="og:description" content="柱の高さ、太陽高度、方位角から影の長さと方向を計算。東京の夏と冬の午前9時、正午、午後3時を切り替えて、庭の目印まで影が届くか試せます。">
+
+<meta name="twitter:title" content="影の長さと向きを計算｜東京の夏と冬を比較 | Sunlit">
+<meta name="twitter:description" content="柱の高さ、太陽高度、方位角から影の長さと方向を計算。東京の夏と冬の午前9時、正午、午後3時を切り替えて、庭の目印まで影が届くか試せます。">
+
+<link rel="stylesheet" href="/aso-tokens.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/shadow-plan.css">
+<script type="module" src="/shadow-plan.js"></script>
+<link rel="alternate" hreflang="en" href="https://sunlit-app.vercel.app/shadow-length-calculator">
+<link rel="alternate" hreflang="de" href="https://sunlit-app.vercel.app/de/schattenlaenge-berechnen">
+<link rel="alternate" hreflang="ja" href="https://sunlit-app.vercel.app/ja/kage-no-nagasa">
+<link rel="alternate" hreflang="x-default" href="https://sunlit-app.vercel.app/shadow-length-calculator">
+<!-- aso:head:start -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#382850">
+<meta name="apple-itunes-app" content="app-id=6804486604, app-argument=https://sunlit-app.vercel.app/ja/kage-no-nagasa">
+<link rel="canonical" href="https://sunlit-app.vercel.app/ja/kage-no-nagasa">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunlit">
+<meta property="og:url" content="https://sunlit-app.vercel.app/ja/kage-no-nagasa">
+<meta property="og:image" content="https://sunlit-app.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunlitの太陽と月の軌道">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sunlit-app.vercel.app/og-image.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<!-- aso:head:end -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="14" fill="#0B1024"/>
+      <path d="M12 45a20 20 0 0 1 40 0" fill="none" stroke="#FFB020" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M8 45h48" stroke="#8FB8FF" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+      <circle cx="32" cy="25" r="7" fill="#FFB020"/>
+    </svg>
+    <b>Sunlit</b>
+  </a>
+  <nav>
+    <a class="home" href="/">概要</a>
+    <a href="/support">サポート</a>
+    <a href="/privacy">プライバシー</a>
+  </nav>
+</div></header>
+
+<main id="main">
+
+<section class="hero"><div class="wrap">
+  <p class="crumb"><a href="/">Sunlit</a> &rsaquo; 日当たり <a class="language" lang="en" hreflang="en" href="/shadow-length-calculator">English</a> <a class="language" lang="de" hreflang="de" href="/de/schattenlaenge-berechnen">Deutsch</a></p>
+  <h1>影の長さと向きを計算</h1>
+  <p class="lead">高さ2 mの柱の影は、東京の正午にどこまで届く？ 6月21日は約45 cm、12月22日は約3.36 m。時刻を選んで、3 m先の目印まで届くか比べてみましょう。</p>
+  <div class="plan">
+    <div class="visual">
+      <div id="plan-results">
+      <svg id="cross-section" viewBox="0 0 560 267" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="day" x2="0" y2="1">
+            <stop stop-color="#347AC9"/><stop offset="1" stop-color="#B8E5FF"/>
+          </linearGradient>
+          <linearGradient id="evening" x2="0" y2="1">
+            <stop stop-color="#261F56"/><stop offset=".47" stop-color="#AB5182"/>
+            <stop offset="1" stop-color="#FFAE52"/>
+          </linearGradient>
+          <radialGradient id="halo">
+            <stop stop-color="#FFF8BD"/><stop offset=".32" stop-color="#FFB12C" stop-opacity=".75"/>
+            <stop offset="1" stop-color="#FFAA1D" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="560" height="213" fill="url(#day)"/>
+        <rect id="dusk" width="560" height="213" fill="url(#evening)" opacity=".489"/>
+        <path fill="#161B44" opacity=".43" d="M0 142H28V113H50V162H139V135H172V151H262V170H319V148H350V164H366V124H401V150H449V185H528V160H560V213H0Z"/>
+        <path fill="#202350" d="M0 165H13V181H91V157H114V193H155V174H205V189H247V154H280V194H343V179H413V145L443 128L470 145V177H517V164H560V213H0Z"/>
+        <path stroke="#FFD27D" stroke-width="5" stroke-dasharray="6 7" d="M165 183H191M254 162H271M254 175H271M425 151H458M425 163H446M528 177H557"/>
+        <rect y="213" width="560" height="54" fill="#EDBC89"/>
+        <path d="M0 246H560" stroke="#AC7961" stroke-width="1.5" stroke-dasharray="1 12"/>
+        <path d="M0 246H560" stroke="#AC7961" stroke-width="8" stroke-dasharray="1 52"/>
+        <g id="sun" transform="translate(47.133 47.776)">
+          <circle r="63" fill="url(#halo)"/><circle r="13" fill="#FFF9C9"/>
+        </g>
+        <path id="ray" d="M47.133 47.776 L324.960 213" fill="none" stroke="#FFF6A3" stroke-width="2.5" stroke-dasharray="6 5"/>
+        <line id="shade" x1="103" y1="213" x2="324.960" y2="213" stroke="#0B0E23" stroke-width="14"/>
+        <path id="post" d="M103 213 V81" stroke="#0B0E23" stroke-width="9"/>
+        <g id="marker" transform="translate(301 213)">
+          <path d="M0 -32 V25" stroke="white" stroke-width="2.5"/>
+          <circle cy="-32" r="8" fill="#0B0E23" stroke="white" stroke-width="4"/>
+        </g>
+        <g transform="translate(492 65)">
+          <circle r="45" fill="#0B1024" opacity=".85"/>
+          <path d="M-38 0H-33M33 0H38M0 38V33" stroke="#D5E4FF" stroke-width="2"/>
+          <text x="0" y="-26" font-size="15" font-weight="650" text-anchor="middle" fill="white">N</text>
+          <g id="bearing" transform="rotate(5.49)">
+            <path d="M0 -24L8 4L0 0L-8 4Z" fill="#FFB020"/>
+            <path d="M0 24L8 4L0 0L-8 4Z" fill="#F8F9FF" opacity=".55"/>
+          </g>
+        </g>
+      </svg>
+        <div role="status" aria-atomic="true">
+          <dl class="measures">
+            <div><dt>影の長さ</dt><dd data-reach>3.36 m</dd></div>
+            <div><dt>影の方位角</dt><dd data-direction>5.49°</dd></div>
+            <div><dt>目印に届く太陽高度</dt><dd data-edge>33.69°</dd></div>
+          </dl>
+          <p id="verdict"
+             data-horizon="太陽高度が0°のとき、影の長さは計算できません。"
+             data-overhead="太陽が真上にあり、影は横に伸びません。"
+             data-touch="影の先がちょうど目印に届きます。"
+             data-past="影は目印を{gap}越えます。"
+             data-short="影は目印の{gap}手前まで届きます。"
+          >影は目印を0.36 m越えます。</p>
+        </div>
+        <p id="cropped" hidden>影は図の外まで続きます。数値は影全体の長さです。</p>
+      </div>
+      <p id="plan-error" role="alert" hidden>高さと距離は0.01〜1000、太陽高度は0〜90°、方位角は0〜360°の範囲で、小数第2位まで入力してください。桁区切りは不要です。</p>
+    </div>
+    <form id="plan-inputs" hidden>
+      <fieldset class="tokyo-examples">
+        <legend>東京の太陽高度と方位角を使う（2026年）</legend>
+        <div>
+          <button type="button" data-angle="52.87" data-azimuth="97.83">6月21日 9時</button>
+          <button type="button" data-angle="77.24" data-azimuth="198.13">6月21日 12時</button>
+          <button type="button" data-angle="45.91" data-azimuth="267.90">6月21日 15時</button>
+          <button type="button" data-angle="19.96" data-azimuth="141.30">12月22日 9時</button>
+          <button type="button" data-angle="30.74" data-azimuth="185.49">12月22日 12時</button>
+          <button type="button" data-angle="14.31" data-azimuth="226.59">12月22日 15時</button>
+        </div>
+      </fieldset>
+      <label class="units">長さの単位
+        <select name="units">
+          <option value="m">メートル</option>
+          <option value="ft">フィート</option>
+        </select>
+      </label>
+      <div class="entries">
+        <label>柱の高さ<input name="height" inputmode="decimal" required value="2"></label>
+        <label>目印までの距離<input name="distance" inputmode="decimal" required value="3"></label>
+        <label>太陽高度（°）<input name="altitude" inputmode="decimal" required value="30.74"></label>
+        <label>太陽方位角（°）<input name="azimuth" inputmode="decimal" required value="185.49"></label>
+      </div>
+      <label class="angle">太陽の高さを変える
+        <input type="range" name="angle" min="0" max="90" step="0.01" value="30.74">
+      </label>
+      <div class="quick-angles">
+        <button type="button" data-angle="15">15°</button>
+        <button type="button" data-angle="30">30°</button>
+        <button type="button" data-angle="60">60°</button>
+        <button type="reset">リセット</button>
+      </div>
+    </form>
+  </div>
+  <p class="plan-note">白い目印は、柱の根元から影が伸びる方向に置いています。方位角を変えると目印も一緒に動きます。庭の花壇など、決まった場所を調べるときは、距離だけでなく方角も確認してください。</p>
+  <div class="cta">
+    <a class="aso-badge" href="https://apps.apple.com/jp/app/id6804486604?ct=shadow_tokyo_ja&amp;mt=8&amp;pt=128877661" data-aso-cta="tokyo-calculator">
+      <img src="/app-store-badge-ja.svg" width="150" height="55" alt="App StoreでSunlitをダウンロード">
+    </a>
+    <p class="cta-note">iPhoneで「空」の時刻を動かし、「地図」で影の向きを確認できます。現在地で今日の影を調べるのは無料です。別の日や場所を選ぶには、買い切りのSunlit Proが必要です。</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="doc-body">
+    <h2>東京の夏と冬、影の長さはどう変わる？</h2>
+    <p>冬の午後3時には、2 mの柱の影が約7.84 m先まで伸びます。同じ日の午前9時には北西向きだった影が、午後3時には北東向きに変わります。</p>
+    <div class="tablewrap">
+      <table class="tokyo-times">
+        <caption>高さ2 mの柱がつくる影の長さ</caption>
+        <thead><tr><th scope="col">日本時間</th><th scope="col">6月21日</th><th scope="col">12月22日</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">9時</th><td>1.51 m</td><td>5.51 m</td></tr>
+          <tr><th scope="row">12時</th><td>0.45 m</td><td>3.36 m</td></tr>
+          <tr><th scope="row">15時</th><td>1.94 m</td><td>7.84 m</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">2026年、東京の北緯35°39′、東経139°44′、標高0 mの地点を想定。Sunlitの計算機能で、大気による屈折を考慮した太陽高度を求めました。水平な地面に柱を垂直に立て、周囲に日光を遮るものがない場合の目安です。</p>
+    <h2>太陽高度から影の長さを求める方法</h2>
+    <p class="num"><strong>影の長さ ＝ 柱の高さ ÷ tan（太陽高度）</strong></p>
+    <p>太陽高度が45°なら影の長さと柱の高さは同じです。高さ2 mの柱の影が3 m先の目印にちょうど届くのは、太陽高度が約33.69°のときです。</p>
+    <p>方位角は真北を0°として、東、南、西の順に時計回りに測ります。影は太陽と反対に伸びるので、太陽の方位角に180°を足し、360°以上になったら360°を引きます。例の12月22日正午なら、太陽は185.49°、影は5.49°と、ほぼ北向きです。</p>
+    <p><a href="https://eco.mtk.nao.ac.jp/koyomi/topics/html/topics2005.html">国立天文台の計算例</a>では、東京での太陽の位置と影の関係を式から確認できます。任意の場所と時刻の角度は、<a href="https://eco.mtk.nao.ac.jp/cgi-bin/koyomi/cande/horizontal.cgi">国立天文台の高度・方位計算</a>でも調べられます。</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="doc-body">
+    <h2>iPhoneで同じ場所の影を比べる</h2>
+    <p>Sunlitの「空」で時刻を正午に合わせて「影の長さ」を見てください。ここには高さに対する倍率が表示されます。画面の倍率は小数第2位に丸めているため、表の値とわずかにずれることがあります。</p>
+  </div>
+  <div class="shots pair">
+    <figure>
+      <a class="screen" href="/shots/tokyo-summer.webp" title="拡大して表示">
+        <img src="/shots/tokyo-summer-560.webp" srcset="/shots/tokyo-summer-560.webp 560w, /shots/tokyo-summer-840.webp 840w"
+          sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async" alt="6月21日、東京の正午。太陽高度77.2°、影の長さは高さの0.23倍。">
+      </a>
+      <figcaption>6月21日。太陽が高く、影は柱の高さの約4分の1です。</figcaption>
+    </figure>
+    <figure>
+      <a class="screen" href="/shots/tokyo-winter.webp" title="拡大して表示">
+        <img src="/shots/tokyo-winter-560.webp" srcset="/shots/tokyo-winter-560.webp 560w, /shots/tokyo-winter-840.webp 840w"
+          sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy" decoding="async" alt="12月22日、東京の正午。太陽高度30.7°、影の長さは高さの1.68倍。">
+      </a>
+      <figcaption>12月22日。同じ正午でも、影は柱の高さの約1.7倍です。</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="cta-band">
+    <div>
+      <h2>庭に日が当たる時間を調べる</h2>
+      <p>「空」で時刻を選び、「地図」に切り替えて物体の高さを1〜100 mに設定すると、影がどちらに伸びるか確認できます。別の日や場所で比較するにはSunlit Proが必要です。</p>
+    </div>
+    <a class="aso-badge" href="https://apps.apple.com/jp/app/id6804486604?ct=shadow_tokyo_ja&amp;mt=8&amp;pt=128877661" data-aso-cta="tokyo-screens">
+      <img src="/app-store-badge-ja.svg" width="150" height="55" alt="App StoreでSunlitをダウンロード">
+    </a>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Sunlit &middot; Levin David Schwab</span>
+  <nav>
+    <a href="/">概要</a>
+    <a href="/support">サポート</a>
+    <a href="/privacy">プライバシー</a>
+    <a href="/terms">利用規約</a>
+  </nav>
+</div></footer>
+<script defer src="/analytics.js"></script>
+</body>
+</html>
