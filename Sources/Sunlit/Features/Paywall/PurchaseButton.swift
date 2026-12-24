@@ -31,9 +31,11 @@ struct PurchaseButton: View {
     var body: some View {
         Button(action: action) {
             content
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
-                .padding(.horizontal, horizontalPadding)
-                .padding(.vertical, verticalPadding)
+                .padding(.horizontal, min(horizontalPadding, 20))
+                .padding(.vertical, min(verticalPadding, 18))
                 // Inside the label, not outside the Button. A frame applied to
                 // the Button pads the layout around it; the tappable region
                 // belongs to the label, so the minimum has to be stated here or
@@ -169,8 +171,9 @@ struct PaywallSecondaryButton: View {
                         .progressViewStyle(.circular)
                 }
             }
-            .padding(.horizontal, horizontalPadding)
-            .padding(.vertical, verticalPadding)
+            .multilineTextAlignment(.center)
+            .padding(.horizontal, min(horizontalPadding, 18))
+            .padding(.vertical, min(verticalPadding, 14))
             // After the padding, so the floor raises a small control and never
             // inflates one that already clears it. Measured, not assumed: body
             // leading is about 20 points and the scaled padding about 11 each, so
@@ -181,7 +184,7 @@ struct PaywallSecondaryButton: View {
                 minWidth: SunlitLayout.minimumTouchTarget,
                 minHeight: SunlitLayout.minimumTouchTarget)
             .overlay {
-                Capsule(style: .continuous)
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
                     .strokeBorder(
                         SkyPalette.componentBorder(solarAltitude: solarAltitude),
                         lineWidth: 1 / displayScale)

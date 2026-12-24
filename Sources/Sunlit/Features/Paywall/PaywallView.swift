@@ -1,22 +1,52 @@
 import SwiftUI
 import SunlitCore
 
-/// What is free, then what costs money, then the price. In that order.
-///
-/// The order is the whole argument. A paywall that opens with a price is asking
-/// for a decision before it has said what the free app is, and the free app here
-/// is not a teaser: today at your current location, in all four views, forever.
-/// So that list is written out in full first, honestly, and only then does the
-/// screen say what the purchase adds.
-///
-/// Everything scrolls. There is no primary control pinned below a fixed layout,
-/// because App Review runs at the largest Dynamic Type size on the smallest
-/// supported device and a purchase button under the fold has taken down two apps
-/// in this portfolio.
+/// A choice lives only in the picker that presented the offer. StoreKit can
+/// unlock Pro, but only a separate tap can apply the choice.
+struct PaywallChoice: Identifiable {
+    let id = UUID()
+    let title: String
+    private let apply: (AppState) -> Bool
+
+    static func day(_ date: Date, in zone: TimeZone) -> Self {
+        let day = date.formatted(Date.FormatStyle(date: .long, time: .omitted, timeZone: zone))
+        return Self(title: String(
+            localized: "paywall.choice.day",
+            defaultValue: "Show \(day)",
+            comment: "Confirm the selected date in the place's time zone")
+        ) { state in
+            guard state.pro.allows(.anyDate), state.place.localCalendar.timeZone == zone else { return false }
+            state.day = state.place.localTime(on: date, hour: 12)
+            state.resumeLiveTime()
+            return true
+        }
+    }
+
+    static func save(_ place: Place, country: String, in store: SavedPlacesStore) -> Self {
+        let city = place.name + ", " + country
+        return Self(title: String(
+            localized: "paywall.choice.save",
+            defaultValue: "Save \(city)",
+            comment: "Confirm saving a city without changing the active place")
+        ) { state in
+            guard state.pro.allows(.savedPlaces), !store.isSaved(place) else { return false }
+            store.save(place)
+            return true
+        }
+    }
+
+    func confirm(in state: AppState) -> Bool { apply(state) }
+}
+
+/// Keep the choice, local price and restore action above the detailed lists.
 struct PaywallView: View {
+
+    var choice: PaywallChoice?
+    var onConfirmed: () -> Void = {}
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.solarAltitude) private var solarAltitude
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(AppState.self) private var state
 
     /// The service the app injects at launch, so the `Transaction.updates`
@@ -28,30 +58,21 @@ struct PaywallView: View {
     /// one up; a purchase screen that silently does nothing is worse than a
     /// missing one.
     @State private var ownedStore: StoreService?
+    @State private var attempted = false
 
     private var store: StoreService? { injectedStore ?? ownedStore }
 
-    /// Whether Pro is already owned.
-    ///
-    /// `ProGate` is asked first, because it is the object the rest of the app
-    /// asks and it is already correct by the time this screen opens. Reading only
-    /// this screen's own service would show "Unlock everything" to someone who
-    /// owns it, for as long as a freshly built service takes to finish its first
-    /// entitlement pass.
-    private var isUnlocked: Bool {
-        state.pro.isPurchased || store?.isEntitled == true
-    }
+    private var isUnlocked: Bool { state.pro.isPurchased }
 
     var body: some View {
         VStack(spacing: 0) {
             header
             HairlineDivider()
             ScrollView {
-                VStack(alignment: .leading, spacing: 30) {
-                    intro
-                    freeSection
-                    proSection
+                VStack(alignment: .leading, spacing: 22) {
                     priceSection
+                    proSection
+                    freeSection
                     legalSection
                 }
                 .padding(.horizontal, 20)
@@ -59,6 +80,7 @@ struct PaywallView: View {
                 .padding(.bottom, 40)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .id(isUnlocked) // Bring the confirmation into view after a restore farther down.
         }
         .adaptiveSky(solarAltitude: solarAltitude)
         .task {
@@ -103,15 +125,7 @@ struct PaywallView: View {
         .padding(.vertical, 8)
     }
 
-    private var intro: some View {
-        Text(String(
-            localized: "paywall.intro",
-            defaultValue: "Sunlit is free to install and free to use. Here is exactly what that means, and what the one purchase adds.",
-            comment: "Opening line of the purchase screen"))
-            .font(SunlitType.body)
-    }
-
-    // MARK: 1. What stays free
+    // MARK: What stays free
 
     private var freeSection: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -203,7 +217,7 @@ struct PaywallView: View {
         ]
     }
 
-    // MARK: 2. What the purchase adds
+    // MARK: What the purchase adds
 
     private var proSection: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -248,24 +262,55 @@ struct PaywallView: View {
         }
     }
 
-    // MARK: 3. The price, once
+    // MARK: The offer
 
     private var priceSection: some View {
         VStack(alignment: .leading, spacing: 16) {
             if isUnlocked {
                 unlockedBlock
             } else {
-                purchaseBlock
-            }
+                if let choice {
+                    Text(choice.title)
+                        .font(SunlitType.title)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                }
 
-            if let outcome = store?.outcome {
-                PaywallNotice(
-                    message: outcome.message,
-                    needsAttention: outcome.needsAttention)
-            }
+                if !typeSize.isAccessibilitySize { intro }
 
-            restoreBlock
+                if store?.needsVerification == true {
+                    PaywallNotice(message: StoreService.Outcome.unverified.message, needsAttention: true)
+                } else if store?.awaitingApproval == true {
+                    PaywallNotice(message: StoreService.Outcome.pending.message, needsAttention: false)
+                    PaywallSecondaryButton(
+                        title: String(
+                            localized: "paywall.approval.declined",
+                            defaultValue: "Request declined? See the offer again",
+                            comment: "Returns to the offer after a decline without starting a purchase"),
+                        isBusy: false
+                    ) {
+                        store?.acknowledgeDecline()
+                    }
+                    .disabled(store?.isPurchasing == true || store?.isRestoring == true)
+                } else {
+                    purchaseBlock
+                }
+                if let outcome = store?.notice(attemptedHere: attempted), outcome != .unverified {
+                    PaywallNotice(message: outcome.message, needsAttention: outcome.needsAttention)
+                }
+                if typeSize.isAccessibilitySize { intro }
+                restoreBlock
+            }
         }
+    }
+
+    private var intro: some View {
+        Text(String(
+            localized: "paywall.intro",
+            defaultValue: "Plan any day, save places, and remove ads. Today at your current location stays free in all four views.",
+            comment: "Summarize Pro and what stays free"))
+            .font(SunlitType.body)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private var purchaseBlock: some View {
@@ -289,18 +334,20 @@ struct PaywallView: View {
                 PurchaseButton(
                     title: String(
                         localized: "paywall.action.unlock",
-                        defaultValue: "Unlock everything",
+                        defaultValue: "Unlock Pro",
                         comment: "The purchase button"),
-                    price: store?.displayPrice,
+                    price: store?.availability == .available ? store?.displayPrice : nil,
                     isBusy: store?.isPurchasing ?? false
                 ) {
+                    attempted = true
                     Task { await store?.purchase() }
                 }
+                .disabled(!state.pro.hasSettled || store?.isRestoring == true)
             }
 
             Text(String(
                 localized: "paywall.price.terms",
-                defaultValue: "One time purchase. Nothing renews, and there is nothing to cancel. It stays unlocked on every device signed in to the same Apple Account.",
+                defaultValue: "One-time purchase. No subscription. Use Pro on all your devices with the same Apple Account.",
                 comment: "Caption under the purchase button"))
                 .font(SunlitType.caption)
         }
@@ -313,20 +360,27 @@ struct PaywallView: View {
                     localized: "paywall.owned.heading",
                     defaultValue: "Unlocked",
                     comment: "Heading shown when the purchase is already owned"),
-                note: String(
-                    localized: "paywall.owned.note",
-                    defaultValue: "Sunlit Pro is active on this Apple Account. Thank you.",
-                    comment: "Caption shown when the purchase is already owned"))
+                note: nil)
 
             PaywallSecondaryButton(
-                title: String(
+                title: choice?.title ?? String(
                     localized: "paywall.owned.continue",
                     defaultValue: "Continue",
                     comment: "Closes the purchase screen after a successful purchase"),
                 isBusy: false
             ) {
+                if let choice, choice.confirm(in: state) {
+                    onConfirmed()
+                }
                 dismiss()
             }
+
+            Text(String(
+                localized: "paywall.owned.note",
+                defaultValue: "Sunlit Pro is active on this Apple Account. Thank you.",
+                comment: "Caption shown when the purchase is already owned"))
+                .font(SunlitType.caption)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -339,8 +393,10 @@ struct PaywallView: View {
                     comment: "Restores a purchase made previously on this Apple Account"),
                 isBusy: store?.isRestoring ?? false
             ) {
+                attempted = true
                 Task { await store?.restore() }
             }
+            .disabled(store?.isPurchasing == true)
 
             Text(String(
                 localized: "paywall.restore.note",
@@ -350,7 +406,7 @@ struct PaywallView: View {
         }
     }
 
-    // MARK: 4. Legal
+    // MARK: Legal
 
     private var legalSection: some View {
         VStack(alignment: .leading, spacing: 10) {

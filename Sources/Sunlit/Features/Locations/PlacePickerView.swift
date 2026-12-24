@@ -196,6 +196,8 @@ struct PlacePickerView: View {
 
     @State private var store = SavedPlacesStore.shared
     @State private var query = ""
+    @State private var choice: PaywallChoice?
+    @FocusState private var searchFocused: Bool
     @State private var results: [City] = []
     @State private var index: CityIndex?
     @State private var isLoadingIndex = true
@@ -216,6 +218,7 @@ struct PlacePickerView: View {
         let moment = SkyMoment.at(state.julianDay, place: state.place)
         let altitude = moment.sun.altitude
         let now = Date()
+        let searching = !query.trimmingCharacters(in: .whitespaces).isEmpty
 
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
@@ -229,8 +232,8 @@ struct PlacePickerView: View {
 
                 searchField(altitude: altitude)
 
-                if !state.pro.allows(.savedPlaces) {
-                    ProLockNote(reason: savedPlacesReason)
+                if searching {
+                    resultsSection(now: now, altitude: altitude)
                     HairlineDivider()
                 }
 
@@ -241,8 +244,15 @@ struct PlacePickerView: View {
                     savedSection(now: now)
                 }
 
-                HairlineDivider()
-                resultsSection(now: now, altitude: altitude)
+                if !state.pro.allows(.savedPlaces) {
+                    HairlineDivider()
+                    ProLockNote(reason: savedPlacesReason)
+                }
+
+                if !searching {
+                    HairlineDivider()
+                    resultsSection(now: now, altitude: altitude)
+                }
 
                 attribution
             }
@@ -268,6 +278,9 @@ struct PlacePickerView: View {
         .onChange(of: locationKey) { _, _ in
             refreshNearestCity()
         }
+        .sheet(item: $choice) { requested in
+            PaywallView(choice: requested)
+        }
     }
 
     // MARK: Search field
@@ -284,6 +297,7 @@ struct PlacePickerView: View {
                 Text(searchPrompt)
             }
             .font(SunlitType.body)
+            .focused($searchFocused)
             .textInputAutocapitalization(.words)
             .autocorrectionDisabled()
             .submitLabel(.search)
@@ -598,13 +612,14 @@ struct PlacePickerView: View {
     private func cityRow(_ city: City, now: Date, altitude: Double) -> some View {
         let place = self.place(from: city)
         let saved = store.isSaved(place)
+        let country = countryName(city.countryCode)
         return HStack(spacing: 8) {
             Button {
                 select(place)
             } label: {
                 PlaceRowLabel(
                     name: city.name,
-                    detail: countryName(city.countryCode),
+                    detail: country,
                     time: SunlitSettings.timeString(
                         now,
                         timeZone: TimeZone(identifier: city.timeZoneIdentifier) ?? .current
@@ -615,14 +630,15 @@ struct PlacePickerView: View {
             }
             .buttonStyle(.plain)
 
-            saveButton(for: place, isSaved: saved, altitude: altitude)
+            saveButton(for: place, country: country, isSaved: saved, altitude: altitude)
         }
     }
 
     @ViewBuilder
-    private func saveButton(for place: Place, isSaved: Bool, altitude: Double) -> some View {
+    private func saveButton(for place: Place, country: String, isSaved: Bool, altitude: Double) -> some View {
         if state.pro.allows(.savedPlaces) {
             Button {
+                guard state.pro.allows(.savedPlaces) else { return }
                 if isSaved {
                     store.remove(place)
                 } else {
@@ -648,10 +664,25 @@ struct PlacePickerView: View {
                             comment: "Button that saves a place")
                 )
             )
+        } else if isSaved {
+            Image(systemName: "star.fill")
+                .sunlitTouchTarget()
+                .accessibilityLabel(Text(String(localized: "places.saved", defaultValue: "Saved")))
         } else {
-            // Greyed, not gone. The control stays where it will be after the
-            // purchase, so the free app reads as complete rather than broken.
-            LockedSaveButton()
+            let city = place.name + ", " + country
+            Button {
+                searchFocused = false
+                choice = .save(place, country: country, in: store)
+            } label: {
+                Image(systemName: "lock.fill")
+                    .imageScale(.medium)
+                    .sunlitTouchTarget()
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(String(
+                localized: "places.keep.locked",
+                defaultValue: "Save \(city) with Sunlit Pro",
+                comment: "Opens the purchase screen for saving this city")))
         }
     }
 
@@ -720,6 +751,8 @@ struct PlacePickerView: View {
 
 /// One place: what it is called, where it is, and what time it is there.
 private struct PlaceRowLabel: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+
     let name: String
     let detail: String
     let time: String?
@@ -728,23 +761,28 @@ private struct PlaceRowLabel: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: isSelected ? "checkmark" : symbol)
-                .imageScale(.small)
-                .frame(width: 18)
-                .accessibilityHidden(true)
+            if !typeSize.isAccessibilitySize || isSelected {
+                Image(systemName: isSelected ? "checkmark" : symbol)
+                    .imageScale(.small)
+                    .frame(width: typeSize.isAccessibilitySize ? nil : 18)
+                    .accessibilityHidden(true)
+            }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(name)
                     .font(SunlitType.body)
-                    .lineLimit(2)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                 Text(detail)
                     .font(SunlitType.caption)
-                    .lineLimit(2)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+                if typeSize.isAccessibilitySize, let time {
+                    Text(time).font(SunlitType.metricSmall)
+                }
             }
 
             Spacer(minLength: 8)
 
-            if let time {
+            if !typeSize.isAccessibilitySize, let time {
                 Text(time)
                     .font(SunlitType.metricSmall)
             }
@@ -764,26 +802,5 @@ private struct PlaceRowLabel: View {
             defaultValue: "Local time \(time)",
             comment: "Spoken form of the clock shown beside a place"
         )
-    }
-}
-
-/// The save control before the purchase: present, explained, and inert.
-private struct LockedSaveButton: View {
-    @Environment(\.solarAltitude) private var solarAltitude
-
-    private var label: String {
-        String(
-            localized: "places.keep.locked",
-            defaultValue: "Keeping places is part of Sunlit Pro",
-            comment: "Spoken label of the disabled save control"
-        )
-    }
-
-    var body: some View {
-        Image(systemName: "lock.fill")
-            .imageScale(.medium)
-            .foregroundStyle(SkyColors.disabled(solarAltitude: solarAltitude))
-            .sunlitTouchTarget()
-            .accessibilityLabel(Text(label))
     }
 }

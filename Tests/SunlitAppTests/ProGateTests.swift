@@ -11,6 +11,190 @@ import SunlitCore
 /// what it does with the gate open, for every capability the paywall names.
 final class ProGateTests: XCTestCase {
 
+    func testEntitlementScanFlagsUnverifiedAccessUnlessAnActiveGrantExists() {
+        var checkout = StoreService.Checkout()
+        checkout.applyEntitlements(verified: false, unverified: true)
+        XCTAssertFalse(checkout.isEntitled)
+        XCTAssertTrue(checkout.needsVerification)
+        XCTAssertEqual(checkout.notice(attemptedHere: false), .unverified)
+        XCTAssertFalse(checkout.canPurchase)
+
+        checkout = StoreService.Checkout()
+        checkout.outcome = .pending
+        checkout.applyEntitlements(verified: false, unverified: true)
+        XCTAssertTrue(checkout.awaitingApproval)
+        XCTAssertTrue(checkout.needsVerification)
+        XCTAssertFalse(checkout.isEntitled)
+        checkout.applyEntitlements(verified: true, unverified: true)
+        XCTAssertTrue(checkout.isEntitled)
+        XCTAssertFalse(checkout.needsVerification)
+        XCTAssertFalse(checkout.awaitingApproval)
+        XCTAssertNil(checkout.notice(attemptedHere: false))
+    }
+
+    func testListenerVerificationFailureBlocksPurchaseWithoutAPreviousTap() {
+        var checkout = StoreService.Checkout()
+        XCTAssertTrue(checkout.canPurchase)
+        checkout.outcome = .unverified
+        XCTAssertFalse(checkout.awaitingApproval)
+        XCTAssertEqual(checkout.notice(attemptedHere: false), .unverified)
+        XCTAssertTrue(checkout.needsVerification)
+        XCTAssertFalse(checkout.canPurchase)
+        for result: StoreService.Outcome in [.cancelled, .nothingToRestore, .failed("Offline")] {
+            checkout.outcome = nil
+            XCTAssertFalse(checkout.canPurchase)
+            checkout.isEntitled = false
+            checkout.outcome = result
+            XCTAssertEqual(checkout.notice(attemptedHere: true), result)
+            XCTAssertTrue(checkout.needsVerification)
+            XCTAssertFalse(checkout.canPurchase)
+        }
+        checkout.isEntitled = true
+        checkout.outcome = .restored
+        XCTAssertFalse(checkout.needsVerification)
+        XCTAssertFalse(checkout.canPurchase)
+        XCTAssertNil(checkout.notice(attemptedHere: true))
+        checkout.isEntitled = false
+        XCTAssertTrue(checkout.canPurchase)
+    }
+
+    func testDeclineCannotDismissAnUnverifiedTransaction() {
+        var checkout = StoreService.Checkout()
+        checkout.outcome = .pending
+        checkout.outcome = .unverified
+        checkout.acknowledgeDecline()
+        XCTAssertTrue(checkout.awaitingApproval)
+        XCTAssertTrue(checkout.needsVerification)
+        XCTAssertFalse(checkout.canPurchase)
+        XCTAssertEqual(checkout.notice(attemptedHere: false), .unverified)
+    }
+
+    func testPendingApprovalSurvivesRestoreAndUnverifiedResults() {
+        var checkout = StoreService.Checkout()
+        checkout.outcome = .pending
+        let results: [StoreService.Outcome] = [.cancelled, .nothingToRestore, .failed("Offline"), .unverified]
+        for result in results {
+            checkout.outcome = nil
+            XCTAssertTrue(checkout.awaitingApproval)
+            checkout.isEntitled = false
+            checkout.outcome = result
+            XCTAssertEqual(checkout.outcome, result)
+            XCTAssertTrue(checkout.awaitingApproval)
+            XCTAssertFalse(checkout.isEntitled)
+        }
+    }
+
+    func testReopenedPendingOfferStillShowsVerificationWarning() {
+        var checkout = StoreService.Checkout()
+        checkout.outcome = .pending
+        XCTAssertNil(checkout.notice(attemptedHere: false))
+        checkout.outcome = .unverified
+        XCTAssertEqual(checkout.notice(attemptedHere: false), .unverified)
+        XCTAssertTrue(checkout.awaitingApproval)
+        XCTAssertFalse(checkout.isEntitled)
+        checkout.outcome = .nothingToRestore
+        XCTAssertNil(checkout.notice(attemptedHere: false))
+        XCTAssertEqual(checkout.notice(attemptedHere: true), .nothingToRestore)
+        checkout.isEntitled = true
+        checkout.outcome = .restored
+        XCTAssertNil(checkout.notice(attemptedHere: true))
+    }
+
+    func testOnlyVerifiedAccessResolvesApprovalAndDoesNotReturnAfterRevocation() {
+        var checkout = StoreService.Checkout()
+        checkout.outcome = .pending
+        checkout.outcome = .purchased
+        XCTAssertTrue(checkout.awaitingApproval)
+        checkout.isEntitled = true
+        checkout.outcome = .restored
+        XCTAssertFalse(checkout.awaitingApproval)
+        checkout.outcome = .pending
+        XCTAssertFalse(checkout.awaitingApproval)
+        checkout.isEntitled = false
+        XCTAssertFalse(checkout.awaitingApproval)
+    }
+
+    func testAcknowledgingADeclineOnlyReturnsToTheOffer() {
+        var checkout = StoreService.Checkout()
+        checkout.outcome = .pending
+        checkout.outcome = .nothingToRestore
+        checkout.acknowledgeDecline()
+        XCTAssertFalse(checkout.awaitingApproval)
+        XCTAssertFalse(checkout.isEntitled)
+        XCTAssertNil(checkout.outcome)
+        checkout.isEntitled = true
+        checkout.outcome = .restored
+        checkout.acknowledgeDecline()
+        XCTAssertTrue(checkout.isEntitled)
+        XCTAssertEqual(checkout.outcome, .restored)
+    }
+
+    func testDayOfferNeedsAnExplicitConfirmationAndUsesThePlacesDate() throws {
+        let tokyo = Place(name: "Tokyo", geographic: .init(latitude: 35.68, longitude: 139.69),
+                          timeZoneIdentifier: "Asia/Tokyo")
+        let state = AppState(place: tokyo)
+        state.scrub(toSecondsSinceMidnight: 8 * 3600)
+        let initialDay = state.day
+        let initialScrub = state.scrubSeconds
+        let date = try XCTUnwrap(ISO8601DateFormatter().date(from: "2030-03-30T15:15:00Z"))
+        let choice = PaywallChoice.day(date, in: tokyo.localCalendar.timeZone)
+        XCTAssertFalse(choice.confirm(in: state))
+        state.pro.setPurchased(false)
+        XCTAssertFalse(choice.confirm(in: state))
+        state.pro.setPurchased(true)
+        XCTAssertEqual(state.day, initialDay)
+        XCTAssertEqual(state.scrubSeconds, initialScrub)
+        XCTAssertTrue(choice.confirm(in: state))
+        XCTAssertEqual(state.day, tokyo.localTime(on: date, hour: 12))
+        XCTAssertEqual(tokyo.localCalendar.component(.day, from: state.day), 31)
+        XCTAssertNil(state.scrubSeconds)
+    }
+
+    func testDayOfferRejectsARevocationOrAChangedTimeZone() throws {
+        let tokyo = Place(name: "Tokyo", geographic: .init(latitude: 35.68, longitude: 139.69),
+                          timeZoneIdentifier: "Asia/Tokyo")
+        let state = AppState(place: tokyo)
+        let date = try XCTUnwrap(ISO8601DateFormatter().date(from: "2030-03-30T15:15:00Z"))
+        let choice = PaywallChoice.day(date, in: tokyo.localCalendar.timeZone)
+        state.pro.setPurchased(true)
+        state.pro.setPurchased(false)
+        XCTAssertFalse(choice.confirm(in: state))
+        state.pro.setPurchased(true)
+        state.place = Place(name: "Honolulu", geographic: .init(latitude: 21.31, longitude: -157.86),
+                            timeZoneIdentifier: "Pacific/Honolulu")
+        let previous = state.day
+        XCTAssertFalse(choice.confirm(in: state))
+        XCTAssertEqual(state.day, previous)
+    }
+
+    func testSavingFromAnOfferNeverChangesTheCurrentPlaceOrOverwritesAnExistingSave() {
+        let here = Place(name: "London", geographic: .init(latitude: 51.48, longitude: 0),
+                         timeZoneIdentifier: "Europe/London", isCurrentLocation: true)
+        let city = Place(name: "Tokyo", geographic: .init(latitude: 35.68, longitude: 139.69),
+                         timeZoneIdentifier: "Asia/Tokyo")
+        let state = AppState(place: here)
+        let store = SavedPlacesStore(fileURL: nil)
+        let choice = PaywallChoice.save(city, country: "Japan", in: store)
+        XCTAssertTrue(choice.title.contains("Tokyo"))
+        XCTAssertTrue(choice.title.contains("Japan"))
+        state.pro.setPurchased(false)
+        XCTAssertFalse(choice.confirm(in: state))
+        state.pro.setPurchased(true)
+        XCTAssertTrue(store.places.isEmpty)
+        state.pro.setPurchased(false)
+        XCTAssertFalse(choice.confirm(in: state))
+        state.pro.setPurchased(true)
+        XCTAssertTrue(choice.confirm(in: state))
+        XCTAssertEqual(store.places, [city])
+        XCTAssertTrue(state.isCurrentLocation)
+        XCTAssertEqual(state.place, here)
+        var renamed = city
+        renamed.name = "My studio"
+        store.save(renamed)
+        XCTAssertFalse(choice.confirm(in: state))
+        XCTAssertEqual(store.places, [renamed])
+    }
+
     func testSkyReviewCountsOneCompletedTimelinePerVisitOnBothPlans() {
         for purchased in [false, true] {
             let place = Place(name: "London", geographic: .init(latitude: 51.48, longitude: 0),
