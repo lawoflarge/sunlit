@@ -92,6 +92,7 @@
 		DEAFEF81398495249F9022A9 /* ProGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EB60DA73F75A6AC7544534B /* ProGate.swift */; };
 		DEC9899E86A552B5C213534F /* SkyPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDCA4F2BACF029E05FD23FA6 /* SkyPalette.swift */; };
 		DFF961A86B853967385C21BB /* SunlitCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5630B21E105C066E818F4E8A /* SunlitCore.framework */; };
+		E10EEF7D0FF48114018084FA /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9BA7EFC8C44988AEF99AB12 /* LocalizationTests.swift */; };
 		E526E6F4254CEF15C93CF365 /* ARView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AF879DF1B77A73C138CB4B5 /* ARView.swift */; };
 		E878668096F2BF05037FF059 /* CrossPromotionCore in Frameworks */ = {isa = PBXBuildFile; productRef = 7B6CC4C28754AF9AFCE4439B /* CrossPromotionCore */; };
 		E8ADF96426F53E132690D01E /* SPATables.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89994E699BB34DC63D100943 /* SPATables.swift */; };
@@ -262,6 +263,7 @@
 		D4881A83DEFD341EB824FF6B /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
 		E0EB91317E1A10F5B41F595C /* TimeScrubber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeScrubber.swift; sourceTree = "<group>"; };
 		E12442FC29536ED6AF6B8653 /* Refraction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Refraction.swift; sourceTree = "<group>"; };
+		E9BA7EFC8C44988AEF99AB12 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
 		E9E39558D34989055F92219E /* InterstitialAdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterstitialAdManager.swift; sourceTree = "<group>"; };
 		EA8E211FF73E18277C68427A /* RiseSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiseSet.swift; sourceTree = "<group>"; };
 		EC667D9A3AECE1C7F031E3D5 /* EventRail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventRail.swift; sourceTree = "<group>"; };
@@ -620,6 +622,7 @@
 		E6A8924CA0D81BFAD5895DC7 /* SunlitAppTests */ = {
 			isa = PBXGroup;
 			children = (
+				E9BA7EFC8C44988AEF99AB12 /* LocalizationTests.swift */,
 				1E78832D3522D29AEFAAFA09 /* ProGateTests.swift */,
 				A1DA5BF7EC0A89A1ACE2AF27 /* ReminderScheduleTests.swift */,
 				01EBC17A651A7EF90AB366BE /* SkyPaletteContrastTests.swift */,
@@ -775,16 +778,53 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				ar,
+				bn,
+				ca,
+				cs,
+				da,
 				de,
+				el,
 				en,
 				es,
 				"es-MX",
+				fi,
 				fr,
+				"fr-CA",
+				gu,
+				he,
+				hi,
+				hr,
+				hu,
+				id,
 				it,
 				ja,
+				kn,
+				ko,
+				ml,
+				mr,
+				ms,
+				nb,
 				nl,
+				or,
+				pa,
 				pl,
 				"pt-BR",
+				"pt-PT",
+				ro,
+				ru,
+				sk,
+				sl,
+				sv,
+				ta,
+				te,
+				th,
+				tr,
+				uk,
+				ur,
+				vi,
+				"zh-Hans",
+				"zh-Hant",
 			);
 			mainGroup = CD8466A7BE705413988C1347;
 			minimizedProjectReferenceProxies = 1;
@@ -836,6 +876,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E10EEF7D0FF48114018084FA /* LocalizationTests.swift in Sources */,
 				D0B3167151155853FEC67B1F /* ProGateTests.swift in Sources */,
 				363A892CF5421F9B4869F2E4 /* ReminderScheduleTests.swift in Sources */,
 				63E7F330F2B91E1F2306BE58 /* SkyPaletteContrastTests.swift in Sources */,
@@ -1081,7 +1122,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.2.3;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1213,7 +1254,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 1.2.3;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

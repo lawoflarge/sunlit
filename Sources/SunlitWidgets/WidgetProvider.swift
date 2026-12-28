@@ -139,7 +139,7 @@ enum SunEventKind {
     var localisedName: String {
         switch self {
         case .firstLight:
-            return String(localized: "widget.event.firstLight", defaultValue: "First light",
+            return String(localized: "widget.event.firstLight", defaultValue: "Civil dawn",
                           comment: "Name of the civil dawn event in a widget")
         case .goldenHourStart:
             return String(localized: "widget.event.goldenHourStart", defaultValue: "Golden hour",
@@ -157,7 +157,7 @@ enum SunEventKind {
             return String(localized: "widget.event.sunset", defaultValue: "Sunset",
                           comment: "Name of the sunset event in a widget")
         case .lastLight:
-            return String(localized: "widget.event.lastLight", defaultValue: "Last light",
+            return String(localized: "widget.event.lastLight", defaultValue: "Civil dusk",
                           comment: "Name of the civil dusk event in a widget")
         }
     }

@@ -419,7 +419,7 @@ struct PlacePickerView: View {
         case .denied, .restricted:
             return String(
                 localized: "places.locationRefused",
-                defaultValue: "Location is off, so Sunlit cannot follow you",
+                defaultValue: "Location access is off. Sunlit can’t use your current position.",
                 comment: "Shown under the current location row when permission was refused"
             )
         case .notDetermined:
@@ -438,7 +438,7 @@ struct PlacePickerView: View {
             }
             return nearestCityName ?? String(
                 localized: "places.located",
-                defaultValue: "Following your position",
+                defaultValue: "Current location found",
                 comment: "Shown under the current location row once there is a fix"
             )
         }

@@ -95,7 +95,7 @@ struct AcknowledgementsView: View {
 
             Text(String(
                 localized: "credits.methods.detail",
-                defaultValue: "Every figure in Sunlit is computed on your device from published algorithms. No server is ever asked for a sun, moon or sky figure, and nothing about you is collected or sent. Two things do use the network, both of them Apple's and neither of them a calculation: the map tiles in the Map view, and the time zone of a pin you drop somewhere new.",
+                defaultValue: "Sunlit uses published algorithms to calculate sky positions on your device. Apple maps and time zone lookups for new pins, Google ads and optional app recommendations use a network connection.",
                 comment: "States that all computation is local"))
                 .font(SunlitType.body)
                 .fixedSize(horizontal: false, vertical: true)

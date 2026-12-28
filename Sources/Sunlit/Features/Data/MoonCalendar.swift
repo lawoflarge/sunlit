@@ -442,7 +442,7 @@ struct MilkyWaySection: View {
         case .moonlight:
             return String(
                 localized: "data.milkyWay.limit.moonlight",
-                defaultValue: "A bright moon is above the horizon through every dark hour of this night. Wait for a thinner moon.",
+                defaultValue: "The moon is too bright whenever the sky is dark enough and the galactic center is high enough. Try a night with less moonlight.",
                 comment: "Why there is no Milky Way window")
         case .season:
             return String(
@@ -533,7 +533,7 @@ private enum MilkyWayStrings {
     static var caption: String {
         String(
             localized: "data.milkyWay.caption",
-            defaultValue: "The galactic centre above ten degrees, the sun below eighteen degrees, and no bright moon up. For the night that begins on this date.",
+            defaultValue: "For the night starting on this date, the center of the Milky Way must be more than 10° above the horizon, the sun more than 18° below it, and no bright moon above it.",
             comment: "The three conditions that define a Milky Way window")
     }
     static var window: String {
@@ -549,12 +549,12 @@ private enum MilkyWayStrings {
         String(localized: "data.milkyWay.bestAltitude", defaultValue: "Altitude then", comment: "Altitude of the galactic centre at the best moment")
     }
     static var highestTonight: String {
-        String(localized: "data.milkyWay.highestTonight", defaultValue: "Highest in the night", comment: "The best the galactic centre managed even though there was no window. The Data view can show any date, so the label names the night rather than saying tonight")
+        String(localized: "data.milkyWay.highestTonight", defaultValue: "Peak in 24 hours", comment: "Highest altitude in the full 24-hour search even when no viewing window is available")
     }
     static var highestCaption: String {
         String(
             localized: "data.milkyWay.highestCaption",
-            defaultValue: "The highest the galactic centre reached at any point in the night, whether or not the sky was dark then.",
+            defaultValue: "The highest altitude of the galactic center in the 24-hour search, including daylight.",
             comment: "Explains the highest altitude figure when there is no window")
     }
 }

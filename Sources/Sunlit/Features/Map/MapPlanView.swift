@@ -70,7 +70,7 @@ struct MapPlanView: View {
         let rays = SkyRayBuilder.rays(
             bearings: bearings,
             sunNowAzimuth: moment.sun.azimuth,
-            sunNowTitle: liveRayTitle,
+            sunNowTitle: sunTime.title,
             origin: pinCoordinate,
             lengthMetres: rayLengthMetres,
             moonUnlocked: state.pro.allows(.moon))
@@ -355,21 +355,39 @@ struct MapPlanView: View {
 
     // MARK: Derived values
 
-    /// Use the shared planning instant and refresh the live clock while visible.
-    private var displayInstant: Date {
-        state.scrubSeconds == nil && state.isToday ? clockTick : state.instant
+    enum SunTime: Equatable {
+        case now, noon, selected
+
+        init(isToday: Bool, scrubSeconds: TimeInterval?) {
+            if scrubSeconds != nil {
+                self = .selected
+            } else {
+                self = isToday ? .now : .noon
+            }
+        }
+
+        var title: String {
+            switch self {
+            case .now:
+                return SkyRay.Kind.sunNow.title
+            case .noon:
+                return String(
+                    localized: "map.ray.sunAtNoon", defaultValue: "Sun at local noon",
+                    comment: "The sun at twelve on the local clock for a selected date")
+            case .selected:
+                return String(
+                    localized: "ar.sun.axLabel", defaultValue: "Sun position",
+                    comment: "The sun’s position at the selected time")
+            }
+        }
     }
 
-    /// What to call the ray that points at the sun's present direction.
-    ///
-    /// "Sun now" is only true on the day being lived through. On any other date
-    /// the figure beside it is local noon on that date, and a label that says
-    /// otherwise is the same lie as an unmarked model.
-    private var liveRayTitle: String {
-        guard !state.isToday else { return SkyRay.Kind.sunNow.title }
-        return String(
-            localized: "map.ray.sunAtNoon", defaultValue: "Sun at local noon",
-            comment: "Label of the sun direction ray on a selected day that is not today. Local noon is twelve on the clock at this place, deliberately not the same instant as Solar noon elsewhere in the app, which is the sun's culmination")
+    private var sunTime: SunTime {
+        SunTime(isToday: state.isToday, scrubSeconds: state.scrubSeconds)
+    }
+
+    private var displayInstant: Date {
+        sunTime == .now ? clockTick : state.instant
     }
 
     private var pinCoordinate: CLLocationCoordinate2D {
@@ -694,7 +712,7 @@ struct MapPlanView: View {
 
     private func sunAltitudeSubtitle(_ moment: SkyMoment) -> String {
         let value = moment.sun.altitude.formatted(.number.precision(.fractionLength(1)))
-        guard !state.isToday else {
+        if sunTime == .now {
             return String(
                 localized: "map.sun.altitudeNow",
                 defaultValue: "Altitude \(value) degrees",

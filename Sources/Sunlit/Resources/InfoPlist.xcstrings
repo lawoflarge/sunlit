@@ -64,6 +64,228 @@
             "state": "translated",
             "value": "O Sunlit usa a câmera para mostrar a trajetória do Sol e da Lua na imagem ao vivo e ajudar você a traçar a linha do horizonte."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Sunlit الكاميرا لعرض مساري الشمس والقمر فوق المشهد المباشر ومساعدتك على رسم خط الأفق."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "সামনের সরাসরি দৃশ্যের ওপর সূর্য ও চাঁদের গতিপথ দেখাতে এবং দিগন্তরেখা আঁকতে সাহায্য করতে Sunlit ক্যামেরা ব্যবহার করে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit fa servir la càmera per superposar les trajectòries del Sol i de la Lluna a la imatge en directe i ajudar-te a traçar el perfil de l’horitzó."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit využívá fotoaparát k zobrazení dráhy Slunce a Měsíce v živém záběru a k zaměření profilu obzoru."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit bruger kameraet til at vise Solens og Månens baner i det direkte kamerabillede og hjælpe dig med at opmåle horisonten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Sunlit χρησιμοποιεί την κάμερα για να προβάλλει τις τροχιές του Ήλιου και της Σελήνης πάνω στη ζωντανή εικόνα και να σας βοηθά να χαράξετε τον ορίζοντα."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit näyttää kameran avulla Auringon ja Kuun radat suoraan kamerakuvassa ja auttaa mittaamaan horisontin."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit utilise la caméra pour superposer les trajectoires du Soleil et de la Lune à l’image en direct et vous aider à tracer l’horizon."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "સામેના લાઇવ દૃશ્ય પર સૂર્ય અને ચંદ્રના માર્ગો બતાવવા અને ક્ષિતિજની રૂપરેખા દોરવામાં મદદ કરવા Sunlit કૅમેરા વાપરે છે."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המצלמה מאפשרת ל‑Sunlit להציג את מסלולי השמש והירח על גבי התמונה החיה ולעזור לך לשרטט את קו האופק."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit कैमरे के ज़रिए सामने के दृश्य पर सूर्य और चंद्रमा के पथ दिखाता है और क्षितिज की रूपरेखा दर्ज करने में मदद करता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit upotrebljava kameru za prikaz putanja Sunca i Mjeseca na slici uživo i pomaže vam izmjeriti profil obzora."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Sunlit a kamera élőképén mutatja a Nap és a Hold pályáját, és segít felmérni a horizontot."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit menggunakan kamera untuk menampilkan lintasan Matahari dan Bulan di atas tampilan langsung serta membantu Anda menelusuri cakrawala."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಎದುರಿನ ನೇರ ದೃಶ್ಯದಲ್ಲಿ ಸೂರ್ಯ ಮತ್ತು ಚಂದ್ರನ ಪಥಗಳನ್ನು ತೋರಿಸಲು ಹಾಗೂ ದಿಗಂತದ ರೇಖೆ ಬಿಡಿಸಲು ನೆರವಾಗಲು Sunlit ಕ್ಯಾಮೆರಾ ಬಳಸುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit은 카메라로 실시간 화면 위에 해와 달의 경로를 보여 주고 주변 윤곽선을 따라 스캔할 수 있게 합니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നേരിട്ടുള്ള കാഴ്ചയിൽ സൂര്യന്റെയും ചന്ദ്രന്റെയും പഥങ്ങൾ കാണിക്കാനും ചക്രവാളരേഖ വരയ്ക്കാൻ സഹായിക്കാനും Sunlit ക്യാമറ ഉപയോഗിക്കുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit समोरच्या थेट दृश्यावर सूर्य व चंद्राचे मार्ग दाखवण्यासाठी आणि क्षितिजरेषा नोंदवायला मदत करण्यासाठी कॅमेरा वापरते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit menggunakan kamera untuk menunjukkan laluan Matahari dan Bulan pada paparan langsung serta membantu anda menjejak garis ufuk."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit bruker kameraet til å vise solens og månens baner direkte på kamerabildet og hjelpe deg å måle horisonten."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ସାମନାର ଲାଇଭ୍ ଦୃଶ୍ୟରେ ସୂର୍ଯ୍ୟ ଓ ଚନ୍ଦ୍ରଙ୍କ ଗତିପଥ ଦେଖାଇବା ଓ ଦିଗ୍‌ବଳୟ ରେଖା ଆଙ୍କିବାରେ ସାହାଯ୍ୟ କରିବାକୁ Sunlit କ୍ୟାମେରା ବ୍ୟବହାର କରେ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit ਸਾਹਮਣੇ ਦੇ ਲਾਈਵ ਦ੍ਰਿਸ਼ ਉੱਤੇ ਸੂਰਜ ਤੇ ਚੰਦ ਦੇ ਰਾਹ ਦਿਖਾਉਣ ਅਤੇ ਦਿਸਹੱਦੇ ਦੀ ਰੇਖਾ ਉਲੀਕਣ ਵਿੱਚ ਮਦਦ ਲਈ ਕੈਮਰਾ ਵਰਤਦੀ ਹੈ।"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Sunlit usa a câmara para sobrepor as trajetórias do Sol e da Lua à imagem em direto e ajudar a traçar o perfil do horizonte."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit folosește camera pentru a afișa traiectoriile Soarelui și Lunii peste imaginea în direct și a te ajuta să măsori profilul orizontului."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit использует камеру, чтобы показать траектории Солнца и Луны поверх изображения в реальном времени и помочь вам обвести линию горизонта."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit používa kameru na zobrazenie dráh Slnka a Mesiaca v živom obraze a pomáha vám zamerať profil obzoru."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit s kamero na živi sliki prikaže poti Sonca in Lune ter vam pomaga izmeriti profil obzorja."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit använder kameran för att visa solens och månens banor direkt på kamerabilden och hjälpa dig att mäta upp horisonten."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நேரடிக் காட்சியில் சூரியன், நிலவின் பாதைகளைக் காட்டவும் அடிவானக் கோட்டை வரைய உதவவும் Sunlit கேமராவைப் பயன்படுத்துகிறது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నేరుగా కనిపించే దృశ్యంపై సూర్యుడు, చంద్రుడి మార్గాలు చూపడానికి, క్షితిజ రేఖ గీయడంలో సహాయపడడానికి Sunlit కెమెరాను వాడుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit ใช้กล้องเพื่อแสดงเส้นทางดวงอาทิตย์และดวงจันทร์ซ้อนบนภาพสด และช่วยคุณลากเส้นตามแนวขอบฟ้า"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit, Güneş ve Ay’ın yollarını canlı görüntünün üzerine çizmek ve ufuk profilinizi taramanıza yardımcı olmak için kamerayı kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit використовує камеру, щоб показувати шляхи Сонця й Місяця на зображенні в реальному часі та допомогти вам прокреслити лінію горизонту."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit سامنے کے براہِ راست منظر پر سورج اور چاند کے راستے دکھانے اور خطِ افق کی نشان دہی میں مدد دینے کے لیے کیمرا استعمال کرتی ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit dùng camera để hiển thị đường đi của Mặt Trời và Mặt Trăng trên hình ảnh trực tiếp và giúp bạn vẽ đường chân trời."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit 使用相机将太阳和月亮的轨迹叠加在实时取景画面上，并帮助你描绘天际线。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit 使用相機將太陽與月球的軌跡疊在即時取景畫面上，並協助你描繪天際線。"
+          }
         }
       }
     },
@@ -130,6 +352,228 @@
             "state": "translated",
             "value": "O Sunlit usa sua localização para calcular no iPhone a posição do Sol e da Lua."
           }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Sunlit موقعك لحساب موضعي الشمس والقمر على جهاز iPhone الخاص بك."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার iPhone-এ সূর্য ও চাঁদের অবস্থান গণনা করতে Sunlit আপনার অবস্থান ব্যবহার করে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit fa servir la teva ubicació per calcular les posicions del Sol i de la Lluna a l’iPhone."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit využívá vaši polohu k výpočtu poloh Slunce a Měsíce na vašem iPhonu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit bruger din lokalitet til at beregne Solens og Månens positioner på din iPhone."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Sunlit χρησιμοποιεί την τοποθεσία σας για να υπολογίζει τις θέσεις του Ήλιου και της Σελήνης στο iPhone σας."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit laskee Auringon ja Kuun sijainnit iPhonellasi sijaintisi perusteella."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit utilise votre position pour calculer la position du Soleil et de la Lune sur votre iPhone."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા iPhone પર સૂર્ય અને ચંદ્રનાં સ્થાન ગણવા Sunlit તમારા સ્થાનનો ઉપયોગ કરે છે."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המיקום שלך משמש את Sunlit לחישוב מיקומי השמש והירח ב‑iPhone שלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit आपके iPhone पर सूर्य और चंद्रमा की स्थिति की गणना के लिए आपके स्थान का इस्तेमाल करता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit upotrebljava vašu lokaciju kako bi na vašem iPhoneu izračunao položaje Sunca i Mjeseca."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Sunlit a helyzeted alapján az iPhone-odon számítja ki a Nap és a Hold helyzetét."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit menggunakan lokasi Anda untuk menghitung posisi Matahari dan Bulan di iPhone Anda."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ iPhoneನಲ್ಲಿ ಸೂರ್ಯ ಮತ್ತು ಚಂದ್ರನ ಸ್ಥಾನಗಳನ್ನು ಲೆಕ್ಕ ಹಾಕಲು Sunlit ನಿಮ್ಮ ಸ್ಥಳವನ್ನು ಬಳಸುತ್ತದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit은 위치 정보를 사용해 iPhone에서 태양과 달의 위치를 계산합니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ iPhone-ൽ സൂര്യന്റെയും ചന്ദ്രന്റെയും സ്ഥാനം കണക്കാക്കാൻ Sunlit നിങ്ങളുടെ ലൊക്കേഷൻ ഉപയോഗിക്കുന്നു."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit तुमच्या iPhone वर सूर्य व चंद्राच्या स्थानांची गणना करण्यासाठी तुमचे स्थान वापरते."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit menggunakan lokasi anda untuk mengira kedudukan Matahari dan Bulan pada iPhone anda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit bruker posisjonen din til å beregne solens og månens posisjoner på iPhonen din."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ iPhoneରେ ସୂର୍ଯ୍ୟ ଓ ଚନ୍ଦ୍ରଙ୍କ ସ୍ଥିତି ଗଣନା ପାଇଁ Sunlit ଆପଣଙ୍କ ସ୍ଥାନ ବ୍ୟବହାର କରେ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit ਤੁਹਾਡੇ iPhone ਉੱਤੇ ਸੂਰਜ ਤੇ ਚੰਦ ਦੀਆਂ ਸਥਿਤੀਆਂ ਦੀ ਗਣਨਾ ਕਰਨ ਲਈ ਤੁਹਾਡੀ ਥਾਂ ਵਰਤਦੀ ਹੈ।"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Sunlit usa a sua localização para calcular as posições do Sol e da Lua no iPhone."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit folosește locația ta pentru a calcula pozițiile Soarelui și Lunii pe iPhone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit использует вашу геопозицию, чтобы вычислить положение Солнца и Луны на вашем iPhone."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit používa vašu polohu na výpočet polôh Slnka a Mesiaca na vašom iPhone."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit uporabi vašo lokacijo, da v vašem iPhonu izračuna položaja Sonca in Lune."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit använder din plats för att beräkna solens och månens positioner på din iPhone."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் iPhone இல் சூரியன் மற்றும் நிலவின் நிலைகளைக் கணக்கிட Sunlit உங்கள் இருப்பிடத்தைப் பயன்படுத்துகிறது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ iPhoneలో సూర్యుడు, చంద్రుడి స్థానాలను లెక్కించడానికి Sunlit మీ స్థానాన్ని వాడుతుంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit ใช้ตำแหน่งของคุณเพื่อคำนวณตำแหน่งดวงอาทิตย์และดวงจันทร์บน iPhone ของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit, Güneş ve Ay’ın konumlarını iPhone’unuzda hesaplamak için konumunuzu kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit використовує вашу геопозицію, щоб обчислити положення Сонця й Місяця на вашому iPhone."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit آپ کے iPhone پر سورج اور چاند کے مقامات کا حساب لگانے کے لیے آپ کا مقام استعمال کرتی ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit dùng vị trí của bạn để tính vị trí Mặt Trời và Mặt Trăng trên iPhone của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit 使用你的位置，在 iPhone 上计算太阳和月亮的位置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunlit 使用你的位置，在 iPhone 上計算太陽與月球的位置。"
+          }
         }
       }
     },
@@ -140,61 +584,283 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit can show advertising that fits you instead of advertising picked at random. Say no and nothing about the app changes: every figure, every view and your location stay exactly as they are."
+            "value": "With your permission, Sunlit tracks activity across other companies’ apps and websites to personalize ads. You can decline and still use all the same features."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit kann dir Werbung zeigen, die zu dir passt, statt zufällig ausgewählter. Sag nein, und an der App ändert sich nichts: jede Zahl, jede Ansicht und dein Standort bleiben genau so."
+            "value": "Mit deiner Erlaubnis verfolgt Sunlit deine Aktivitäten in Apps und auf Websites anderer Unternehmen, um Werbung zu personalisieren. Auch wenn du ablehnst, kannst du alle bisherigen Funktionen weiter nutzen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit peut afficher des publicités qui te correspondent plutôt que des publicités prises au hasard. Refuse, et rien ne change dans l'app : chaque valeur, chaque vue et ta position restent identiques."
+            "value": "Avec votre accord, Sunlit suit votre activité dans les apps et sur les sites web d’autres entreprises pour personnaliser les publicités. Si vous refusez, vous gardez les mêmes fonctionnalités."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit può mostrarti pubblicità in linea con i tuoi interessi invece che scelte a caso. Rifiuta, e nell'app non cambia nulla: ogni valore, ogni vista e la tua posizione restano identici."
+            "value": "Con il tuo permesso, Sunlit traccia le tue attività nelle app e sui siti di altre aziende per personalizzare gli annunci. Se rifiuti, puoi continuare a usare le stesse funzioni."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit puede mostrarte publicidad que encaja contigo en vez de publicidad elegida al azar. Di que no y en la app no cambia nada: cada dato, cada vista y tu ubicación siguen igual."
+            "value": "Con tu permiso, Sunlit rastrea tu actividad en apps y sitios web de otras empresas para personalizar los anuncios. Si no aceptas, podrás seguir usando las mismas funciones."
           }
         },
         "es-MX": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit puede mostrarte publicidad que encaja contigo en vez de publicidad elegida al azar. Di que no y en la app no cambia nada: cada dato, cada vista y tu ubicación siguen igual."
+            "value": "Con tu permiso, Sunlit rastrea tu actividad en apps y sitios web de otras empresas para personalizar los anuncios. Si lo rechazas, podrás seguir usando las mismas funciones."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit kan advertenties tonen die bij je passen in plaats van willekeurig gekozen advertenties. Zeg nee en er verandert niets aan de app: elk getal, elke weergave en je locatie blijven precies hetzelfde."
+            "value": "Met jouw toestemming volgt Sunlit je activiteit in apps en op websites van andere bedrijven om advertenties te personaliseren. Als je weigert, kun je dezelfde functies blijven gebruiken."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit może pokazywać reklamy dopasowane do ciebie zamiast wybranych losowo. Odmów, a w aplikacji nic się nie zmieni: każda wartość, każdy widok i twoja lokalizacja zostają bez zmian."
+            "value": "Za Twoją zgodą Sunlit śledzi aktywność w aplikacjach i witrynach innych firm, aby personalizować reklamy. Jeśli odmówisz, nadal możesz korzystać z tych samych funkcji."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sunlit は、無作為に選ばれた広告ではなく、あなたに合った広告を表示できる。断ってもアプリは何も変わらない。すべての数値、すべての画面、現在地はそのまま。"
+            "value": "許可すると、Sunlit は他社のアプリや Web サイトでのアクティビティを追跡し、広告をパーソナライズします。許可しなくても同じ機能を引き続き利用できます。"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O Sunlit pode mostrar anúncios que combinam com você em vez de anúncios escolhidos ao acaso. Diga não e nada no app muda: cada valor, cada tela e sua localização continuam iguais."
+            "value": "Com sua permissão, o Sunlit rastreia a atividade em apps e sites de outras empresas para personalizar anúncios. Se você recusar, poderá continuar usando os mesmos recursos."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بإذنك، يتتبّع Sunlit نشاطك عبر تطبيقات الشركات الأخرى ومواقعها الإلكترونية لتخصيص الإعلانات. يمكنك الرفض ومواصلة استخدام جميع الميزات نفسها."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার অনুমতি পেলে Sunlit আপনার পছন্দ অনুযায়ী বিজ্ঞাপন দেখাতে অন্য কোম্পানির অ্যাপ ও ওয়েবসাইটে আপনার কার্যকলাপ ট্র্যাক করে। অনুমতি না দিলেও সব সুবিধা আগের মতোই ব্যবহার করতে পারবেন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amb el teu permís, Sunlit fa un seguiment de la teva activitat en apps i llocs web d’altres empreses per personalitzar els anuncis. Pots rebutjar-ho i continuar fent servir les mateixes funcions."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S vaším svolením Sunlit sleduje vaši aktivitu v aplikacích a na webech jiných společností za účelem personalizace reklam. Sledování můžete odmítnout a dál používat stejné funkce."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med din tilladelse sporer Sunlit din aktivitet i andre virksomheders apps og på deres websteder for at tilpasse annoncer til dig. Du kan sige nej og stadig bruge alle de samme funktioner."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Με την άδειά σας, το Sunlit παρακολουθεί τη δραστηριότητά σας σε εφαρμογές και ιστότοπους άλλων εταιρειών για εξατομίκευση των διαφημίσεων. Μπορείτε να αρνηθείτε και να συνεχίσετε να χρησιμοποιείτε όλες τις ίδιες λειτουργίες."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luvallasi Sunlit seuraa toimintaasi muiden yritysten apeissa ja verkkosivustoilla mainosten yksilöimiseksi. Voit kieltäytyä ja käyttää edelleen kaikkia samoja toimintoja."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec votre autorisation, Sunlit suit votre activité dans les apps et sur les sites Web d’autres entreprises pour personnaliser les annonces. Si vous refusez, les mêmes fonctions restent accessibles."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારી પરવાનગીથી Sunlit તમારી પસંદ પ્રમાણે જાહેરાતો બતાવવા બીજી કંપનીઓની ઍપ અને વેબસાઇટ પરની તમારી પ્રવૃત્તિ ટ્રૅક કરે છે. પરવાનગી ન આપો તોપણ તમે એ જ બધી સુવિધાઓ વાપરી શકો છો."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "באישורך, Sunlit עוקב אחר הפעילות שלך ביישומים ובאתרים של חברות אחרות כדי להתאים לך פרסומות. אפשר לסרב ולהמשיך להשתמש באותן תכונות בדיוק."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी अनुमति से Sunlit आपकी पसंद के अनुसार विज्ञापन दिखाने के लिए दूसरी कंपनियों के ऐप्स और वेबसाइटों पर आपकी गतिविधि ट्रैक करता है। अनुमति न देने पर भी आप सभी सुविधाएँ पहले की तरह इस्तेमाल कर सकते हैं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uz vaše dopuštenje Sunlit prati vašu aktivnost u aplikacijama i na web-stranicama drugih tvrtki radi prilagodbe oglasa. Praćenje možete odbiti i nastaviti upotrebljavati sve iste značajke."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az engedélyeddel a Sunlit más cégek appjaiban és webhelyein követi a tevékenységedet, hogy személyre szabja a hirdetéseket. Ha ezt elutasítod, akkor is ugyanazokat a funkciókat használhatod."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dengan izin Anda, Sunlit melacak aktivitas di app dan situs web milik perusahaan lain untuk mempersonalisasi iklan. Anda dapat menolak dan tetap menggunakan semua fitur yang sama."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಅನುಮತಿಯೊಂದಿಗೆ Sunlit ನಿಮ್ಮ ಆಸಕ್ತಿಗೆ ತಕ್ಕ ಜಾಹೀರಾತುಗಳನ್ನು ತೋರಿಸಲು ಇತರ ಕಂಪನಿಗಳ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ ನಿಮ್ಮ ಚಟುವಟಿಕೆಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತದೆ. ಅನುಮತಿ ನಿರಾಕರಿಸಿದರೂ ಅದೇ ಎಲ್ಲ ಸೌಲಭ್ಯಗಳನ್ನು ಬಳಸಬಹುದು."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용자가 허용하면 Sunlit은 맞춤형 광고를 제공하기 위해 다른 회사의 앱과 웹사이트에서 사용자의 활동을 추적합니다. 거부해도 모든 기능을 이전과 똑같이 사용할 수 있습니다."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ അനുമതിയോടെ Sunlit നിങ്ങളുടെ താൽപ്പര്യത്തിനനുസരിച്ച് പരസ്യങ്ങൾ കാണിക്കാൻ മറ്റു കമ്പനികളുടെ ആപ്പുകളിലും വെബ്‌സൈറ്റുകളിലും നിങ്ങളുടെ പ്രവർത്തനം ട്രാക്ക് ചെയ്യുന്നു. അനുമതി നിരസിച്ചാലും അതേ സൗകര്യങ്ങളെല്ലാം ഉപയോഗിക്കാം."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमच्या परवानगीने Sunlit तुमच्या आवडीनुसार जाहिराती दाखवण्यासाठी इतर कंपन्यांच्या ॲप्स व वेबसाइट्सवरील तुमचा वापर ट्रॅक करते. परवानगी न दिली तरी सर्व सुविधा पूर्वीप्रमाणे वापरता येतील."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dengan kebenaran anda, Sunlit menjejak aktiviti anda merentas app dan tapak web syarikat lain untuk memperibadikan iklan. Jika anda menolak, semua ciri masih boleh digunakan seperti biasa."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med din tillatelse sporer Sunlit aktiviteten din i andre selskapers apper og på nettstedene deres for å tilpasse annonser. Du kan si nei og fortsatt bruke alle de samme funksjonene."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ଅନୁମତିରେ Sunlit ପସନ୍ଦ ଅନୁସାରେ ବିଜ୍ଞାପନ ଦେଖାଇବାକୁ ଅନ୍ୟ କମ୍ପାନୀର ଆପ୍ ଓ ୱେବ୍‌ସାଇଟ୍‌ରେ ଆପଣଙ୍କ କାର୍ଯ୍ୟକଳାପ ଟ୍ରାକ୍ କରେ। ମନା କଲେ ବି ସବୁ ସୁବିଧା ସେହିପରି ବ୍ୟବହାର କରିପାରିବେ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੀ ਇਜਾਜ਼ਤ ਨਾਲ Sunlit ਤੁਹਾਡੀ ਪਸੰਦ ਮੁਤਾਬਕ ਇਸ਼ਤਿਹਾਰ ਦਿਖਾਉਣ ਲਈ ਹੋਰ ਕੰਪਨੀਆਂ ਦੀਆਂ ਐਪਾਂ ਅਤੇ ਵੈੱਬਸਾਈਟਾਂ ਉੱਤੇ ਤੁਹਾਡੀ ਸਰਗਰਮੀ ਟ੍ਰੈਕ ਕਰਦੀ ਹੈ। ਇਜਾਜ਼ਤ ਨਾ ਦਿਓ ਤਾਂ ਵੀ ਉਹੀ ਸਾਰੀਆਂ ਸਹੂਲਤਾਂ ਵਰਤ ਸਕਦੇ ਹੋ।"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com a sua autorização, o Sunlit segue a sua atividade nas apps e nos sites de outras empresas para personalizar os anúncios. Pode recusar e continuar a usar as mesmas funcionalidades."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cu permisiunea ta, Sunlit îți urmărește activitatea în aplicațiile și pe site-urile altor companii pentru a personaliza reclamele. Poți refuza și poți folosi în continuare aceleași funcții."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С вашего разрешения Sunlit отслеживает ваши действия в приложениях и на сайтах других компаний для персонализации рекламы. Если вы откажетесь, вам останутся доступны те же функции."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ak to povolíte, Sunlit bude sledovať vašu aktivitu v apkách a na weboch iných spoločností, aby vám prispôsobil reklamy. Sledovanie môžete odmietnuť. Všetky funkcie zostanú dostupné."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Če dovolite, Sunlit za prilagajanje oglasov spremlja vašo dejavnost v aplikacijah in na spletnih mestih drugih podjetij. Dovoljenje lahko zavrnete in še vedno uporabljate vse iste funkcije."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Med ditt tillstånd spårar Sunlit din aktivitet i andra företags appar och på deras webbplatser för att anpassa annonser. Du kan tacka nej och ändå använda precis samma funktioner."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் அனுமதியுடன் Sunlit உங்கள் விருப்பத்திற்கேற்ற விளம்பரங்களைக் காட்ட பிற நிறுவனங்களின் செயலிகள் மற்றும் இணையதளங்களில் உங்கள் செயல்பாட்டைக் கண்காணிக்கிறது. மறுத்தாலும் அதே வசதிகள் அனைத்தையும் பயன்படுத்தலாம்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ అనుమతితో Sunlit మీకు అనుగుణంగా ప్రకటనలను చూపేందుకు ఇతర కంపెనీల యాప్‌లు, వెబ్‌సైట్‌లలో మీ కార్యకలాపాలను ట్రాక్ చేస్తుంది. అనుమతి ఇవ్వకపోయినా అవే సదుపాయాలన్నీ వాడవచ్చు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "หากคุณอนุญาต Sunlit จะติดตามกิจกรรมของคุณในแอปและเว็บไซต์ของบริษัทอื่นเพื่อปรับโฆษณาให้เหมาะกับคุณ คุณปฏิเสธได้และยังใช้ฟีเจอร์เดิมได้ครบถ้วน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verirseniz Sunlit, reklamları kişiselleştirmek için diğer şirketlerin uygulamalarında ve web sitelerinde etkinliğinizi takip eder. İzin vermeseniz de aynı özelliklerin tümünü kullanmaya devam edebilirsiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "З вашого дозволу Sunlit відстежує ваші дії у програмах і на сайтах інших компаній, щоб персоналізувати рекламу. Якщо ви відмовитеся, усі ті самі функції залишаться доступними."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی اجازت سے Sunlit آپ کی پسند کے مطابق اشتہارات دکھانے کے لیے دوسری کمپنیوں کی ایپس اور ویب سائٹس پر آپ کی سرگرمی ٹریک کرتی ہے۔ اجازت نہ دیں تب بھی تمام سہولتیں پہلے کی طرح استعمال کر سکتے ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu bạn cho phép, Sunlit sẽ theo dõi hoạt động của bạn trên ứng dụng và trang web của các công ty khác để cá nhân hóa quảng cáo. Bạn có thể từ chối và vẫn dùng được mọi tính năng như trước."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "经你允许，Sunlit 会跟踪你在其他公司应用和网站上的活动，以便显示个性化广告。你可以拒绝，仍可使用相同的功能。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "經你允許，Sunlit 會追蹤你在其他公司 App 和網站上的活動，以提供個人化廣告。你可以拒絕，仍能使用相同的功能。"
           }
         }
       }

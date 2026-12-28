@@ -583,7 +583,7 @@ enum SkyStrings {
     }
 
     static var firstLight: String {
-        String(localized: "sky.event.firstLight", defaultValue: "First light", comment: "Astronomical dawn")
+        String(localized: "sky.event.firstLight", defaultValue: "Astronomical dawn", comment: "Astronomical dawn")
     }
 
     static var sunrise: String {
@@ -603,7 +603,7 @@ enum SkyStrings {
     }
 
     static var lastLight: String {
-        String(localized: "sky.event.lastLight", defaultValue: "Last light", comment: "Astronomical dusk")
+        String(localized: "sky.event.lastLight", defaultValue: "Astronomical dusk", comment: "Astronomical dusk")
     }
 
     static var absent: String {
@@ -699,7 +699,7 @@ enum SkyStrings {
         case .moonlight:
             return String(
                 localized: "sky.milkyWay.limit.moonlight",
-                defaultValue: "Moonlight covers every dark hour of this night",
+                defaultValue: "Moonlight rules out otherwise suitable times.",
                 comment: "Why there is no Milky Way window")
         case .season:
             return String(
