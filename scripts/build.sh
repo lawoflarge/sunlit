@@ -33,7 +33,7 @@ xcodebuild archive \
   | tail -5
 
 APP="$ARCHIVE/Products/Applications/Sunlit.app"
-python3 - "$APP" <<'PY'
+python3 -B - "$APP" <<'PY'
 import sys, plistlib, pathlib
 app = pathlib.Path(sys.argv[1])
 d = plistlib.loads((app / "Info.plist").read_bytes())
@@ -41,9 +41,16 @@ fam = d.get("UIDeviceFamily")
 print("UIDeviceFamily:", fam, "| version:", d.get("CFBundleShortVersionString"),
       "| build:", d.get("CFBundleVersion"))
 assert fam == [1], f"expected iPhone only, got {fam}"
-langs = sorted(x.name for x in app.glob("*.lproj"))
-print("lproj:", langs)
-assert len(langs) == 10, f"expected ten languages, got {len(langs)}: {langs}"
+sys.path.insert(0, "scripts/i18n")
+from build_catalog import LANGUAGES
+
+expected = {"en", *LANGUAGES}
+widget, = (app / "PlugIns").glob("*.appex")
+for bundle in (app, widget):
+    langs = {x.stem for x in bundle.glob("*.lproj")}
+    if langs != expected:
+        raise SystemExit(f"{bundle.name} localization mismatch: {sorted(expected ^ langs)}")
+    print(bundle.name, "languages:", len(langs))
 # The city resource must actually be in the bundle. A missing resource turns
 # offline search into an empty list with no error anywhere.
 cities = app / "cities.bin"

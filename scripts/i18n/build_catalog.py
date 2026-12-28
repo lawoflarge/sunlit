@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble Localizable.xcstrings from the English keys and the nine translations.
-
-The catalogue is generated rather than hand edited because it is a machine
-format: one wrong nesting level and Xcode silently ships the English default in
-every language while the build stays green, which is exactly the failure this
-project cannot afford after selling the app in ten storefronts.
-
-Every entry is written with state "translated". A "needs_review" entry is
-treated by Xcode as untranslated and falls back, so leaving one in would ship an
-English string to a market that paid for its own.
-"""
+"""Build the app and widget string catalog from the English keys and translations."""
 import json
 import pathlib
 import re
@@ -19,7 +9,14 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 I18N = ROOT / "scripts" / "i18n"
 OUT = ROOT / "Sources" / "Sunlit" / "Resources" / "Localizable.xcstrings"
 
-LANGUAGES = ["de", "fr", "it", "es", "es-MX", "nl", "pl", "ja", "pt-BR"]
+LANGUAGES = [
+    "de", "fr", "it", "es", "es-MX", "nl", "pl", "ja", "pt-BR",
+    "ar", "bn", "ca", "cs", "da", "el", "fi", "fr-CA", "gu",
+    "he", "hi", "hr", "hu", "id", "kn", "ko", "ml", "mr",
+    "ms", "nb", "or", "pa", "pt-PT", "ro", "ru", "sk", "sl",
+    "sv", "ta", "te", "th", "tr", "uk", "ur", "vi", "zh-Hans",
+    "zh-Hant",
+]
 
 # The English now comes from the compiler, so it carries real format specifiers
 # such as %@. The translations were written against the earlier Swift-shaped

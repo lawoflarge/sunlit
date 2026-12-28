@@ -228,7 +228,7 @@ struct PaywallView: View {
                     comment: "Heading of the list of paid capabilities"),
                 note: String(
                     localized: "paywall.pro.note",
-                    defaultValue: "Everything below works offline too.",
+                    defaultValue: "Astronomy calculations work offline. Maps and time zone lookups for new pins need a connection.",
                     comment: "Caption under the paid heading"))
 
             // Deliberately not a `ProCapability`: that list is what the gate
@@ -693,7 +693,7 @@ private extension ProCapability {
         case .moon:
             return String(
                 localized: "paywall.capability.moon.detail",
-                defaultValue: "Phase, illuminated fraction, distance, rise and set, its path in every view, and the phase calendar.",
+                defaultValue: "Moon phase, illumination, distance, rise, set, path and the dates of the next new and full moons.",
                 comment: "Paid capability detail")
         case .milkyWay:
             return String(

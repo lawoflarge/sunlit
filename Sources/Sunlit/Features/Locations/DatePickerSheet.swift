@@ -250,7 +250,7 @@ struct DatePickerSheet: View {
     private var zoneNote: String {
         String(
             localized: "date.zone",
-            defaultValue: "Days run on the clock of \(state.place.name), not on your own.",
+            defaultValue: "Calendar days use local time at \(state.place.name).",
             comment: "Explains that the selected day is interpreted in the place's own time zone"
         )
     }

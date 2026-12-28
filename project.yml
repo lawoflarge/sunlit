@@ -1,11 +1,8 @@
 name: Sunlit
 options:
   bundleIdPrefix: com.levinschwab
-  # The ten storefront languages. Without knownRegions Xcode extracts the strings
-  # but offers nowhere to translate them, and the app falls back to the English
-  # defaultValue on every screen while the store sells it in ten languages.
   developmentLanguage: en
-  knownRegions: [en, de, fr, it, es, es-MX, nl, pl, ja, pt-BR]
+  knownRegions: [en, de, fr, it, es, es-MX, nl, pl, ja, pt-BR, ar, bn, ca, cs, da, el, fi, fr-CA, gu, he, hi, hr, hu, id, kn, ko, ml, mr, ms, nb, or, pa, pt-PT, ro, ru, sk, sl, sv, ta, te, th, tr, uk, ur, vi, zh-Hans, zh-Hant]
   deploymentTarget:
     iOS: "17.0"
   createIntermediateGroups: true
@@ -13,7 +10,7 @@ options:
 settings:
   base:
     CROSS_PROMOTION_BASE_URL: "https://zovzimsewjkjmazckhua.supabase.co/functions/v1/cross-promotion"
-    MARKETING_VERSION: "1.2.1"
+    MARKETING_VERSION: "1.2.3"
     CURRENT_PROJECT_VERSION: "1797621559"
     DEVELOPMENT_TEAM: R95M36AU2X
     SWIFT_VERSION: "5.0"
@@ -75,14 +72,10 @@ targets:
       # at validation rather than at build.
       - path: Sources/Sunlit/Resources/Assets.xcassets
         buildPhase: resources
-      # The string catalogue. Named explicitly for the same reason cities.bin
-      # is: the build script asserts ten .lproj folders land in the bundle, and
-      # a resource that arrives by accident can leave the same way.
-      - path: Sources/Sunlit/Resources/Localizable.xcstrings
-        buildPhase: resources
-      # The Info.plist string catalogue, which carries the tracking permission
-      # text in the same ten languages. Named for the same reason.
-      - path: Sources/Sunlit/Resources/InfoPlist.xcstrings
+      # Include the app, permissions and recommendation catalogs together.
+      - path: Sources/Sunlit/Resources
+        includes:
+          - "*.xcstrings"
         buildPhase: resources
     dependencies:
       - package: CrossPromotion

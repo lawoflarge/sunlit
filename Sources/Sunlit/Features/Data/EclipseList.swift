@@ -276,7 +276,7 @@ private enum EclipseStrings {
     static var magnitudeCaption: String {
         String(
             localized: "data.eclipse.magnitudeCaption",
-            defaultValue: "How much of the sun's diameter the moon covers at maximum, as a share of that diameter. It passes one when the moon's disc is the larger of the two.",
+            defaultValue: "The fraction of the sun’s diameter covered by the moon at maximum eclipse. A value above 1 means the moon completely covers the sun.",
             comment: "What solar eclipse magnitude means. This row is rendered for solar eclipses only")
     }
     static var obscuration: String {
@@ -285,7 +285,7 @@ private enum EclipseStrings {
     static var obscurationCaption: String {
         String(
             localized: "data.eclipse.obscurationCaption",
-            defaultValue: "Fraction of the sun's area covered at maximum. Never larger than the magnitude, because a bite taken out of the edge of a disc removes less of its area than of its width.",
+            defaultValue: "The fraction of the sun’s visible disk area covered by the moon at maximum eclipse.",
             comment: "What obscuration means and how it differs from magnitude")
     }
     static var sunAltitude: String {

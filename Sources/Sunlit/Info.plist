@@ -60,7 +60,7 @@
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-6563643868702361~3448225723</string>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>Sunlit can show advertising that fits you instead of advertising picked at random. Say no and nothing about the app changes: every figure, every view and your location stay exactly as they are.</string>
+	<string>With your permission, Sunlit tracks activity across other companies’ apps and websites to personalize ads. You can decline and still use all the same features.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
