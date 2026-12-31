@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゴールデンアワーとブルーアワーの時刻を計算 | Sunlit</title>
+<meta name="description" content="東京、札幌、京都、大阪など21都市のゴールデンアワーとブルーアワーを無料で計算。日付を選ぶと、朝と夕方の撮影時間、日の出、日の入りが現地時刻でわかります。">
+
+<meta property="og:locale" content="ja_JP">
+
+<meta property="og:title" content="ゴールデンアワーとブルーアワーの時刻を計算 | Sunlit">
+<meta property="og:description" content="東京、札幌、京都、大阪など21都市のゴールデンアワーとブルーアワーを無料で計算。日付を選ぶと、朝と夕方の撮影時間、日の出、日の入りが現地時刻でわかります。">
+
+<meta name="twitter:title" content="ゴールデンアワーとブルーアワーの時刻を計算 | Sunlit">
+<meta name="twitter:description" content="東京、札幌、京都、大阪など21都市のゴールデンアワーとブルーアワーを無料で計算。日付を選ぶと、朝と夕方の撮影時間、日の出、日の入りが現地時刻でわかります。">
+
+<link rel="stylesheet" href="/aso-tokens.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/golden-hour.css">
+<script type="module" src="/golden-hour.js"></script>
+<link rel="alternate" hreflang="en" href="https://sunlit-app.vercel.app/golden-hour-calculator">
+<link rel="alternate" hreflang="ja" href="https://sunlit-app.vercel.app/ja/golden-hour-calculator">
+<link rel="alternate" hreflang="x-default" href="https://sunlit-app.vercel.app/golden-hour-calculator">
+<!-- aso:head:start -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#382850">
+<meta name="apple-itunes-app" content="app-id=6804486604, app-argument=https://sunlit-app.vercel.app/ja/golden-hour-calculator">
+<link rel="canonical" href="https://sunlit-app.vercel.app/ja/golden-hour-calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sunlit">
+<meta property="og:url" content="https://sunlit-app.vercel.app/ja/golden-hour-calculator">
+<meta property="og:image" content="https://sunlit-app.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunlitの太陽と月の軌道">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sunlit-app.vercel.app/og-image.png">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<!-- aso:head:end -->
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="/">
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <rect width="64" height="64" rx="14" fill="#0B1024"/>
+      <path d="M12 45a20 20 0 0 1 40 0" fill="none" stroke="#FFB020" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M8 45h48" stroke="#8FB8FF" stroke-width="3.2" stroke-linecap="round" opacity=".75"/>
+      <circle cx="32" cy="25" r="7" fill="#FFB020"/>
+    </svg>
+    <b>Sunlit</b>
+  </a>
+  <nav>
+    <a class="home" href="/">概要</a>
+    <a href="/support">サポート</a>
+    <a href="/privacy">プライバシー</a>
+  </nav>
+</div></header>
+
+<main id="main">
+
+<section class="hero"><div class="wrap">
+  <p class="crumb"><a href="/">Sunlit</a> &rsaquo; 写真撮影 <a lang="en" hreflang="en" href="/golden-hour-calculator">English</a></p>
+  <h1>ゴールデンアワーの時刻を計算</h1>
+  <p class="lead">都市と日付を選ぶと、朝と夕方のゴールデンアワーとブルーアワーが何時から何時まで続くか、現地時刻でわかります。</p>
+  <p class="note" id="light-example">2026年6月21日の東京では、夕方のゴールデンアワーは18:22〜19:18、続くブルーアワーは19:30までです。JavaScriptを有効にすると、都市と日付を選べます。</p>
+  <div id="light-plan" hidden>
+    <div class="city-inputs">
+      <label>都市<select id="city"></select></label>
+      <label>現地の日付<input type="date" id="local-date" min="2006-01-01" max="2048-12-31" required aria-errormessage="date-error"></label>
+      <div class="day-step">
+        <button id="previous" type="button">前日</button>
+        <button id="today" type="button">今日</button>
+        <button id="next" type="button">翌日</button>
+      </div>
+      <p class="small">このページでは各都市の代表地点で計算します。現在地の取得は行いません。</p>
+    </div>
+    <div>
+      <p id="date-error" role="alert" hidden>2006年から2048年までの日付を入力するか、「今日」を選んでください。</p>
+      <div id="light-results" role="status" aria-atomic="true">
+        <div class="city-sky">
+          <h2 id="local-day"></h2>
+          <p id="location"></p>
+          <svg viewBox="0 0 600 136" aria-hidden="true" focusable="false">
+            <rect id="gold-band" width="600" fill="#ffb951" opacity=".68"/>
+            <rect id="blue-band" width="600" fill="#9dcaff"/>
+            <path id="horizon" stroke="#fff8d8" stroke-dasharray="4 5"/>
+            <polyline id="sun-track" stroke="#fff9dc" stroke-width="2.5" fill="none"/>
+            <g id="high-sun">
+              <circle r="12" fill="#ffb951" opacity=".25"/>
+              <circle r="7" fill="#ffde8e"/>
+            </g>
+          </svg>
+          <dl class="events">
+            <div><dt>日の出</dt><dd id="sunrise"></dd></div>
+            <div><dt>太陽が最も高い時刻</dt><dd id="noon"></dd></div>
+            <div><dt>日の入り</dt><dd id="sunset"></dd></div>
+          </dl>
+        </div>
+        <div class="light-windows">
+          <section>
+            <h3>朝</h3>
+            <dl>
+              <dt class="blue">ブルーアワー</dt><dd id="morning-blue"></dd>
+              <dt class="gold">ゴールデンアワー</dt><dd id="morning-golden"></dd>
+            </dl>
+          </section>
+          <section>
+            <h3>夕方</h3>
+            <dl>
+              <dt class="gold">ゴールデンアワー</dt><dd id="evening-golden"></dd>
+              <dt class="blue">ブルーアワー</dt><dd id="evening-blue"></dd>
+            </dl>
+          </section>
+        </div>
+        <p id="day-note"
+          data-day="白夜のため、一日中太陽が沈みません。0:00と24:00は日付の境目です。"
+          data-night="極夜のため、太陽は昇りません。光の時間帯が途切れずに続く場合は、太陽が最も高い時刻で区切ります。"
+          data-change="この日は夏時間の切り替えがあるため、現地の一日は{hours}時間です。"></p>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="aso-badge" href="https://apps.apple.com/jp/app/id6804486604?ct=golden_hour_ja&amp;mt=8&amp;pt=128877661" data-aso-cta="golden-ja-calculator">
+      <img src="/app-store-badge-ja.svg" width="150" height="55" alt="App StoreでSunlitをダウンロード">
+    </a>
+    <p class="cta-note">撮影場所に着いたら、iPhoneのSunlitで「データ」を開いてみましょう。今日の現在地での時刻は無料で確認できます。アプリで別の日付や場所を選ぶ場合や、ゴールデンアワーの開始通知を受け取る場合は、買い切りのSunlit Proが必要です。</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="doc-body">
+    <h2>東京で夕景を撮るなら、何時に着けばいい？</h2>
+    <p>2026年6月21日の東京では、夕方のゴールデンアワーは<strong>18:22</strong>に始まります。日の入りは<strong>19:00</strong>。人物を夕日に照らして撮りたいなら、18時過ぎには現地で光の向きを確認しておくと安心です。西側にビルがあると、日の入りより早く日が遮られます。</p>
+    <p>街の明かりと青い空を一緒に撮るなら、日が沈んでからが本番です。この日のブルーアワーは<strong>19:18〜19:30</strong>の約12分間。日没後の空を撮りながら、三脚を立てて構図を決めておきましょう。</p>
+    <p>同じ東京でも、12月22日は<strong>15:52</strong>に夕方のゴールデンアワーが始まり、<strong>16:31</strong>には日が沈みます。冬は夏より約2時間半早く撮影の準備を始めるのが目安です。</p>
+
+    <h2>ゴールデンアワーとブルーアワーの違い</h2>
+    <p>白い曲線は午前0時から翌日の午前0時までの太陽の高さ、点線は地平線です。Sunlitでは、太陽の中心が地平線の下4度から上6度までの範囲にある時間をゴールデンアワー（オレンジの帯）、地平線の下6度から下4度までをブルーアワー（青い帯）としています。</p>
+    <p>太陽がこの範囲を通る速さは、緯度や季節によって変わります。たとえば6月のトロムソでは、ゴールデンアワーが深夜まで続き、ブルーアワーがない日もあります。日付をまたぐ場合は24:00で区切り、翌日の0:00から続きを表示します。太陽がいちばん高い時刻をまたぐ場合は、その前後に分けて表示します。8月には、深夜0時過ぎと明け方に同じ光の時間帯が現れることがあります。その場合は両方を表示します。</p>
+
+    <h2>計算した時刻と実際の光が違うのはなぜ？</h2>
+    <p>この計算では、各都市の代表地点から地平線まで見渡せると仮定しています。雲や山、建物の影響は含みません。ゴールデンアワーとブルーアワーは大気の屈折を含めない太陽高度で判定し、日の出と日の入りは太陽の半径と標準的な大気の屈折を考慮します。</p>
+    <p>時刻は現地の夏時間に対応し、秒を省いて表示します。各時間帯の長さは秒まで計算してから分単位に丸めています。撮影場所の影については、<a href="/ja/kage-no-nagasa">東京の夏と冬で影の長さと向きを比べる</a>こともできます。</p>
+    <p class="small">都市の座標とタイムゾーンは<a href="/privacy#geonames">GeoNames（CC BY 4.0）</a>のデータから抜粋しています。計算はブラウザ内で行います。</p>
+  </div>
+</div></section>
+
+<section class="sec guide-intro"><div class="wrap">
+  <div class="doc-body">
+    <h2>撮影場所で太陽の向きを確認する</h2>
+    <ol class="steps">
+      <li><h3>「データ」で時刻を見る</h3>
+        <p>「ゴールデン・ブルーアワー」で、今日の現在地での開始時刻と終了時刻を確認できます。</p></li>
+      <li><h3>「空」で撮りたい時刻に合わせる</h3>
+        <p>時刻のつまみを動かして、太陽の方位角と高度を確認します。「AR」に切り替えてカメラを向けると、風景に太陽の軌道を重ねて見られます。</p></li>
+      <li><h3>次の撮影に備える</h3>
+        <p>Sunlit Proなら、別の日や場所の光も調べられます。「設定」でゴールデンアワーの通知をオンにすると、開始時刻にお知らせが届きます。</p></li>
+    </ol>
+  </div>
+  <figure>
+    <a class="screen" href="/shots/ja-02.webp" title="画面を拡大">
+      <img src="/shots/ja-02.webp" width="1320" height="2868" loading="lazy"
+        alt="「空」タブでアルプスの20:42を表示。太陽の方位角は292.8度、高度はマイナス5.1度。">
+    </a>
+    <figcaption>20:42のアルプス。太陽がゴールデンアワーの帯を抜け、ブルーアワーに入っています。</figcaption>
+  </figure>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="cta-band">
+    <div>
+      <h2>今いる場所のゴールデンアワーを調べる</h2>
+      <p>今日の現在地での時刻と太陽の軌道は無料で確認できます。iOS 17以降のiPhoneに対応しています。</p>
+    </div>
+    <a class="aso-badge" href="https://apps.apple.com/jp/app/id6804486604?ct=golden_hour_ja&amp;mt=8&amp;pt=128877661" data-aso-cta="golden-ja-guide">
+      <img src="/app-store-badge-ja.svg" width="150" height="55" alt="App StoreでSunlitをダウンロード">
+    </a>
+  </div>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+  <span>Sunlit &middot; Levin David Schwab</span>
+  <nav>
+    <a href="/">概要</a>
+    <a href="/support">サポート</a>
+    <a href="/privacy">プライバシー</a>
+    <a href="/terms">利用規約</a>
+  </nav>
+</div></footer>
+<script defer src="/analytics.js"></script>
+</body>
+</html>

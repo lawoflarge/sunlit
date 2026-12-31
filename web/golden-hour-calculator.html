@@ -4,19 +4,24 @@
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Golden Hour Calculator for iPhone | Sunlit</title>
-<meta name="description" content="Golden hour is a band of solar altitudes, not a fixed time. What the band is, why two apps print different times, how long it lasts at your latitude, and where to read it free on iPhone.">
+<title>Golden Hour and Blue Hour Calculator | Sunlit</title>
+<meta name="description" content="Choose a city and date to calculate morning and evening golden hour, blue hour, sunrise and sunset in local time. No location access needed.">
 
 <meta property="og:locale" content="en_US">
 
-<meta property="og:title" content="Golden Hour Calculator for iPhone | Sunlit">
-<meta property="og:description" content="Golden hour is a band of solar altitudes, not a fixed time. What the band is, why two apps print different times, how long it lasts at your latitude, and where to read it free on iPhone.">
+<meta property="og:title" content="Golden Hour and Blue Hour Calculator | Sunlit">
+<meta property="og:description" content="Choose a city and date to calculate morning and evening golden hour, blue hour, sunrise and sunset in local time. No location access needed.">
 
-<meta name="twitter:title" content="Golden Hour Calculator for iPhone | Sunlit">
-<meta name="twitter:description" content="Golden hour is an altitude band, not an hour. Why apps disagree, and how long it really lasts where you are.">
+<meta name="twitter:title" content="Golden Hour and Blue Hour Calculator | Sunlit">
+<meta name="twitter:description" content="Choose a city and date to calculate morning and evening golden hour, blue hour, sunrise and sunset in local time. No location access needed.">
 
 <link rel="stylesheet" href="/aso-tokens.css">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/golden-hour.css">
+<script type="module" src="/golden-hour.js"></script>
+<link rel="alternate" hreflang="en" href="https://sunlit-app.vercel.app/golden-hour-calculator">
+<link rel="alternate" hreflang="ja" href="https://sunlit-app.vercel.app/ja/golden-hour-calculator">
+<link rel="alternate" hreflang="x-default" href="https://sunlit-app.vercel.app/golden-hour-calculator">
 <!-- aso:head:start -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -60,28 +65,111 @@
 
 <main id="main">
 
-<section class="hero guide-intro"><div class="wrap">
-  <div>
-    <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Guides</p>
-    <h1>Golden hour calculator for iPhone</h1>
-    <p class="lead">Golden hour is not an hour and it does not start at a fixed clock time. It is a band of solar altitudes, and how long the sun takes to cross it depends on where you are standing and what day it is.</p>
-
-    <div class="cta">
-      <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-golden-hour-calculator&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-golden-hour-calculator">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
-          <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
-        </picture>
-      </a>
-      <p class="cta-note">Free to install. iPhone with iOS 17 or later. Today at your current
-        location is free forever in all four views, and Sunlit Pro is one payment of 9.99 EUR
-        that opens every other date and place.</p>
+<section class="hero"><div class="wrap">
+  <p class="crumb"><a href="/">Sunlit</a> &rsaquo; Photography <a lang="ja" hreflang="ja" href="/ja/golden-hour-calculator">日本語</a></p>
+  <h1>Golden hour calculator</h1>
+  <p class="lead">Choose a city and date to see when golden hour and blue hour start and end. All times use the city’s local clock.</p>
+  <p class="note" id="light-example">On June 21, 2026 in New York City, evening golden hour runs from 19:49 to 20:50. Blue hour ends at 21:04. Enable JavaScript to choose a city and date.</p>
+  <div id="light-plan" hidden>
+    <div class="city-inputs">
+      <label>City<select id="city"></select></label>
+      <label>Local date<input type="date" id="local-date" min="2006-01-01" max="2048-12-31" required aria-errormessage="date-error"></label>
+      <div class="day-step">
+        <button id="previous" type="button">Previous day</button>
+        <button id="today" type="button">Today</button>
+        <button id="next" type="button">Next day</button>
+      </div>
+      <p class="small">This web calculator uses fixed city coordinates. It never requests your location.</p>
     </div>
+    <div>
+      <p id="date-error" role="alert" hidden>Choose a date from 2006 through 2048, or select Today.</p>
+      <div id="light-results" role="status" aria-atomic="true">
+        <div class="city-sky">
+          <h2 id="local-day"></h2>
+          <p id="location"></p>
+          <svg viewBox="0 0 600 136" aria-hidden="true" focusable="false">
+            <rect id="gold-band" width="600" fill="#ffb951" opacity=".68"/>
+            <rect id="blue-band" width="600" fill="#9dcaff"/>
+            <path id="horizon" stroke="#fff8d8" stroke-dasharray="4 5"/>
+            <polyline id="sun-track" stroke="#fff9dc" stroke-width="2.5" fill="none"/>
+            <g id="high-sun">
+              <circle r="12" fill="#ffb951" opacity=".25"/>
+              <circle r="7" fill="#ffde8e"/>
+            </g>
+          </svg>
+          <dl class="events">
+            <div><dt>Sunrise</dt><dd id="sunrise"></dd></div>
+            <div><dt>Solar noon</dt><dd id="noon"></dd></div>
+            <div><dt>Sunset</dt><dd id="sunset"></dd></div>
+          </dl>
+        </div>
+        <div class="light-windows">
+          <section>
+            <h3>Morning</h3>
+            <dl>
+              <dt class="blue">Blue hour</dt><dd id="morning-blue"></dd>
+              <dt class="gold">Golden hour</dt><dd id="morning-golden"></dd>
+            </dl>
+          </section>
+          <section>
+            <h3>Evening</h3>
+            <dl>
+              <dt class="gold">Golden hour</dt><dd id="evening-golden"></dd>
+              <dt class="blue">Blue hour</dt><dd id="evening-blue"></dd>
+            </dl>
+          </section>
+        </div>
+        <p id="day-note"
+          data-day="Midnight sun. The sun stays up all day. Times at 00:00 and 24:00 mark the limits of this date."
+          data-night="Polar night. The sun never rises. A continuous light window is split at solar noon."
+          data-change="The clocks change on this date. This local day lasts {hours} hours."></p>
+      </div>
+    </div>
+  </div>
+  <div class="cta">
+    <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=hero-golden-hour-calculator&amp;mt=8&amp;pt=128877661" data-aso-cta="hero-golden-hour-calculator">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/app-store-badge-white.svg">
+        <img src="/app-store-badge.svg" width="165" height="55" alt="Download Sunlit on the App Store">
+      </picture>
+    </a>
+    <p class="cta-note"><strong>At your shooting spot?</strong> Open Data in Sunlit on iPhone to see today’s light at your current location for free. In the app, other dates, other places and golden hour alerts require a one-time Sunlit Pro purchase.</p>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="doc-body">
+    <h2>When should I get there?</h2>
+    <p>For a sunrise skyline, set up before morning blue hour. For a portrait with warm light on your subject, arrive by the start of evening golden hour and shoot while the sun is still above the skyline. Keep your tripod handy after sunset for city lights against a blue sky.</p>
+    <p>In New York City on June 21, 2026, evening golden hour starts at <strong>19:49</strong>. The sun sets at <strong>20:30</strong> over a flat horizon. The golden window continues until <strong>20:50</strong>, then blue hour lasts until <strong>21:04</strong>. A building in front of the sun can cut the direct light short.</p>
+
+    <h2>How long does golden hour last?</h2>
+    <p>The white curve traces the sun’s height from midnight to midnight. The dotted line marks the horizon. Sunlit uses the <strong>amber band from 4° below to 6° above</strong> the horizon for golden hour. The <strong>blue band from 6° below to 4° below</strong> is blue hour. Near the equator, the sun crosses the amber band in about 40 minutes. Farther north or south it can take much longer.</p>
+    <p>Try Tromsø in June. The sun can stay in the golden band across midnight without dipping into blue hour. The results stop at 24:00 and resume at 00:00 on the next date. If the light continues through solar noon in winter, that high point divides the two windows. In August, a short span just after midnight can precede a second window. The calculator lists both. A missing window means the sun skipped that band on that side of noon.</p>
+
+    <h2>Why can two calculators give different times?</h2>
+    <p>Apps can choose different angles for the same light. This calculator uses Sunlit’s geometric solar altitude for both bands. Sunrise and sunset include a standard allowance for the sun’s radius and atmospheric refraction. The live Sky view in the app shows the sun’s apparent height.</p>
+    <p>Each web city uses one fixed point and a clear, flat horizon. Clouds, hills and buildings can change the light you see. Times show the clock minute of each event. Durations are rounded separately. The selected date follows local daylight saving rules.</p>
+    <p class="small">City coordinates and time zones are a selection from <a href="/privacy#geonames">GeoNames, CC BY 4.0</a>. The calculation runs in your browser.</p>
+  </div>
+</div></section>
+
+<section class="sec guide-intro"><div class="wrap">
+  <div class="doc-body">
+    <h2>Check the light where you’re standing</h2>
+    <ol class="steps">
+      <li><h3>Open Data in Sunlit</h3>
+        <p>Find Golden and blue hour for today’s morning and evening times at your current location.</p></li>
+      <li><h3>Move the time in Sky</h3>
+        <p>Drag to the start of a window and check the sun’s direction. In AR, hold up your iPhone to see where the path crosses the skyline.</p></li>
+      <li><h3>Plan another shoot with Pro</h3>
+        <p>Choose another day or location, measure the skyline or turn on golden hour notifications in Settings. Sunlit Pro is a one-time purchase.</p></li>
+    </ol>
   </div>
   <figure>
     <a class="screen" href="/shots/02.webp" title="Open full-size screenshot">
       <img src="/shots/02-560.webp" srcset="/shots/02-560.webp 560w, /shots/02-840.webp 840w"
-      sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" fetchpriority="high"
+      sizes="(max-width: 375px) 68vw, 256px" width="1320" height="2868" loading="lazy"
       alt="The Sky view at 8:42 PM shows the sun 5.1° below the horizon and the moon above it.">
     </a>
     <figcaption>The amber band marks golden hour. At 8:42 PM the sun has dropped below that band into blue hour.</figcaption>
@@ -89,91 +177,10 @@
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="doc-body">
-    <h2>Golden hour is an angle, not a clock</h2>
-    <p>The name is the problem. Golden hour is not an hour and it does not start at a
-      fixed time. It is a band of solar altitudes, and it lasts exactly as long as the
-      sun takes to cross that band where you are standing. Sunlit uses the band that
-      photographers usually mean: the sun between <strong>4 degrees below the horizon and
-      6 degrees above it</strong>. Blue hour sits directly underneath, from 6 degrees
-      below the horizon up to 4 degrees below.</p>
-    <p>Once you hold the definition in degrees, three things that look like bugs turn out
-      to be geometry.</p>
-
-    <h2>Why two apps print two different times</h2>
-    <p>They are almost never both wrong. They are usually answering slightly different
-      questions.</p>
-    <ul>
-      <li><strong>A different band.</strong> Some tools end golden hour at the horizon,
-        some at 6 degrees above it, some run it to 10. A two degree disagreement at the
-        top of the band is many minutes on the ground.</li>
-      <li><strong>Refraction, or none.</strong> The atmosphere lifts the sun by roughly
-        half a degree when it is near the horizon. Half a degree is about the width of
-        the sun itself, so ignoring refraction moves sunrise by minutes.</li>
-      <li><strong>Your elevation, or sea level.</strong> Standing higher lets you see the
-        sun before somebody at the shoreline does.</li>
-      <li><strong>The horizon it assumes.</strong> Almost every published sunrise time is
-        the time the sun clears a flat sea horizon. Almost nobody stands on a flat sea
-        horizon.</li>
-    </ul>
-    <p>Sunlit calculates the golden hour boundaries using the sun’s geometric altitude.
-      The live Sky view shows the apparent altitude, which accounts for atmospheric refraction.</p>
-
-    <h2>How long it lasts depends on where you are</h2>
-    <p>The width of the band is fixed at 10 degrees. The speed the sun crosses it is not.
-      Near the equator the sun goes down almost vertically and the golden band is crossed
-      in something like forty minutes. Far north the sun slides down at a shallow angle,
-      and in high summer above roughly 70 degrees north it can sit inside the golden band
-      from evening until morning without ever leaving it. That is why a single number
-      copied from a photography blog is worthless, and why the app solves it for the place
-      and the date you actually picked.</p>
-
-    <h2>What to read on the screen</h2>
-    <ol class="steps">
-      <li>
-        <h3>Open the Sky view</h3>
-        <p>The arc across the background is the altitude of the sun through the local day.
-          The shaded band across it is golden hour, and blue hour is the strip below it.
-          Where the arc crosses the band is where the light you want lives.</p>
-      </li>
-      <li>
-        <h3>Read the day rail</h3>
-        <p>Underneath, in order: first light, sunrise, golden hour ends, solar noon,
-          golden hour begins, sunset, last light. Those are solved times for the place in
-          the header, not a table for the nearest city.</p>
-      </li>
-      <li>
-        <h3>Drag the time scrubber</h3>
-        <p>The background is not decoration. It is interpolated from the real solar
-          altitude at the instant you are pointing at, so four in the morning does not
-          look like noon. Drag it to the start of the band and the azimuth underneath
-          tells you which way to face.</p>
-      </li>
-      <li>
-        <h3>Check it against your actual skyline</h3>
-        <p>A published golden hour assumes nothing is in the way. Sweep the camera along
-          your horizon and Sunlit stores it as 36 sectors of ten degrees, then works out
-          when the sun really clears the ridge or the building and how long you lose. The
-          measured horizon is part of Sunlit Pro.</p>
-      </li>
-    </ol>
-
-    <h2>What this costs</h2>
-    <p>Golden hour and blue hour for today, at the place you are standing, are free
-      forever, along with sunrise, sunset, all three twilights, solar noon, day length and
-      shadow length. Scouting a different date or a place you are not standing in is what
-      Sunlit Pro opens, for one payment of 9.99 EUR. Nothing renews.</p>
-    <p>If you want the same numbers as a table rather than a picture, the Data view lists
-      civil, nautical and astronomical twilight at 6, 12 and 18 degrees below the horizon,
-      solar noon, day length, and how much the day grew or shrank since yesterday.</p>
-  </div>
-</div></section>
-
-<section class="sec"><div class="wrap">
   <div class="cta-band">
     <div>
-      <h2>Read today's golden hour where you are standing.</h2>
-      <p>Free to install, and today at your current location stays free in all four views.</p>
+      <h2>Find today’s golden hour on iPhone</h2>
+      <p>See the times and the sun’s path at your current location for free. Requires iOS 17 or later.</p>
     </div>
     <a class="aso-badge" href="https://apps.apple.com/app/id6804486604?ct=mid-golden-hour&amp;mt=8&amp;pt=128877661" data-aso-cta="mid-golden-hour">
       <picture>
