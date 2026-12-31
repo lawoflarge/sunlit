@@ -210,6 +210,7 @@ struct PlacePickerView: View {
     /// walked the whole database nine times over for an answer that had not
     /// changed. It is refreshed when the fix moves instead.
     @State private var nearestCityName: String?
+    @State private var pendingLocationFor: UUID?
 
     var body: some View {
         // One evaluation for the whole sheet. The gradient, the hairlines and
@@ -275,9 +276,11 @@ struct PlacePickerView: View {
             runSearch()
             refreshNearestCity()
         }
-        .onChange(of: locationKey) { _, _ in
+        .onChange(of: location.reading.id) { _, _ in
             refreshNearestCity()
+            if pendingLocationFor != nil { applyCurrentLocation() }
         }
+        .onDisappear { pendingLocationFor = nil }
         .sheet(item: $choice) { requested in
             PaywallView(choice: requested)
         }
@@ -375,7 +378,7 @@ struct PlacePickerView: View {
                     name: currentLocationName,
                     detail: currentLocationDetail,
                     time: currentLocationTime(now: now),
-                    isSelected: state.isCurrentLocation,
+                    isSelected: state.showsDeviceLocation,
                     symbol: "location.fill"
                 )
             }
@@ -430,6 +433,9 @@ struct PlacePickerView: View {
             )
         default:
             if location.coordinate == nil {
+                if !location.isResolving {
+                    return String(localized: "map.useCurrentLocation", defaultValue: "Use current location")
+                }
                 return String(
                     localized: "places.locating",
                     defaultValue: "Locating",
@@ -442,16 +448,6 @@ struct PlacePickerView: View {
                 comment: "Shown under the current location row once there is a fix"
             )
         }
-    }
-
-    /// A key that only changes when the fix has moved about a hundred metres.
-    ///
-    /// Three decimal places, the same rounding the saved place store uses, so
-    /// ordinary GPS jitter does not set the whole database walking again.
-    private var locationKey: String {
-        guard let coordinate = location.coordinate else { return "" }
-        return SavedPlacesStore.coordinateKey(
-            latitude: coordinate.latitude, longitude: coordinate.longitude)
     }
 
     private func refreshNearestCity() {
@@ -473,23 +469,17 @@ struct PlacePickerView: View {
     }
 
     private func selectCurrentLocation() {
-        switch location.authorisation {
-        case .notDetermined:
-            location.requestAuthorisation()
-            return
-        case .denied, .restricted:
-            return
-        default:
-            break
-        }
-        location.refresh()
+        guard location.authorisation != .denied && location.authorisation != .restricted else { return }
+        pendingLocationFor = state.place.id
+        location.requestPosition()
+    }
+
+    private func applyCurrentLocation() {
         let name = nearestCityName.map { $0.components(separatedBy: ",").first ?? $0 } ?? currentLocationName
-        guard var place = location.currentPlace(named: name) else { return }
-        place.isCurrentLocation = true
-        place.horizonProfile = store.profile(for: place)
-        state.place = place
-        state.isCurrentLocation = true
-        dismiss()
+        let fix = location.currentPlace(named: name)
+        let origin = pendingLocationFor
+        pendingLocationFor = nil
+        if state.selectDevicePlace(fix, requestedFrom: origin, in: store) { dismiss() }
     }
 
     // MARK: Saved places
@@ -699,6 +689,7 @@ struct PlacePickerView: View {
     }
 
     private func select(_ place: Place) {
+        pendingLocationFor = nil
         var chosen = place
         chosen.isCurrentLocation = false
         // A skyline belongs to a coordinate, so a place that has been swept

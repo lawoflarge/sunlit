@@ -12,8 +12,28 @@ import SunlitCore
 @Observable
 final class LocationProvider: NSObject {
 
-    private(set) var coordinate: CLLocationCoordinate2D?
-    private(set) var elevation: Double = 0
+    /// A one-shot request can complete at exactly the same coordinates.
+    /// A failed or stale result still completes it, without selecting a place.
+    struct Reading: Identifiable {
+        let id = UUID()
+        let coordinate: CLLocationCoordinate2D?
+        let elevation: Double
+
+        init(_ sample: CLLocation?, now: Date = Date()) {
+            guard let sample, sample.horizontalAccuracy >= 0,
+                  CLLocationCoordinate2DIsValid(sample.coordinate),
+                  (-2...60).contains(now.timeIntervalSince(sample.timestamp)) else {
+                coordinate = nil
+                elevation = 0
+                return
+            }
+            coordinate = sample.coordinate
+            elevation = sample.verticalAccuracy > 0 ? max(0, sample.altitude) : 0
+        }
+    }
+
+    private(set) var reading = Reading(nil)
+    var coordinate: CLLocationCoordinate2D? { reading.coordinate }
     private(set) var authorisation: CLAuthorizationStatus = .notDetermined
     private(set) var isResolving: Bool = false
 
@@ -26,26 +46,36 @@ final class LocationProvider: NSObject {
         authorisation = manager.authorizationStatus
     }
 
-    func requestAuthorisation() {
-        manager.requestWhenInUseAuthorization()
+    var hasAccess: Bool {
+        authorisation == .authorizedWhenInUse || authorisation == .authorizedAlways
     }
 
-    func refresh() {
-        guard authorisation == .authorizedWhenInUse || authorisation == .authorizedAlways else { return }
+    /// Request access only after a tap. An authorization grant triggers refresh.
+    func requestPosition() {
+        if authorisation == .notDetermined {
+            manager.requestWhenInUseAuthorization()
+        } else {
+            refresh()
+        }
+    }
+
+    private func refresh() {
+        guard hasAccess, !isResolving else { return }
         isResolving = true
         manager.requestLocation()
     }
 
     /// The current fix as a core Place, or nil when there is none yet.
     func currentPlace(named name: String) -> Place? {
-        guard let coordinate else { return nil }
+        guard hasAccess, let coordinate else { return nil }
         return Place(
             name: name,
             geographic: Coordinates.Geographic(
                 latitude: coordinate.latitude,
                 longitude: coordinate.longitude,
-                elevation: elevation),
-            timeZoneIdentifier: TimeZone.current.identifier)
+                elevation: reading.elevation),
+            timeZoneIdentifier: TimeZone.current.identifier,
+            isCurrentLocation: true)
     }
 }
 
@@ -53,22 +83,21 @@ extension LocationProvider: CLLocationManagerDelegate {
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         authorisation = manager.authorizationStatus
-        if authorisation == .authorizedWhenInUse || authorisation == .authorizedAlways {
+        if hasAccess {
             refresh()
+        } else {
+            reading = Reading(nil)
+            isResolving = false
         }
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         isResolving = false
-        guard let last = locations.last else { return }
-        coordinate = last.coordinate
-        // A negative altitude is the system saying it does not know, not a
-        // place below sea level, and feeding it into the pressure model would
-        // quietly distort refraction.
-        elevation = last.verticalAccuracy > 0 ? max(0, last.altitude) : 0
+        reading = Reading(hasAccess ? locations.last : nil)
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         isResolving = false
+        reading = Reading(nil)
     }
 }

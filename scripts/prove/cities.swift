@@ -161,9 +161,8 @@ checkEqual("fold sharp s", CityIndex.foldedSearchKey("Gießen"), "giessen")
 checkEqual("fold dotted capital i", CityIndex.foldedSearchKey("İzmir"), "izmir")
 checkEqual("fold whitespace collapse", CityIndex.foldedSearchKey("  New   York  "), "new york")
 checkEqual("fold digits survive", CityIndex.foldedSearchKey("Bat Yam 3"), "bat yam 3")
-// A query with nothing typeable in it must fold to nothing rather than to a
-// key that matches everything.
-checkEqual("fold non Latin", CityIndex.foldedSearchKey("東京"), "")
+// Japanese aliases are independent of the generated ASCII keys.
+checkEqual("kanji has no ASCII key", CityIndex.foldedSearchKey("東京"), "")
 checkEqual("fold punctuation only", CityIndex.foldedSearchKey("... '' ---"), "")
 
 // MARK: Synthetic database
@@ -319,7 +318,7 @@ checkEqual("an unbounded limit matches a generous one",
 checkEqual("limit zero", index.search("s", limit: 0).count, 0)
 checkEqual("empty query", index.search("", limit: 10).count, 0)
 checkEqual("blank query", index.search("   ", limit: 10).count, 0)
-checkEqual("non Latin query", index.search("東京", limit: 10).count, 0)
+checkEqual("an alias cannot add an absent city", index.search("東京").count, 0)
 checkEqual("no match", index.search("qzxwv", limit: 10).count, 0)
 
 // Nearest, on the synthetic set. Longyearbyen is the only place above the
@@ -411,6 +410,41 @@ if let blob = try? Data(contentsOf: URL(fileURLWithPath: resourcePath)) {
     checkEqual("resource xian without the apostrophe",
                cities.search("xian", limit: 5).first?.name ?? "", "Xi’an")
     checkEqual("resource seoul", cities.search("seoul", limit: 5).first?.name ?? "", "Seoul")
+
+    // The Japanese calculator's 21 labels in web/golden-hour.js must lead to
+    // the same records, including for names shared by several countries.
+    let japaneseCities = [
+        ("東京", "Tokyo", "JP"), ("札幌", "Sapporo", "JP"), ("横浜", "Yokohama", "JP"),
+        ("京都", "Kyoto", "JP"), ("大阪", "Osaka", "JP"), ("那覇", "Naha", "JP"),
+        ("オークランド", "Auckland", "NZ"), ("ベルリン", "Berlin", "DE"),
+        ("ケープタウン", "Cape Town", "ZA"), ("シカゴ", "Chicago", "US"),
+        ("ホノルル", "Honolulu", "US"), ("ロンドン", "London", "GB"),
+        ("ロサンゼルス", "Los Angeles", "US"), ("ニューデリー", "New Delhi", "IN"),
+        ("ニューヨーク", "New York City", "US"), ("パリ", "Paris", "FR"),
+        ("サンフランシスコ", "San Francisco", "US"), ("シンガポール", "Singapore", "SG"),
+        ("シドニー", "Sydney", "AU"), ("トロント", "Toronto", "CA"), ("トロムソ", "Tromsø", "NO")
+    ]
+    for (label, name, country) in japaneseCities {
+        let matches = cities.search(label)
+        checkEqual("Japanese label \(label)", matches.map(\.name), [name])
+        checkEqual("same record for \(label)", matches.first,
+                   cities.search(name).first { $0.name == name && $0.countryCode == country })
+    }
+    for (variant, name) in [
+        ("　東京都 ", "Tokyo"), ("とうきょう", "Tokyo"), ("ｻｯﾎﾟﾛ", "Sapporo"),
+        ("横浜市", "Yokohama"), ("京都市", "Kyoto"), ("おおさか", "Osaka"),
+        ("那覇市", "Naha"), ("ｼﾄﾞﾆｰ", "Sydney"), ("サン・フランシスコ", "San Francisco"),
+        ("ニューヨーク市", "New York City"), ("東京 Tokyo", "Tokyo")
+    ] {
+        checkEqual("variant \(variant)", cities.search(variant, limit: 1).first?.name ?? "", name)
+    }
+    checkEqual("Japanese prefix in population order", cities.search("ニュー").map(\.name),
+               ["New York City", "New Delhi"])
+    checkEqual("Japanese prefix with limit", cities.search("ニュー", limit: 1).map(\.name), ["New York City"])
+    checkTrue("Japanese zero limit", cities.search("東京", limit: 0).isEmpty)
+    for unknown in ["東京都市", "東京タワー", "パリパリ", "架空都市", "・　･", "☀️"] {
+        checkTrue("no Japanese match for \(unknown)", cities.search(unknown).isEmpty)
+    }
 
     // Ranking, measured rather than assumed: the results of a broad query come
     // back in population order.
@@ -539,7 +573,7 @@ if let blob = try? Data(contentsOf: URL(fileURLWithPath: resourcePath)) {
     // set that was there understated the worst case by roughly a factor of two.
     let queries = ["a", "an", "ang", "ari", "berg", "e", "er", "eri", "ington",
                    "koln", "new", "s", "san", "sao", "ville", "zzzzz",
-                   "aqx", "annaa", "aan", "a q", "nqz", "eqx"]
+                   "aqx", "annaa", "aan", "a q", "nqz", "eqx", "東京", "ニュー", "しどにー"]
     var worstQuery = ""
     var worstMilliseconds = 0.0
     // Every result is counted into a sink that is asserted on below. Without it

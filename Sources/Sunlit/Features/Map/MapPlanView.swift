@@ -60,7 +60,7 @@ struct MapPlanView: View {
     @State private var showingDateSheet = false
     @State private var hasPositioned = false
     @State private var suppressRecentre = false
-    @State private var awaitingLocationFix = false
+    @State private var pendingLocationFor: UUID?
 
     // MARK: Body
 
@@ -108,16 +108,19 @@ struct MapPlanView: View {
                 recentre(on: pinCoordinate)
             }
         }
-        .onChange(of: locationFixKey) { _, _ in
-            guard awaitingLocationFix else { return }
-            adoptCurrentLocation()
+        .onChange(of: location.reading.id) { _, _ in
+            if pendingLocationFor != nil { adoptCurrentLocation() }
         }
+        .onDisappear { pendingLocationFor = nil }
         // The shared pickers, not versions of this screen's own. The place sheet
         // written here offered nothing but the current location, so the Map tab
         // was the one tab from which the embedded city list could not be
         // reached at all, and its date sheet resolved the chosen day through the
         // device calendar, which lands on the wrong local day for any place far
         // enough east or west of the reader.
+        .onChange(of: showingPlaceSheet) { _, isShowing in
+            if isShowing { pendingLocationFor = nil }
+        }
         .sheet(isPresented: $showingPlaceSheet) {
             PlacePickerView()
         }
@@ -132,11 +135,13 @@ struct MapPlanView: View {
     private func mapSection(rays: [SkyRay], projection: ShadowProjection) -> some View {
         MapReader { proxy in
             Map(position: $camera, interactionModes: .all) {
-                SkyRayMapContent(rays: rays, timeZone: placeTimeZone)
-                ShadowMapContent(projection: projection)
+                if state.selectionIsFree {
+                    SkyRayMapContent(rays: rays, timeZone: placeTimeZone)
+                    ShadowMapContent(projection: projection)
+                }
 
                 Annotation(coordinate: pinCoordinate, anchor: .bottom) {
-                    PinMarker(isCurrentLocation: state.isCurrentLocation)
+                    PinMarker(isCurrentLocation: state.showsDeviceLocation)
                 } label: {
                     Text(verbatim: "")
                 }
@@ -164,7 +169,7 @@ struct MapPlanView: View {
                 visibleSpanMetres = min(max(metres, 400), 4_000_000)
             }
             .accessibilityLabel(Text(mapAccessibilityLabel))
-            .accessibilityHint(Text(mapAccessibilityHint))
+            .accessibilityHint(Text(state.selectionIsFree ? mapAccessibilityHint : SkyStrings.lockSelection))
         }
     }
 
@@ -196,21 +201,25 @@ struct MapPlanView: View {
         projection: ShadowProjection
     ) -> some View {
         VStack(alignment: .leading, spacing: 26) {
-            timeZoneNotice
+            if state.selectionIsFree {
+                timeZoneNotice
 
-            section(sunSectionTitle) {
-                sunRows(moment: moment, rays: rays)
-            }
+                section(sunSectionTitle) {
+                    sunRows(moment: moment, rays: rays)
+                }
 
-            section(moonSectionTitle) {
-                moonRows(rays: rays)
-            }
+                section(moonSectionTitle) {
+                    moonRows(rays: rays)
+                }
 
-            section(shadowSectionTitle) {
-                ShadowHeightControl(
-                    heightMetres: $objectHeightMetres,
-                    projection: projection,
-                    onFit: { fitShadow(projection) })
+                section(shadowSectionTitle) {
+                    ShadowHeightControl(
+                        heightMetres: $objectHeightMetres,
+                        projection: projection,
+                        onFit: { fitShadow(projection) })
+                }
+            } else {
+                LockCard(message: SkyStrings.lockSelection, onUnlock: { showingPaywall = true })
             }
 
             section(placeSectionTitle) {
@@ -422,11 +431,6 @@ struct MapPlanView: View {
         location.authorisation == .denied || location.authorisation == .restricted
     }
 
-    private var locationFixKey: String {
-        guard let coordinate = location.coordinate else { return "" }
-        return coordinate.latitude.description + "," + coordinate.longitude.description
-    }
-
     // MARK: Actions
 
     /// Advances the clock the live ray is drawn against.
@@ -461,6 +465,7 @@ struct MapPlanView: View {
 
     /// Moves the pin, and with it every other view in the app.
     private func move(to coordinate: CLLocationCoordinate2D, recentre shouldRecentre: Bool) {
+        pendingLocationFor = nil
         guard state.pro.allows(.savedPlaces) else {
             // The tap is not swallowed. The pin the reader asked for appears,
             // greyed, next to a card that says what it would take to move the
@@ -531,13 +536,9 @@ struct MapPlanView: View {
     }
 
     private func useCurrentLocation() {
-        location.requestAuthorisation()
-        location.refresh()
-        if location.coordinate == nil {
-            awaitingLocationFix = true
-        } else {
-            adoptCurrentLocation()
-        }
+        guard !locationIsRefused else { return }
+        pendingLocationFor = state.place.id
+        location.requestPosition()
     }
 
     private func adoptCurrentLocation() {
@@ -545,16 +546,15 @@ struct MapPlanView: View {
             localized: "map.currentLocation",
             defaultValue: "Current location",
             comment: "Name of the place that is the device's own position. Sentence case, the same as places.currentLocation")
-        guard var place = location.currentPlace(named: name) else { return }
-        place.isCurrentLocation = true
-        awaitingLocationFix = false
+        let origin = pendingLocationFor
+        pendingLocationFor = nil
+        guard let place = location.currentPlace(named: name),
+              state.selectDevicePlace(place, requestedFrom: origin, in: .shared) else { return }
         proposedPin = nil
         // The device's own zone is the right zone where the device is, so there
         // is nothing to warn about here.
         zoneIsDeviceFallback = false
         suppressRecentre = true
-        state.place = place
-        state.isCurrentLocation = true
         recentre(on: CLLocationCoordinate2D(
             latitude: place.latitude, longitude: place.longitude))
     }
@@ -612,8 +612,14 @@ struct MapPlanView: View {
                comment: "Shown while the day's events are still being computed. The same wording as data.loading and sky.events.working, which are the same wait")
     }
 
+    private var freePlaceHint: String {
+        String(localized: "ar.moon.lockedSelection",
+               defaultValue: "Today at your current location is free forever. Another day or another place is part of Sunlit Pro.")
+    }
+
     private var tapHint: String {
-        String(
+        guard state.pro.allows(.savedPlaces) else { return freePlaceHint }
+        return String(
             localized: "map.tapHint",
             defaultValue: "Tap the map to move the pin. Press and hold to drop one and centre on it. Every other view follows the pin.",
             comment: "Explains the two ways of moving the pin")
@@ -704,7 +710,8 @@ struct MapPlanView: View {
     }
 
     private var mapAccessibilityHint: String {
-        String(
+        guard state.pro.allows(.savedPlaces) else { return freePlaceHint }
+        return String(
             localized: "map.map.hint",
             defaultValue: "Double tap to move the pin here. The figures below give every direction in degrees.",
             comment: "Accessibility hint of the map itself")

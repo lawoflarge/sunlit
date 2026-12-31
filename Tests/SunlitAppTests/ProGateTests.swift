@@ -1,4 +1,5 @@
 import XCTest
+import CoreLocation
 import SunlitCore
 @testable import Sunlit
 
@@ -229,6 +230,86 @@ final class ProGateTests: XCTestCase {
         XCTAssertFalse(visit.finish(in: state))
         state.day = Date()
         XCTAssertTrue(visit.finish(in: state))
+    }
+
+    func testFreshFixCompletionUsesTimeRatherThanCoordinateChanges() throws {
+        let now = Date(timeIntervalSince1970: 1_798_000_000)
+        func sample(_ age: TimeInterval, accuracy: Double = 80) -> CLLocation {
+            CLLocation(coordinate: .init(latitude: 35.68, longitude: 139.69),
+                       altitude: 21, horizontalAccuracy: accuracy, verticalAccuracy: 2,
+                       timestamp: now.addingTimeInterval(-age))
+        }
+        let first = LocationProvider.Reading(sample(1), now: now)
+        let second = LocationProvider.Reading(sample(0), now: now)
+        XCTAssertNotEqual(first.id, second.id)
+        XCTAssertEqual(try XCTUnwrap(first.coordinate).latitude, 35.68)
+        XCTAssertEqual(try XCTUnwrap(second.coordinate).longitude, 139.69)
+        XCTAssertEqual(second.elevation, 21)
+        for candidate in [nil, sample(6 * 3600), sample(-40), sample(0, accuracy: -1)] {
+            let result = LocationProvider.Reading(candidate, now: now)
+            XCTAssertNil(result.coordinate)
+            XCTAssertEqual(result.elevation, 0)
+            XCTAssertNotEqual(first.id, result.id)
+        }
+    }
+
+    func testRevokingAccessDiscardsOnlyTheDevicePosition() {
+        let current = Place(name: "Current location", geographic: .init(latitude: 35.68, longitude: 139.69),
+                            timeZoneIdentifier: "Asia/Tokyo", isCurrentLocation: true)
+        let state = AppState(place: current)
+        state.pro.setPurchased(false)
+        state.discardDevicePosition()
+        XCTAssertFalse(state.showsDeviceLocation)
+        XCTAssertNotEqual(state.place.id, current.id)
+        XCTAssertEqual(state.place.timeZoneIdentifier, "Europe/London")
+        XCTAssertTrue(state.selectionIsFree)
+        let manual = Place(name: "Paris", geographic: .init(latitude: 48.86, longitude: 2.35),
+                           timeZoneIdentifier: "Europe/Paris")
+        state.place = manual
+        state.isCurrentLocation = false
+        state.discardDevicePosition()
+        XCTAssertEqual(state.place, manual)
+        XCTAssertFalse(state.selectionIsFree)
+    }
+
+    func testDemoIsFreeWithoutClaimingToBeTheDevicePosition() {
+        let demo = Place(name: "Greenwich", geographic: .init(latitude: 51.48, longitude: 0),
+                         timeZoneIdentifier: "Europe/London")
+        let state = AppState(place: demo)
+        state.pro.setPurchased(false)
+        XCTAssertTrue(state.selectionIsFree)
+        XCTAssertFalse(state.showsDeviceLocation)
+        let store = SavedPlacesStore(fileURL: nil)
+        XCTAssertFalse(state.selectDevicePlace(nil, requestedFrom: demo.id, in: store))
+        XCTAssertFalse(state.selectDevicePlace(demo, requestedFrom: demo.id, in: store))
+        XCTAssertEqual(state.place, demo)
+        XCTAssertTrue(state.selectionIsFree)
+    }
+
+    func testFirstAuthorizedFixFollowsTodayAndDoesNotOverrideALaterSelection() {
+        let demo = Place(name: "Greenwich", geographic: .init(latitude: 51.48, longitude: 0),
+                         timeZoneIdentifier: "Europe/London")
+        let tokyo = Place(name: "Tokyo", geographic: .init(latitude: 35.68, longitude: 139.69),
+                          timeZoneIdentifier: "Asia/Tokyo", isCurrentLocation: true)
+        let state = AppState(place: demo)
+        state.pro.setPurchased(false)
+        let store = SavedPlacesStore(fileURL: nil)
+        XCTAssertFalse(state.selectDevicePlace(tokyo, requestedFrom: nil, in: store))
+        XCTAssertTrue(state.selectDevicePlace(tokyo, requestedFrom: demo.id, in: store))
+        XCTAssertEqual(state.place, tokyo)
+        XCTAssertTrue(state.showsDeviceLocation)
+        XCTAssertTrue(state.isToday)
+        XCTAssertTrue(state.selectionIsFree)
+        XCTAssertNil(state.scrubSeconds)
+        XCTAssertTrue(store.places.isEmpty)
+        let manual = Place(name: "Paris", geographic: .init(latitude: 48.86, longitude: 2.35),
+                           timeZoneIdentifier: "Europe/Paris")
+        state.place = manual
+        state.isCurrentLocation = false
+        XCTAssertFalse(state.selectDevicePlace(tokyo, requestedFrom: demo.id, in: store))
+        XCTAssertFalse(state.showsDeviceLocation)
+        XCTAssertEqual(state.place, manual)
+        XCTAssertFalse(state.selectionIsFree)
     }
 
     func testSwitchingFromGreenwichToNewYorkKeepsLiveSelectionFree() {
