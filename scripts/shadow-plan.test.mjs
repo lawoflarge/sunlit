@@ -100,7 +100,7 @@ test("each language declares the same alternates and every Japanese CTA keeps it
   for (const [, href] of urls) {
     const u = new URL(href.replaceAll("&amp;", "&"));
     assert.equal(u.pathname, "/jp/app/id6804486604");
-    assert.deepEqual(Object.fromEntries(u.searchParams), { ct: "shadow_tokyo_ja", mt: "8", pt: "128877661" });
+    assert.deepEqual(Object.fromEntries(u.searchParams), { ct: "shadow_tokyo_ja", mt: "8", pt: "128877661", ppid: "1e3ce224-d90c-424d-b3af-7fbe1ff91a34" });
     assert.equal(u.hash, "");
   }
 });
