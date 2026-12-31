@@ -32,8 +32,30 @@ final class AppState {
     /// The purchase gate.
     let pro: ProGate
 
-    /// Whether `place` is the device's own location rather than a chosen one.
+    /// The starter example and the device's position both allow today's free plan.
     var isCurrentLocation: Bool
+
+    static var example: Place {
+        Place(name: "Greenwich",
+              geographic: Coordinates.Geographic(latitude: 51.4779, longitude: -0.0015, elevation: 47),
+              timeZoneIdentifier: "Europe/London")
+    }
+
+    func discardDevicePosition() {
+        if showsDeviceLocation { place = Self.example }
+    }
+
+    /// Only a real device fix should mark the location row, header and map pin.
+    var showsDeviceLocation: Bool { isCurrentLocation && place.isCurrentLocation }
+
+    /// Ignore a late fix if the user already picked another city or left the picker.
+    func selectDevicePlace(_ fix: Place?, requestedFrom origin: UUID?, in store: SavedPlacesStore) -> Bool {
+        guard origin == place.id, var fix, fix.isCurrentLocation else { return false }
+        fix.horizonProfile = store.profile(for: fix)
+        place = fix
+        isCurrentLocation = true
+        return true
+    }
 
     /// True only while the app is being driven for screenshots.
     ///

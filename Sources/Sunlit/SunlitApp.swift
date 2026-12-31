@@ -17,11 +17,7 @@ struct SunlitApp: App {
         // A real place rather than a null island, so the first frame is useful
         // before the location permission has been answered and so a refusal
         // leaves a working app rather than an empty one.
-        let fallback = Place(
-            name: "Greenwich",
-            geographic: Coordinates.Geographic(latitude: 51.4779, longitude: -0.0015, elevation: 47),
-            timeZoneIdentifier: "Europe/London")
-        let appState = AppState(place: fallback)
+        let appState = AppState(place: AppState.example)
         _state = State(initialValue: appState)
         _store = State(initialValue: StoreService(gate: appState.pro))
     }
@@ -59,7 +55,8 @@ struct SunlitApp: App {
                         showingPaywall = true
                     }
                 }
-                .onChange(of: state.place) { _, _ in
+                .onChange(of: location.hasAccess) { _, permitted in
+                    if !permitted { state.discardDevicePosition() }
                 }
         }
     }

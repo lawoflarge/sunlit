@@ -23,7 +23,7 @@ struct GlobalHeader: View {
                 showingPlacePicker = true
             } label: {
                 HStack(spacing: 6) {
-                    Image(systemName: state.isCurrentLocation ? "location.fill" : "mappin")
+                    Image(systemName: state.showsDeviceLocation ? "location.fill" : "mappin")
                         .font(.footnote)
                     Text(state.place.name)
                         .font(SunlitType.body)

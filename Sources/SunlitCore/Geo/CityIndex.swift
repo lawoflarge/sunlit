@@ -81,8 +81,8 @@ import Foundation
 // Not indexed: the `alternatenames` column. It is where GeoNames keeps every
 // other spelling of a place, but it keeps them without language tags and mixed
 // with transliteration noise, and folding every entry in it measures 3,245,149
-// bytes for the resource, past the 3 MB budget. Search runs against the `name`
-// and `asciiname` columns only.
+// bytes for the resource, past the 3 MB budget. The blob only indexes `name`
+// and `asciiname`. The Japanese calculator's labels are matched separately.
 //
 // The consequence is bigger than the phrase "no alternate names" suggests, and
 // it is not the consequence one would guess. GeoNames `name` is frequently the
@@ -177,6 +177,33 @@ public struct CityIndex: Sendable {
     private let keyOffset: Int
     private let keyLength: Int
     private let timeZones: [String]
+    private let japaneseNames: [(index: Int, names: [String])]
+
+    // Match the labels in web/golden-hour.js to actual records at load time.
+    // Country matters for names like London, Paris and San Francisco.
+    private static let japaneseAliases: [String: (country: String, names: [String])] = [
+        "Tokyo": ("JP", ["東京", "東京都", "トウキョウ"]),
+        "Sapporo": ("JP", ["札幌", "札幌市", "サッポロ"]),
+        "Yokohama": ("JP", ["横浜", "横浜市", "ヨコハマ"]),
+        "Kyoto": ("JP", ["京都", "京都市", "キョウト"]),
+        "Osaka": ("JP", ["大阪", "大阪市", "オオサカ"]),
+        "Naha": ("JP", ["那覇", "那覇市", "ナハ"]),
+        "Auckland": ("NZ", ["オークランド"]),
+        "Berlin": ("DE", ["ベルリン"]),
+        "Cape Town": ("ZA", ["ケープタウン"]),
+        "Chicago": ("US", ["シカゴ"]),
+        "Honolulu": ("US", ["ホノルル"]),
+        "London": ("GB", ["ロンドン"]),
+        "Los Angeles": ("US", ["ロサンゼルス"]),
+        "New Delhi": ("IN", ["ニューデリー"]),
+        "New York City": ("US", ["ニューヨーク", "ニューヨーク市"]),
+        "Paris": ("FR", ["パリ"]),
+        "San Francisco": ("US", ["サンフランシスコ"]),
+        "Singapore": ("SG", ["シンガポール"]),
+        "Sydney": ("AU", ["シドニー"]),
+        "Toronto": ("CA", ["トロント"]),
+        "Tromsø": ("NO", ["トロムソ"])
+    ]
 
     /// How many cities the database holds.
     public let count: Int
@@ -235,6 +262,7 @@ public struct CityIndex: Sendable {
 
         // Every record is checked once here so that the accessors below can be
         // total. A corrupt blob must fail at load, not halfway down a list.
+        var japaneseNames: [(index: Int, names: [String])] = []
         for index in 0..<cityCount {
             let base = recordOffset + index * CityIndex.recordSize
             let zone = Int(CityIndex.readUInt16(bytes, base + 14))
@@ -245,6 +273,12 @@ public struct CityIndex: Sendable {
             let length = Int(bytes[base + 22])
             guard start + length <= nameLength else {
                 throw CityIndexError.sectionOutOfBounds("name of record \(index)")
+            }
+            let nameStart = nameOffset + start
+            let name = String(decoding: bytes[nameStart..<(nameStart + length)], as: UTF8.self)
+            if let aliases = Self.japaneseAliases[name],
+               bytes[(base + 16)..<(base + 18)].elementsEqual(aliases.country.utf8) {
+                japaneseNames.append((index, aliases.names))
             }
         }
 
@@ -276,6 +310,7 @@ public struct CityIndex: Sendable {
         self.keyOffset = keyOffset
         self.keyLength = keyLength
         self.timeZones = zones
+        self.japaneseNames = japaneseNames
     }
 
     // MARK: Reading
@@ -315,11 +350,21 @@ public struct CityIndex: Sendable {
     /// hit if either key starts with the query, even when the other key only
     /// contains it.
     ///
-    /// An empty query, or one that folds away to nothing, returns no results.
+    /// With no ASCII key, try the Japanese labels as prefixes in the same
+    /// population order. Mixed queries keep their existing Latin matches.
     public func search(_ query: String, limit: Int = 25) -> [City] {
         guard limit > 0 else { return [] }
         let needle = Array(CityIndex.foldedSearchKey(query).utf8)
-        guard !needle.isEmpty else { return [] }
+        if needle.isEmpty {
+            let fullWidth = query.precomposedStringWithCompatibilityMapping
+            let kana = fullWidth.applyingTransform(.hiraganaToKatakana, reverse: false) ?? fullWidth
+            let prefix = kana.filter { !$0.isWhitespace && $0 != "・" }
+            guard !prefix.isEmpty else { return [] }
+            return japaneseNames.lazy
+                .filter { $0.names.contains { $0.hasPrefix(prefix) } }
+                .prefix(limit)
+                .map { city(at: $0.index) }
+        }
 
         var prefixHits: [Int] = []
         var substringHits: [Int] = []
